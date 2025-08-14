@@ -30,6 +30,7 @@ import {
   CircleUser,
   CheckSquare,
   AreaChart,
+  Hash,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -54,6 +55,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
   ];
    
   const accountMenuItems = [
+    { href: '/column', icon: Hash, label: 'Column', color: 'bg-green-500/20 text-green-500' },
     { href: '/billing', icon: ReceiptText, label: 'Billing', color: 'bg-blue-500/20 text-blue-500' },
     { href: '/settings', icon: Settings, label: 'Setting', color: 'bg-orange-500/20 text-orange-500' },
   ];
