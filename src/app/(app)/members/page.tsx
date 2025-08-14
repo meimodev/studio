@@ -1,3 +1,4 @@
+
 "use client"
 
 import { useState } from "react";
@@ -62,7 +63,7 @@ export default function MembersPage() {
     <div className="flex flex-col gap-6">
       <div className="flex justify-between items-center">
         <div>
-            <h1 className="text-3xl font-bold font-headline">Members</h1>
+            <h1 className="text-3xl font-bold font-headline">Member</h1>
             <p className="text-muted-foreground">Manage your church's member directory.</p>
         </div>
         <Sheet open={open} onOpenChange={setOpen}>

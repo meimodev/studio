@@ -22,7 +22,6 @@ import {
   Users,
   DollarSign,
   CreditCard,
-  AreaChart,
   Archive,
   Menu,
   Church,
@@ -30,6 +29,7 @@ import {
   Settings,
   CircleUser,
   CheckSquare,
+  AreaChart,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -49,24 +49,22 @@ export default function AppLayout({ children }: { children: ReactNode }) {
 
   const menuItems = [
     { href: '/dashboard', icon: LayoutDashboard, label: 'Dashboard', color: 'bg-chart-1/20 text-chart-1' },
-    { href: '/members', icon: Users, label: 'Members', color: 'bg-chart-2/20 text-chart-2' },
+    { href: '/members', icon: Users, label: 'Member', color: 'bg-chart-2/20 text-chart-2' },
     { href: '/approval', icon: CheckSquare, label: 'Approval', color: 'bg-cyan-500/20 text-cyan-500' },
   ];
    
   const accountMenuItems = [
     { href: '/billing', icon: ReceiptText, label: 'Billing', color: 'bg-blue-500/20 text-blue-500' },
-    { href: '/settings', icon: Settings, label: 'Settings', color: 'bg-orange-500/20 text-orange-500' },
+    { href: '/settings', icon: Settings, label: 'Setting', color: 'bg-orange-500/20 text-orange-500' },
   ];
 
   const churchMenuItem = { href: '/church', icon: Church, label: 'Church', color: 'bg-red-500/20 text-red-500' };
 
-  const reportSubMenuItems = [
+  const reportMenuItems = [
     { href: '/income', icon: DollarSign, label: 'Income', color: 'bg-chart-3/20 text-chart-3' },
-    { href: '/expenses', icon: CreditCard, label: 'Expenses', color: 'bg-chart-4/20 text-chart-4' },
+    { href: '/expenses', icon: CreditCard, label: 'Expense', color: 'bg-chart-4/20 text-chart-4' },
     { href: '/inventory', icon: Archive, label: 'Inventory', color: 'bg-purple-500/20 text-purple-500' },
   ];
-  const reportsParentItem = { href: '/reports', icon: AreaChart, label: 'Reports', color: 'bg-chart-5/20 text-chart-5' };
-
 
   return (
     <SidebarProvider>
@@ -98,32 +96,30 @@ export default function AppLayout({ children }: { children: ReactNode }) {
                 </SidebarMenuButton>
               </SidebarMenuItem>
             ))}
-            <SidebarMenuItem>
+          </SidebarMenu>
+
+          <SidebarSeparator className="my-4" />
+          <div className="px-4 text-sm font-medium text-muted-foreground mb-2">
+            Report
+          </div>
+           <SidebarMenu className="gap-2">
+             {reportMenuItems.map((item) => (
+              <SidebarMenuItem key={item.href}>
                 <SidebarMenuButton
-                    size="lg"
-                    className="[&_svg]:size-5"
-                    isActive={pathname.startsWith(reportsParentItem.href) || reportSubMenuItems.some(item => pathname.startsWith(item.href))}
+                  asChild
+                  isActive={pathname.startsWith(item.href)}
+                  size="lg"
+                  className="[&_svg]:size-5"
                 >
-                    <div className={`flex h-8 w-8 items-center justify-center rounded-md group-data-[active=true]:bg-primary group-data-[active=true]:text-primary-foreground ${!pathname.startsWith(reportsParentItem.href) ? reportsParentItem.color : ''}`}>
-                        <reportsParentItem.icon className="h-5 w-5" />
+                  <Link href={item.href}>
+                     <div className={`flex h-8 w-8 items-center justify-center rounded-md group-data-[active=true]:bg-primary group-data-[active=true]:text-primary-foreground ${!pathname.startsWith(item.href) ? item.color : ''}`}>
+                        <item.icon className="h-5 w-5" />
                     </div>
-                    <span>{reportsParentItem.label}</span>
+                    <span>{item.label}</span>
+                  </Link>
                 </SidebarMenuButton>
-                <SidebarMenuSub>
-                    {reportSubMenuItems.map((item) => (
-                        <SidebarMenuSubItem key={item.href}>
-                            <SidebarMenuSubButton asChild isActive={pathname.startsWith(item.href)}>
-                                <Link href={item.href}>
-                                    <div className={`flex h-6 w-6 items-center justify-center rounded-md ${item.color}`}>
-                                        <item.icon className="h-4 w-4" />
-                                    </div>
-                                    <span>{item.label}</span>
-                                </Link>
-                            </SidebarMenuSubButton>
-                        </SidebarMenuSubItem>
-                    ))}
-                </SidebarMenuSub>
-            </SidebarMenuItem>
+              </SidebarMenuItem>
+            ))}
           </SidebarMenu>
 
           <SidebarSeparator className="my-4" />

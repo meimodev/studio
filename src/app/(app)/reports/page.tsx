@@ -1,3 +1,4 @@
+
 "use client"
 
 import { useState } from "react"
@@ -32,7 +33,7 @@ export default function ReportsPage() {
   return (
     <div className="flex flex-col gap-6">
        <div>
-        <h1 className="text-3xl font-bold font-headline">Reports</h1>
+        <h1 className="text-3xl font-bold font-headline">Report</h1>
         <p className="text-muted-foreground">Generate and view financial reports.</p>
       </div>
       <Tabs defaultValue="income" className="w-full">

@@ -49,7 +49,7 @@ export default function ApprovalPage() {
         <div className="flex flex-col gap-6">
             <div className="flex justify-between items-center">
                 <div>
-                    <h1 className="text-3xl font-bold font-headline">Approvals</h1>
+                    <h1 className="text-3xl font-bold font-headline">Approval</h1>
                     <p className="text-muted-foreground">Manage approvals for church operations.</p>
                 </div>
             </div>
@@ -106,4 +106,3 @@ export default function ApprovalPage() {
         </div>
     );
 }
-
