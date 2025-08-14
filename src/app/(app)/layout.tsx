@@ -26,7 +26,7 @@ import {
   Menu,
   Church,
   ReceiptText,
-  Settings,
+  FileText,
   CircleUser,
   CheckSquare,
   AreaChart,
@@ -57,7 +57,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
   const accountMenuItems = [
     { href: '/column', icon: Hash, label: 'Column', color: 'bg-green-500/20 text-green-500' },
     { href: '/billing', icon: ReceiptText, label: 'Billing', color: 'bg-blue-500/20 text-blue-500' },
-    { href: '/settings', icon: Settings, label: 'Setting', color: 'bg-orange-500/20 text-orange-500' },
+    { href: '/document', icon: FileText, label: 'Document', color: 'bg-orange-500/20 text-orange-500' },
   ];
 
   const churchMenuItem = { href: '/church', icon: Church, label: 'Church', color: 'bg-red-500/20 text-red-500' };
