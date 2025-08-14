@@ -1,7 +1,7 @@
 
 "use client"
 
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import {
   Table,
   TableBody,
@@ -22,7 +22,7 @@ import {
 } from "@/components/ui/sheet";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { PlusCircle, MoreHorizontal } from "lucide-react";
+import { PlusCircle, MoreHorizontal, Search } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -37,11 +37,34 @@ const membersData = [
   { id: 2, name: "Jane Smith", email: "jane.smith@example.com", phone: "234-567-8901", joined: "2023-02-20" },
   { id: 3, name: "Sam Wilson", email: "sam.wilson@example.com", phone: "345-678-9012", joined: "2023-03-10" },
   { id: 4, name: "Alice Johnson", email: "alice.j@example.com", phone: "456-789-0123", joined: "2023-04-01" },
+  { id: 5, name: "Michael Brown", email: "michael.b@example.com", phone: "567-890-1234", joined: "2023-05-12" },
+  { id: 6, name: "Emily Davis", email: "emily.d@example.com", phone: "678-901-2345", joined: "2023-06-18" },
+  { id: 7, name: "David Garcia", email: "david.g@example.com", phone: "789-012-3456", joined: "2023-07-22" },
+  { id: 8, name: "Sarah Miller", email: "sarah.m@example.com", phone: "890-123-4567", joined: "2023-08-30" },
 ];
+
+const ITEMS_PER_PAGE = 5;
 
 export default function MembersPage() {
   const [members, setMembers] = useState(membersData);
   const [open, setOpen] = useState(false);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
+  
+  const filteredMembers = useMemo(() => {
+    return members.filter(member =>
+        Object.values(member).some(value =>
+            String(value).toLowerCase().includes(searchTerm.toLowerCase())
+        )
+    );
+  }, [members, searchTerm]);
+
+  const paginatedMembers = useMemo(() => {
+      const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+      return filteredMembers.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+  }, [filteredMembers, currentPage]);
+
+  const totalPages = Math.ceil(filteredMembers.length / ITEMS_PER_PAGE);
 
   // In a real app, this would involve API calls
   const handleAddMember = (event: React.FormEvent<HTMLFormElement>) => {
@@ -108,6 +131,21 @@ export default function MembersPage() {
             <CardDescription>A list of all members in your church.</CardDescription>
         </CardHeader>
         <CardContent>
+            <div className="mb-4">
+                <div className="relative">
+                    <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+                    <Input
+                        type="search"
+                        placeholder="Search members..."
+                        className="pl-8 w-full"
+                        value={searchTerm}
+                        onChange={(e) => {
+                            setSearchTerm(e.target.value);
+                            setCurrentPage(1);
+                        }}
+                    />
+                </div>
+            </div>
           <Table>
             <TableHeader>
               <TableRow>
@@ -121,7 +159,7 @@ export default function MembersPage() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {members.map((member) => (
+              {paginatedMembers.map((member) => (
                 <TableRow key={member.id}>
                   <TableCell className="font-medium">{member.name}</TableCell>
                   <TableCell className="hidden md:table-cell">{member.email}</TableCell>
@@ -146,6 +184,29 @@ export default function MembersPage() {
               ))}
             </TableBody>
           </Table>
+            <div className="flex justify-between items-center mt-4">
+                <span className="text-sm text-muted-foreground">
+                    Page {currentPage} of {totalPages}
+                </span>
+                <div className="flex gap-2">
+                    <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
+                        disabled={currentPage === 1}
+                    >
+                        Previous
+                    </Button>
+                    <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
+                        disabled={currentPage === totalPages}
+                    >
+                        Next
+                    </Button>
+                </div>
+            </div>
         </CardContent>
       </Card>
     </div>

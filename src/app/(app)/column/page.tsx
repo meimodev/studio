@@ -1,7 +1,7 @@
 
 "use client"
 
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import {
   Table,
   TableBody,
@@ -21,7 +21,7 @@ import {
 } from "@/components/ui/sheet";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { PlusCircle, MoreHorizontal } from "lucide-react";
+import { PlusCircle, MoreHorizontal, Search } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -41,12 +41,35 @@ const initialColumns: Column[] = [
   { id: 1, number: 101, name: "Alpha" },
   { id: 2, number: 102, name: "Beta" },
   { id: 3, number: 103, name: "Gamma" },
+  { id: 4, number: 201, name: "Delta" },
+  { id: 5, number: 202, name: "Epsilon" },
+  { id: 6, number: 203, name: "Zeta" },
+  { id: 7, number: 301, name: "Eta" },
+  { id: 8, number: 302, name: "Theta" },
 ];
+
+const ITEMS_PER_PAGE = 5;
 
 export default function ColumnManagementPage() {
   const [columns, setColumns] = useState<Column[]>(initialColumns);
   const [open, setOpen] = useState(false);
   const [editingColumn, setEditingColumn] = useState<Column | null>(null);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const filteredColumns = useMemo(() => {
+      return columns.filter(column =>
+          column.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+          String(column.number).includes(searchTerm)
+      );
+  }, [columns, searchTerm]);
+
+  const paginatedColumns = useMemo(() => {
+      const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+      return filteredColumns.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+  }, [filteredColumns, currentPage]);
+
+  const totalPages = Math.ceil(filteredColumns.length / ITEMS_PER_PAGE);
 
   const handleAddOrUpdateColumn = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -127,6 +150,21 @@ export default function ColumnManagementPage() {
             <CardDescription>Total columns: {columns.length}</CardDescription>
         </CardHeader>
         <CardContent>
+            <div className="mb-4">
+                <div className="relative">
+                    <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+                    <Input
+                        type="search"
+                        placeholder="Search columns..."
+                        className="pl-8 w-full"
+                        value={searchTerm}
+                        onChange={(e) => {
+                            setSearchTerm(e.target.value);
+                            setCurrentPage(1);
+                        }}
+                    />
+                </div>
+            </div>
           <Table>
             <TableHeader>
               <TableRow>
@@ -138,7 +176,7 @@ export default function ColumnManagementPage() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {columns.map((column) => (
+              {paginatedColumns.map((column) => (
                 <TableRow key={column.id}>
                   <TableCell className="font-medium">{column.number}</TableCell>
                   <TableCell>{column.name}</TableCell>
@@ -161,6 +199,29 @@ export default function ColumnManagementPage() {
               ))}
             </TableBody>
           </Table>
+            <div className="flex justify-between items-center mt-4">
+                <span className="text-sm text-muted-foreground">
+                    Page {currentPage} of {totalPages}
+                </span>
+                <div className="flex gap-2">
+                    <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
+                        disabled={currentPage === 1}
+                    >
+                        Previous
+                    </Button>
+                    <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
+                        disabled={currentPage === totalPages}
+                    >
+                        Next
+                    </Button>
+                </div>
+            </div>
         </CardContent>
       </Card>
     </div>

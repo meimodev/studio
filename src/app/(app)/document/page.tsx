@@ -1,7 +1,7 @@
 
 "use client"
 
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import {
   Table,
   TableBody,
@@ -14,16 +14,41 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
+import { Search } from "lucide-react";
 
 const recentDocuments = [
   { id: 1, name: "Financial Report Q1 2024", identityNumber: "FR-2024-Q1-001" },
   { id: 2, name: "Youth Camp Proposal", identityNumber: "PRO-YC-2024-003" },
   { id: 3, name: "Building Maintenance Contract", identityNumber: "CTR-BM-2024-015" },
+  { id: 4, name: "Annual General Meeting Minutes", identityNumber: "AGM-2024-M-001" },
+  { id: 5, name: "Charity Event Plan", identityNumber: "PRO-CE-2024-005" },
+  { id: 6, name: "Volunteer Registration Forms", identityNumber: "FORM-VR-2024-010" },
+  { id: 7, name: "Sermon Series Outline", identityNumber: "DOC-SS-2024-002" },
+  { id: 8, name: "Pastoral Council Election Results", identityNumber: "RPT-PC-2024-001" },
 ];
+
+const ITEMS_PER_PAGE = 5;
 
 export default function DocumentPage() {
   const [identityNumber, setIdentityNumber] = useState("DOC-2024-001");
   const [documents] = useState(recentDocuments);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const filteredDocuments = useMemo(() => {
+    return documents.filter(doc =>
+        doc.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        doc.identityNumber.toLowerCase().includes(searchTerm.toLowerCase())
+    );
+  }, [documents, searchTerm]);
+
+  const paginatedDocuments = useMemo(() => {
+      const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+      return filteredDocuments.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+  }, [filteredDocuments, currentPage]);
+
+  const totalPages = Math.ceil(filteredDocuments.length / ITEMS_PER_PAGE);
+
 
   return (
     <div className="flex flex-col gap-6">
@@ -52,6 +77,21 @@ export default function DocumentPage() {
           <CardDescription>A list of the most recently approved documents.</CardDescription>
         </CardHeader>
         <CardContent>
+          <div className="mb-4">
+              <div className="relative">
+                  <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+                  <Input
+                      type="search"
+                      placeholder="Search documents..."
+                      className="pl-8 w-full"
+                      value={searchTerm}
+                      onChange={(e) => {
+                          setSearchTerm(e.target.value);
+                          setCurrentPage(1);
+                      }}
+                  />
+              </div>
+          </div>
           <Table>
             <TableHeader>
               <TableRow>
@@ -60,7 +100,7 @@ export default function DocumentPage() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {documents.map((doc) => (
+              {paginatedDocuments.map((doc) => (
                 <TableRow key={doc.id}>
                   <TableCell className="font-medium">{doc.name}</TableCell>
                   <TableCell>{doc.identityNumber}</TableCell>
@@ -68,6 +108,29 @@ export default function DocumentPage() {
               ))}
             </TableBody>
           </Table>
+          <div className="flex justify-between items-center mt-4">
+              <span className="text-sm text-muted-foreground">
+                  Page {currentPage} of {totalPages}
+              </span>
+              <div className="flex gap-2">
+                  <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
+                      disabled={currentPage === 1}
+                  >
+                      Previous
+                  </Button>
+                  <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
+                      disabled={currentPage === totalPages}
+                  >
+                      Next
+                  </Button>
+              </div>
+          </div>
         </CardContent>
       </Card>
     </div>

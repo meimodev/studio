@@ -1,7 +1,7 @@
 
 "use client"
 
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import {
   Table,
   TableBody,
@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { MoreHorizontal } from "lucide-react";
+import { MoreHorizontal, Search } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -21,16 +21,40 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
 
 const billingData = [
   { id: 1, bill: "Web Hosting", dueDate: "2024-06-01", amount: 25.00, status: "Paid" },
   { id: 2, bill: "Software Subscription", dueDate: "2024-06-15", amount: 49.99, status: "Pending" },
   { id: 3, bill: "Insurance Premium", dueDate: "2024-05-30", amount: 150.00, status: "Overdue" },
   { id: 4, bill: "Phone Service", dueDate: "2024-06-20", amount: 75.50, status: "Pending" },
+  { id: 5, bill: "Electricity Bill", dueDate: "2024-06-25", amount: 120.00, status: "Pending" },
+  { id: 6, bill: "Water Bill", dueDate: "2024-06-25", amount: 60.00, status: "Paid" },
+  { id: 7, bill: "Internet Service", dueDate: "2024-07-01", amount: 80.00, status: "Pending" },
+  { id: 8, bill: "Cleaning Services", dueDate: "2024-06-30", amount: 200.00, status: "Overdue" },
 ];
+
+const ITEMS_PER_PAGE = 5;
 
 export default function BillingPage() {
     const [bills, setBills] = useState(billingData);
+    const [searchTerm, setSearchTerm] = useState("");
+    const [currentPage, setCurrentPage] = useState(1);
+
+    const filteredBills = useMemo(() => {
+        return bills.filter(bill =>
+            Object.values(bill).some(value =>
+                String(value).toLowerCase().includes(searchTerm.toLowerCase())
+            )
+        );
+    }, [bills, searchTerm]);
+
+    const paginatedBills = useMemo(() => {
+        const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+        return filteredBills.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+    }, [filteredBills, currentPage]);
+
+    const totalPages = Math.ceil(filteredBills.length / ITEMS_PER_PAGE);
 
     const getStatusVariant = (status: string) => {
         switch (status) {
@@ -58,6 +82,21 @@ export default function BillingPage() {
                     <CardDescription>An overview of outstanding and paid bills.</CardDescription>
                 </CardHeader>
                 <CardContent>
+                    <div className="mb-4">
+                        <div className="relative">
+                            <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+                            <Input
+                                type="search"
+                                placeholder="Search bills..."
+                                className="pl-8 w-full"
+                                value={searchTerm}
+                                onChange={(e) => {
+                                    setSearchTerm(e.target.value);
+                                    setCurrentPage(1);
+                                }}
+                            />
+                        </div>
+                    </div>
                     <Table>
                         <TableHeader>
                             <TableRow>
@@ -71,7 +110,7 @@ export default function BillingPage() {
                             </TableRow>
                         </TableHeader>
                         <TableBody>
-                            {bills.map((item) => (
+                            {paginatedBills.map((item) => (
                                 <TableRow key={item.id}>
                                     <TableCell className="font-medium">{item.bill}</TableCell>
                                     <TableCell>{item.dueDate}</TableCell>
@@ -98,6 +137,29 @@ export default function BillingPage() {
                             ))}
                         </TableBody>
                     </Table>
+                    <div className="flex justify-between items-center mt-4">
+                        <span className="text-sm text-muted-foreground">
+                            Page {currentPage} of {totalPages}
+                        </span>
+                        <div className="flex gap-2">
+                            <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
+                                disabled={currentPage === 1}
+                            >
+                                Previous
+                            </Button>
+                            <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
+                                disabled={currentPage === totalPages}
+                            >
+                                Next
+                            </Button>
+                        </div>
+                    </div>
                 </CardContent>
             </Card>
         </div>

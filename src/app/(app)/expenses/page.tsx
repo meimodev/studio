@@ -1,7 +1,7 @@
 
 "use client"
 
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import {
   Table,
   TableBody,
@@ -29,7 +29,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { PlusCircle, MoreHorizontal } from "lucide-react";
+import { PlusCircle, MoreHorizontal, Search } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -43,11 +43,35 @@ const expensesData = [
   { id: 1, date: "2024-05-03", amount: 450.00, category: "Utilities", notes: "Electricity bill" },
   { id: 2, date: "2024-05-05", amount: 120.75, category: "Supplies", notes: "Office supplies" },
   { id: 3, date: "2024-05-10", amount: 2500.00, category: "Salaries", notes: "Pastor's salary" },
+  { id: 4, date: "2024-05-12", amount: 300.00, category: "Maintenance", notes: "Plumbing repair" },
+  { id: 5, date: "2024-05-15", amount: 500.00, category: "Outreach", notes: "Community event supplies" },
+  { id: 6, date: "2024-05-18", amount: 75.00, category: "Supplies", notes: "Sunday school materials" },
+  { id: 7, date: "2024-05-20", amount: 1200.00, category: "Salaries", notes: "Admin staff salary" },
+  { id: 8, date: "2024-05-22", amount: 85.50, category: "Utilities", notes: "Water bill" },
 ];
+
+const ITEMS_PER_PAGE = 5;
 
 export default function ExpensesPage() {
   const [expenses, setExpenses] = useState(expensesData);
   const [open, setOpen] = useState(false);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const filteredExpenses = useMemo(() => {
+    return expenses.filter(expense =>
+        Object.values(expense).some(value =>
+            String(value).toLowerCase().includes(searchTerm.toLowerCase())
+        )
+    );
+  }, [expenses, searchTerm]);
+
+  const paginatedExpenses = useMemo(() => {
+      const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+      return filteredExpenses.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+  }, [filteredExpenses, currentPage]);
+
+  const totalPages = Math.ceil(filteredExpenses.length / ITEMS_PER_PAGE);
 
   const handleAddExpense = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -122,6 +146,21 @@ export default function ExpensesPage() {
             <CardDescription>A log of all recorded expenses.</CardDescription>
         </CardHeader>
         <CardContent>
+            <div className="mb-4">
+                <div className="relative">
+                    <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+                    <Input
+                        type="search"
+                        placeholder="Search expenses..."
+                        className="pl-8 w-full"
+                        value={searchTerm}
+                        onChange={(e) => {
+                            setSearchTerm(e.target.value);
+                            setCurrentPage(1);
+                        }}
+                    />
+                </div>
+            </div>
           <Table>
             <TableHeader>
               <TableRow>
@@ -135,7 +174,7 @@ export default function ExpensesPage() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {expenses.map((item) => (
+              {paginatedExpenses.map((item) => (
                 <TableRow key={item.id}>
                   <TableCell>{item.date}</TableCell>
                   <TableCell className="font-medium">{item.category}</TableCell>
@@ -160,6 +199,29 @@ export default function ExpensesPage() {
               ))}
             </TableBody>
           </Table>
+            <div className="flex justify-between items-center mt-4">
+                <span className="text-sm text-muted-foreground">
+                    Page {currentPage} of {totalPages}
+                </span>
+                <div className="flex gap-2">
+                    <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
+                        disabled={currentPage === 1}
+                    >
+                        Previous
+                    </Button>
+                    <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
+                        disabled={currentPage === totalPages}
+                    >
+                        Next
+                    </Button>
+                </div>
+            </div>
         </CardContent>
       </Card>
     </div>

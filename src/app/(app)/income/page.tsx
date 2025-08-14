@@ -1,6 +1,7 @@
+
 "use client"
 
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import {
   Table,
   TableBody,
@@ -28,7 +29,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { PlusCircle, MoreHorizontal } from "lucide-react";
+import { PlusCircle, MoreHorizontal, Search } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -42,11 +43,35 @@ const incomeData = [
   { id: 1, date: "2024-05-01", amount: 1200.00, category: "Tithes", notes: "Weekly offering" },
   { id: 2, date: "2024-05-01", amount: 350.50, category: "Donation", notes: "Building fund" },
   { id: 3, date: "2024-05-08", amount: 1350.00, category: "Tithes", notes: "Weekly offering" },
+  { id: 4, date: "2024-05-10", amount: 500.00, category: "Fundraising", notes: "Bake sale" },
+  { id: 5, date: "2024-05-15", amount: 1250.00, category: "Tithes", notes: "Weekly offering" },
+  { id: 6, date: "2024-05-15", amount: 200.00, category: "Donation", notes: "Mission trip support" },
+  { id: 7, date: "2024-05-22", amount: 1400.00, category: "Tithes", notes: "Weekly offering" },
+  { id: 8, date: "2024-05-25", amount: 75.00, category: "Other", notes: "Bookstore sales" },
 ];
+
+const ITEMS_PER_PAGE = 5;
 
 export default function IncomePage() {
   const [income, setIncome] = useState(incomeData);
   const [open, setOpen] = useState(false);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
+  
+  const filteredIncome = useMemo(() => {
+    return income.filter(item =>
+        Object.values(item).some(value =>
+            String(value).toLowerCase().includes(searchTerm.toLowerCase())
+        )
+    );
+  }, [income, searchTerm]);
+
+  const paginatedIncome = useMemo(() => {
+      const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+      return filteredIncome.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+  }, [filteredIncome, currentPage]);
+
+  const totalPages = Math.ceil(filteredIncome.length / ITEMS_PER_PAGE);
   
   const handleAddIncome = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -119,6 +144,21 @@ export default function IncomePage() {
             <CardDescription>A log of all recorded income.</CardDescription>
         </CardHeader>
         <CardContent>
+            <div className="mb-4">
+                <div className="relative">
+                    <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+                    <Input
+                        type="search"
+                        placeholder="Search income..."
+                        className="pl-8 w-full"
+                        value={searchTerm}
+                        onChange={(e) => {
+                            setSearchTerm(e.target.value);
+                            setCurrentPage(1);
+                        }}
+                    />
+                </div>
+            </div>
           <Table>
             <TableHeader>
               <TableRow>
@@ -132,7 +172,7 @@ export default function IncomePage() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {income.map((item) => (
+              {paginatedIncome.map((item) => (
                 <TableRow key={item.id}>
                   <TableCell>{item.date}</TableCell>
                   <TableCell className="font-medium">{item.category}</TableCell>
@@ -157,6 +197,29 @@ export default function IncomePage() {
               ))}
             </TableBody>
           </Table>
+            <div className="flex justify-between items-center mt-4">
+                <span className="text-sm text-muted-foreground">
+                    Page {currentPage} of {totalPages}
+                </span>
+                <div className="flex gap-2">
+                    <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
+                        disabled={currentPage === 1}
+                    >
+                        Previous
+                    </Button>
+                    <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
+                        disabled={currentPage === totalPages}
+                    >
+                        Next
+                    </Button>
+                </div>
+            </div>
         </CardContent>
       </Card>
     </div>

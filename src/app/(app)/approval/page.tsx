@@ -1,7 +1,7 @@
 
 "use client"
 
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import {
   Table,
   TableBody,
@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { MoreHorizontal } from "lucide-react";
+import { MoreHorizontal, Search } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -21,16 +21,40 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
 
 const approvalData = [
   { id: 1, item: "New sound system purchase", requester: "John Doe", date: "2024-05-18", status: "Pending" },
   { id: 2, item: "Youth group event budget", requester: "Jane Smith", date: "2024-05-17", status: "Approved" },
   { id: 3, item: "Building maintenance contract", requester: "Sam Wilson", date: "2024-05-16", status: "Rejected" },
   { id: 4, item: "Website redesign proposal", requester: "Alice Johnson", date: "2024-05-15", status: "Pending" },
+  { id: 5, item: "Mission trip funding", requester: "Chris Lee", date: "2024-05-14", status: "Approved" },
+  { id: 6, item: "Community outreach event", requester: "Patricia Green", date: "2024-05-13", status: "Pending" },
+  { id: 7, item: "New staff member hiring", requester: "Michael Brown", date: "2024-05-12", status: "Rejected" },
+  { id: 8, item: "Sunday school curriculum", requester: "Sarah Davis", date: "2024-05-11", status: "Approved" },
 ];
+
+const ITEMS_PER_PAGE = 5;
 
 export default function ApprovalPage() {
     const [approvals, setApprovals] = useState(approvalData);
+    const [searchTerm, setSearchTerm] = useState("");
+    const [currentPage, setCurrentPage] = useState(1);
+
+    const filteredApprovals = useMemo(() => {
+        return approvals.filter(approval =>
+            Object.values(approval).some(value =>
+                String(value).toLowerCase().includes(searchTerm.toLowerCase())
+            )
+        );
+    }, [approvals, searchTerm]);
+
+    const paginatedApprovals = useMemo(() => {
+        const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+        return filteredApprovals.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+    }, [filteredApprovals, currentPage]);
+
+    const totalPages = Math.ceil(filteredApprovals.length / ITEMS_PER_PAGE);
 
     const getStatusVariant = (status: string) => {
         switch (status) {
@@ -60,6 +84,21 @@ export default function ApprovalPage() {
                     <CardDescription>Review and act on pending requests.</CardDescription>
                 </CardHeader>
                 <CardContent>
+                    <div className="mb-4">
+                        <div className="relative">
+                            <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+                            <Input
+                                type="search"
+                                placeholder="Search approvals..."
+                                className="pl-8 w-full"
+                                value={searchTerm}
+                                onChange={(e) => {
+                                    setSearchTerm(e.target.value);
+                                    setCurrentPage(1);
+                                }}
+                            />
+                        </div>
+                    </div>
                     <Table>
                         <TableHeader>
                             <TableRow>
@@ -73,7 +112,7 @@ export default function ApprovalPage() {
                             </TableRow>
                         </TableHeader>
                         <TableBody>
-                            {approvals.map((item) => (
+                            {paginatedApprovals.map((item) => (
                                 <TableRow key={item.id}>
                                     <TableCell className="font-medium">{item.item}</TableCell>
                                     <TableCell>{item.requester}</TableCell>
@@ -101,6 +140,29 @@ export default function ApprovalPage() {
                             ))}
                         </TableBody>
                     </Table>
+                    <div className="flex justify-between items-center mt-4">
+                        <span className="text-sm text-muted-foreground">
+                            Page {currentPage} of {totalPages}
+                        </span>
+                        <div className="flex gap-2">
+                            <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
+                                disabled={currentPage === 1}
+                            >
+                                Previous
+                            </Button>
+                            <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
+                                disabled={currentPage === totalPages}
+                            >
+                                Next
+                            </Button>
+                        </div>
+                    </div>
                 </CardContent>
             </Card>
         </div>

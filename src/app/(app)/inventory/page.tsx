@@ -1,6 +1,7 @@
+
 "use client"
 
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import {
   Table,
   TableBody,
@@ -21,7 +22,7 @@ import {
 } from "@/components/ui/sheet";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { PlusCircle, MoreHorizontal } from "lucide-react";
+import { PlusCircle, MoreHorizontal, Search } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -35,11 +36,34 @@ const inventoryData = [
   { id: 2, name: "Hymn Books", quantity: 25, status: "Low Stock" },
   { id: 3, name: "Communion Wafers", quantity: 500, status: "In Stock" },
   { id: 4, name: "Projector Bulbs", quantity: 0, status: "Out of Stock" },
+  { id: 5, name: "Offering Envelopes", quantity: 1000, status: "In Stock" },
+  { id: 6, name: "Bibles", quantity: 45, status: "In Stock" },
+  { id: 7, name: "Candles", quantity: 15, status: "Low Stock" },
+  { id: 8, name: "Microphones", quantity: 8, status: "In Stock" },
 ];
+
+const ITEMS_PER_PAGE = 5;
 
 export default function InventoryPage() {
     const [inventory, setInventory] = useState(inventoryData);
     const [open, setOpen] = useState(false);
+    const [searchTerm, setSearchTerm] = useState("");
+    const [currentPage, setCurrentPage] = useState(1);
+
+    const filteredInventory = useMemo(() => {
+        return inventory.filter(item =>
+            Object.values(item).some(value =>
+                String(value).toLowerCase().includes(searchTerm.toLowerCase())
+            )
+        );
+    }, [inventory, searchTerm]);
+
+    const paginatedInventory = useMemo(() => {
+        const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+        return filteredInventory.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+    }, [filteredInventory, currentPage]);
+
+    const totalPages = Math.ceil(filteredInventory.length / ITEMS_PER_PAGE);
 
     const getStatusVariant = (status: string) => {
         switch (status) {
@@ -116,6 +140,21 @@ export default function InventoryPage() {
                     <CardDescription>All physical assets and supplies.</CardDescription>
                 </CardHeader>
                 <CardContent>
+                    <div className="mb-4">
+                        <div className="relative">
+                            <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+                            <Input
+                                type="search"
+                                placeholder="Search inventory..."
+                                className="pl-8 w-full"
+                                value={searchTerm}
+                                onChange={(e) => {
+                                    setSearchTerm(e.target.value);
+                                    setCurrentPage(1);
+                                }}
+                            />
+                        </div>
+                    </div>
                     <Table>
                         <TableHeader>
                             <TableRow>
@@ -128,7 +167,7 @@ export default function InventoryPage() {
                             </TableRow>
                         </TableHeader>
                         <TableBody>
-                            {inventory.map((item) => (
+                            {paginatedInventory.map((item) => (
                                 <TableRow key={item.id}>
                                     <TableCell className="font-medium">{item.name}</TableCell>
                                     <TableCell className="text-center">{item.quantity}</TableCell>
@@ -153,6 +192,29 @@ export default function InventoryPage() {
                             ))}
                         </TableBody>
                     </Table>
+                    <div className="flex justify-between items-center mt-4">
+                        <span className="text-sm text-muted-foreground">
+                            Page {currentPage} of {totalPages}
+                        </span>
+                        <div className="flex gap-2">
+                            <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
+                                disabled={currentPage === 1}
+                            >
+                                Previous
+                            </Button>
+                            <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
+                                disabled={currentPage === totalPages}
+                            >
+                                Next
+                            </Button>
+                        </div>
+                    </div>
                 </CardContent>
             </Card>
         </div>
