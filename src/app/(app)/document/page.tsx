@@ -13,6 +13,13 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
 import { Search } from "lucide-react";
 
@@ -112,7 +119,22 @@ export default function DocumentPage() {
               <span className="text-sm text-muted-foreground">
                   Page {currentPage} of {totalPages}
               </span>
-              <div className="flex gap-2">
+              <div className="flex items-center gap-2">
+                   {totalPages > 1 &&
+                        <div className="flex items-center gap-2">
+                        <span className="text-sm">Page</span>
+                        <Select value={String(currentPage)} onValueChange={(value) => setCurrentPage(Number(value))}>
+                        <SelectTrigger className="w-16 h-8">
+                            <SelectValue placeholder="Page" />
+                        </SelectTrigger>
+                        <SelectContent>
+                            {Array.from({ length: totalPages }, (_, i) => i + 1).map(pageNumber => (
+                                <SelectItem key={pageNumber} value={String(pageNumber)}>{pageNumber}</SelectItem>
+                            ))}
+                        </SelectContent>
+                        </Select>
+                        </div>
+                    }
                   <Button
                       variant="outline"
                       size="sm"
