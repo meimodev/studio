@@ -13,6 +13,9 @@ import {
   SidebarTrigger,
   SidebarSeparator,
   SidebarFooter,
+  SidebarMenuSub,
+  SidebarMenuSubButton,
+  SidebarMenuSubItem,
 } from '@/components/ui/sidebar';
 import {
   LayoutDashboard,
@@ -26,6 +29,7 @@ import {
   ReceiptText,
   Settings,
   CircleUser,
+  CheckSquare,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -46,16 +50,23 @@ export default function AppLayout({ children }: { children: ReactNode }) {
   const menuItems = [
     { href: '/dashboard', icon: LayoutDashboard, label: 'Dashboard', color: 'bg-chart-1/20 text-chart-1' },
     { href: '/members', icon: Users, label: 'Members', color: 'bg-chart-2/20 text-chart-2' },
-    { href: '/income', icon: DollarSign, label: 'Income', color: 'bg-chart-3/20 text-chart-3' },
-    { href: '/expenses', icon: CreditCard, label: 'Expenses', color: 'bg-chart-4/20 text-chart-4' },
-    { href: '/reports', icon: AreaChart, label: 'Reports', color: 'bg-chart-5/20 text-chart-5' },
-    { href: '/inventory', icon: Archive, label: 'Inventory', color: 'bg-purple-500/20 text-purple-500' },
+    { href: '/approval', icon: CheckSquare, label: 'Approval', color: 'bg-cyan-500/20 text-cyan-500' },
   ];
-
+   
   const accountMenuItems = [
     { href: '/billing', icon: ReceiptText, label: 'Billing', color: 'bg-blue-500/20 text-blue-500' },
     { href: '/settings', icon: Settings, label: 'Settings', color: 'bg-orange-500/20 text-orange-500' },
   ];
+
+  const churchMenuItem = { href: '/church', icon: Church, label: 'Church', color: 'bg-red-500/20 text-red-500' };
+
+  const reportSubMenuItems = [
+    { href: '/income', icon: DollarSign, label: 'Income', color: 'bg-chart-3/20 text-chart-3' },
+    { href: '/expenses', icon: CreditCard, label: 'Expenses', color: 'bg-chart-4/20 text-chart-4' },
+    { href: '/inventory', icon: Archive, label: 'Inventory', color: 'bg-purple-500/20 text-purple-500' },
+  ];
+  const reportsParentItem = { href: '/reports', icon: AreaChart, label: 'Reports', color: 'bg-chart-5/20 text-chart-5' };
+
 
   return (
     <SidebarProvider>
@@ -87,13 +98,54 @@ export default function AppLayout({ children }: { children: ReactNode }) {
                 </SidebarMenuButton>
               </SidebarMenuItem>
             ))}
+            <SidebarMenuItem>
+                <SidebarMenuButton
+                    size="lg"
+                    className="[&_svg]:size-5"
+                    isActive={pathname.startsWith(reportsParentItem.href) || reportSubMenuItems.some(item => pathname.startsWith(item.href))}
+                >
+                    <div className={`flex h-8 w-8 items-center justify-center rounded-md group-data-[active=true]:bg-primary group-data-[active=true]:text-primary-foreground ${!pathname.startsWith(reportsParentItem.href) ? reportsParentItem.color : ''}`}>
+                        <reportsParentItem.icon className="h-5 w-5" />
+                    </div>
+                    <span>{reportsParentItem.label}</span>
+                </SidebarMenuButton>
+                <SidebarMenuSub>
+                    {reportSubMenuItems.map((item) => (
+                        <SidebarMenuSubItem key={item.href}>
+                            <SidebarMenuSubButton asChild isActive={pathname.startsWith(item.href)}>
+                                <Link href={item.href}>
+                                    <div className={`flex h-6 w-6 items-center justify-center rounded-md ${item.color}`}>
+                                        <item.icon className="h-4 w-4" />
+                                    </div>
+                                    <span>{item.label}</span>
+                                </Link>
+                            </SidebarMenuSubButton>
+                        </SidebarMenuSubItem>
+                    ))}
+                </SidebarMenuSub>
+            </SidebarMenuItem>
           </SidebarMenu>
 
           <SidebarSeparator className="my-4" />
           <div className="px-4 text-sm font-medium text-muted-foreground mb-2">
-            Account
+            Administration
           </div>
           <SidebarMenu className="gap-2">
+            <SidebarMenuItem>
+                <SidebarMenuButton
+                  asChild
+                  isActive={pathname.startsWith(churchMenuItem.href)}
+                  size="lg"
+                  className="[&_svg]:size-5"
+                >
+                  <Link href={churchMenuItem.href}>
+                     <div className={`flex h-8 w-8 items-center justify-center rounded-md group-data-[active=true]:bg-primary group-data-[active=true]:text-primary-foreground ${!pathname.startsWith(churchMenuItem.href) ? churchMenuItem.color : ''}`}>
+                        <churchMenuItem.icon className="h-5 w-5" />
+                    </div>
+                    <span>{churchMenuItem.label}</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
             {accountMenuItems.map((item) => (
               <SidebarMenuItem key={item.href}>
                 <SidebarMenuButton
