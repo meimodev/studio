@@ -49,12 +49,11 @@ const inventoryData = [
   { id: 8, name: "Microphones", quantity: 8, status: "In Stock" },
 ];
 
-const ITEMS_PER_PAGE = 5;
-
 export default function InventoryPage() {
     const [inventory, setInventory] = useState(inventoryData);
     const [open, setOpen] = useState(false);
     const [searchTerm, setSearchTerm] = useState("");
+    const [pageSize, setPageSize] = useState(5);
     const [currentPage, setCurrentPage] = useState(1);
 
     const filteredInventory = useMemo(() => {
@@ -64,13 +63,18 @@ export default function InventoryPage() {
             )
         );
     }, [inventory, searchTerm]);
+    
+    const totalPages = Math.ceil(filteredInventory.length / pageSize);
 
     const paginatedInventory = useMemo(() => {
-        const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
-        return filteredInventory.slice(startIndex, startIndex + ITEMS_PER_PAGE);
-    }, [filteredInventory, currentPage]);
+        const startIndex = (currentPage - 1) * pageSize;
+        return filteredInventory.slice(startIndex, startIndex + pageSize);
+    }, [filteredInventory, currentPage, pageSize]);
 
-    const totalPages = Math.ceil(filteredInventory.length / ITEMS_PER_PAGE);
+    const handlePageSizeChange = (value: string) => {
+        setPageSize(Number(value));
+        setCurrentPage(1);
+    };
 
     const getStatusVariant = (status: string) => {
         switch (status) {
@@ -201,40 +205,56 @@ export default function InventoryPage() {
                     </Table>
                     <div className="flex justify-between items-center mt-4">
                         <span className="text-sm text-muted-foreground">
-                            Page {currentPage} of {totalPages}
+                            Showing {paginatedInventory.length} of {filteredInventory.length} items
                         </span>
-                        <div className="flex items-center gap-2">
-                             {totalPages > 1 &&
-                                <div className="flex items-center gap-2">
-                                <span className="text-sm">Page</span>
-                                <Select value={String(currentPage)} onValueChange={(value) => setCurrentPage(Number(value))}>
-                                <SelectTrigger className="w-16 h-8">
-                                    <SelectValue placeholder="Page" />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    {Array.from({ length: totalPages }, (_, i) => i + 1).map(pageNumber => (
-                                        <SelectItem key={pageNumber} value={String(pageNumber)}>{pageNumber}</SelectItem>
-                                    ))}
-                                </SelectContent>
+                        <div className="flex items-center gap-4">
+                            <div className="flex items-center gap-2">
+                                <span className="text-sm">Rows per page</span>
+                                <Select value={String(pageSize)} onValueChange={handlePageSizeChange}>
+                                    <SelectTrigger className="w-20 h-8">
+                                        <SelectValue placeholder={pageSize} />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                        {[5, 10, 20, 50].map(size => (
+                                            <SelectItem key={size} value={String(size)}>{size}</SelectItem>
+                                        ))}
+                                    </SelectContent>
                                 </Select>
-                                </div>
-                            }
-                            <Button
-                                variant="outline"
-                                size="sm"
-                                onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
-                                disabled={currentPage === 1}
-                            >
-                                Previous
-                            </Button>
-                            <Button
-                                variant="outline"
-                                size="sm"
-                                onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
-                                disabled={currentPage === totalPages}
-                            >
-                                Next
-                            </Button>
+                            </div>
+                            <div className="flex items-center gap-2">
+                                 {totalPages > 1 &&
+                                    <div className="flex items-center gap-2">
+                                    <span className="text-sm">Page</span>
+                                    <Select value={String(currentPage)} onValueChange={(value) => setCurrentPage(Number(value))}>
+                                    <SelectTrigger className="w-16 h-8">
+                                        <SelectValue placeholder="Page" />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                        {Array.from({ length: totalPages }, (_, i) => i + 1).map(pageNumber => (
+                                            <SelectItem key={pageNumber} value={String(pageNumber)}>{pageNumber}</SelectItem>
+                                        ))}
+                                    </SelectContent>
+                                    </Select>
+                                     <span className="text-sm text-muted-foreground">of {totalPages}</span>
+                                    </div>
+                                }
+                                <Button
+                                    variant="outline"
+                                    size="sm"
+                                    onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
+                                    disabled={currentPage === 1}
+                                >
+                                    Previous
+                                </Button>
+                                <Button
+                                    variant="outline"
+                                    size="sm"
+                                    onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
+                                    disabled={currentPage === totalPages}
+                                >
+                                    Next
+                                </Button>
+                            </div>
                         </div>
                     </div>
                 </CardContent>
