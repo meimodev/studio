@@ -44,17 +44,17 @@ export default function AppLayout({ children }: { children: ReactNode }) {
   const pathname = usePathname();
 
   const menuItems = [
-    { href: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
-    { href: '/members', icon: Users, label: 'Members' },
-    { href: '/income', icon: DollarSign, label: 'Income' },
-    { href: '/expenses', icon: CreditCard, label: 'Expenses' },
-    { href: '/reports', icon: AreaChart, label: 'Reports' },
-    { href: '/inventory', icon: Archive, label: 'Inventory' },
+    { href: '/dashboard', icon: LayoutDashboard, label: 'Dashboard', color: 'bg-chart-1/20 text-chart-1' },
+    { href: '/members', icon: Users, label: 'Members', color: 'bg-chart-2/20 text-chart-2' },
+    { href: '/income', icon: DollarSign, label: 'Income', color: 'bg-chart-3/20 text-chart-3' },
+    { href: '/expenses', icon: CreditCard, label: 'Expenses', color: 'bg-chart-4/20 text-chart-4' },
+    { href: '/reports', icon: AreaChart, label: 'Reports', color: 'bg-chart-5/20 text-chart-5' },
+    { href: '/inventory', icon: Archive, label: 'Inventory', color: 'bg-purple-500/20 text-purple-500' },
   ];
 
   const accountMenuItems = [
-    { href: '/billing', icon: ReceiptText, label: 'Billing' },
-    { href: '/settings', icon: Settings, label: 'Settings' },
+    { href: '/billing', icon: ReceiptText, label: 'Billing', color: 'bg-blue-500/20 text-blue-500' },
+    { href: '/settings', icon: Settings, label: 'Settings', color: 'bg-orange-500/20 text-orange-500' },
   ];
 
   return (
@@ -79,7 +79,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
                   className="[&_svg]:size-5"
                 >
                   <Link href={item.href}>
-                     <div className="flex h-8 w-8 items-center justify-center rounded-md bg-primary/10 text-primary group-data-[active=true]:bg-primary group-data-[active=true]:text-primary-foreground">
+                     <div className={`flex h-8 w-8 items-center justify-center rounded-md group-data-[active=true]:bg-primary group-data-[active=true]:text-primary-foreground ${!pathname.startsWith(item.href) ? item.color : ''}`}>
                         <item.icon className="h-5 w-5" />
                     </div>
                     <span>{item.label}</span>
@@ -103,7 +103,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
                   className="[&_svg]:size-5"
                 >
                   <Link href={item.href}>
-                    <div className="flex h-8 w-8 items-center justify-center rounded-md bg-primary/10 text-primary group-data-[active=true]:bg-primary group-data-[active=true]:text-primary-foreground">
+                    <div className={`flex h-8 w-8 items-center justify-center rounded-md group-data-[active=true]:bg-primary group-data-[active=true]:text-primary-foreground ${!pathname.startsWith(item.href) ? item.color : ''}`}>
                         <item.icon className="h-5 w-5" />
                     </div>
                     <span>{item.label}</span>
