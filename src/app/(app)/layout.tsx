@@ -12,6 +12,7 @@ import {
   SidebarInset,
   SidebarTrigger,
   SidebarSeparator,
+  SidebarFooter,
 } from '@/components/ui/sidebar';
 import {
   LayoutDashboard,
@@ -23,11 +24,21 @@ import {
   Menu,
   Church,
   ReceiptText,
-  CircleUser,
   Settings,
+  CircleUser,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import { Button } from '@/components/ui/button';
 
 export default function AppLayout({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -43,7 +54,6 @@ export default function AppLayout({ children }: { children: ReactNode }) {
 
   const accountMenuItems = [
     { href: '/billing', icon: ReceiptText, label: 'Billing' },
-    { href: '/account', icon: CircleUser, label: 'Account' },
     { href: '/settings', icon: Settings, label: 'Settings' },
   ];
 
@@ -52,7 +62,9 @@ export default function AppLayout({ children }: { children: ReactNode }) {
       <Sidebar>
         <SidebarHeader className="p-4">
           <div className="flex items-center gap-3">
-            <Church className="w-8 h-8 text-sidebar-primary" />
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/20 text-primary">
+                <Church className="w-6 h-6" />
+            </div>
             <h1 className="text-2xl font-semibold font-headline text-sidebar-foreground">Church Admin</h1>
           </div>
         </SidebarHeader>
@@ -62,12 +74,14 @@ export default function AppLayout({ children }: { children: ReactNode }) {
               <SidebarMenuItem key={item.href}>
                 <SidebarMenuButton
                   asChild
-                  isActive={pathname === item.href}
+                  isActive={pathname.startsWith(item.href)}
                   size="lg"
                   className="[&_svg]:size-5"
                 >
                   <Link href={item.href}>
-                    <item.icon />
+                     <div className="flex h-8 w-8 items-center justify-center rounded-md bg-primary/10 text-primary group-data-[active=true]:bg-primary group-data-[active=true]:text-primary-foreground">
+                        <item.icon className="h-5 w-5" />
+                    </div>
                     <span>{item.label}</span>
                   </Link>
                 </SidebarMenuButton>
@@ -76,18 +90,22 @@ export default function AppLayout({ children }: { children: ReactNode }) {
           </SidebarMenu>
 
           <SidebarSeparator className="my-4" />
-
+          <div className="px-4 text-sm font-medium text-muted-foreground mb-2">
+            Account
+          </div>
           <SidebarMenu className="gap-2">
             {accountMenuItems.map((item) => (
               <SidebarMenuItem key={item.href}>
                 <SidebarMenuButton
                   asChild
-                  isActive={pathname === item.href}
+                  isActive={pathname.startsWith(item.href)}
                   size="lg"
                   className="[&_svg]:size-5"
                 >
                   <Link href={item.href}>
-                    <item.icon />
+                    <div className="flex h-8 w-8 items-center justify-center rounded-md bg-primary/10 text-primary group-data-[active=true]:bg-primary group-data-[active=true]:text-primary-foreground">
+                        <item.icon className="h-5 w-5" />
+                    </div>
                     <span>{item.label}</span>
                   </Link>
                 </SidebarMenuButton>
@@ -96,6 +114,40 @@ export default function AppLayout({ children }: { children: ReactNode }) {
           </SidebarMenu>
 
         </SidebarContent>
+        <SidebarFooter>
+           <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" className="flex items-center justify-start gap-3 w-full h-auto p-3">
+                   <Avatar className="h-10 w-10">
+                    <AvatarImage src="https://placehold.co/100x100.png" alt="User" data-ai-hint="user avatar" />
+                    <AvatarFallback>U</AvatarFallback>
+                  </Avatar>
+                  <div className="text-left">
+                    <div className="font-semibold text-sidebar-foreground">Admin User</div>
+                    <div className="text-xs text-muted-foreground">admin@church.com</div>
+                  </div>
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent className="w-56" align="end" forceMount>
+                <DropdownMenuLabel className="font-normal">
+                  <div className="flex flex-col space-y-1">
+                    <p className="text-sm font-medium leading-none">Admin User</p>
+                    <p className="text-xs leading-none text-muted-foreground">
+                      admin@church.com
+                    </p>
+                  </div>
+                </DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem asChild>
+                    <Link href="/account">
+                        <CircleUser className="mr-2 h-4 w-4" />
+                        <span>Profile</span>
+                    </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem>Log out</DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+        </SidebarFooter>
       </Sidebar>
       <SidebarInset>
         <header className="flex items-center justify-between p-4 bg-background border-b md:hidden">
