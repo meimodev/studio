@@ -66,7 +66,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
     { href: '/income', icon: DollarSign, label: 'Income', color: 'bg-chart-3/20 text-chart-3' },
     { href: '/expenses', icon: CreditCard, label: 'Expense', color: 'bg-chart-4/20 text-chart-4' },
     { href: '/inventory', icon: Archive, label: 'Inventory', color: 'bg-purple-500/20 text-purple-500' },
-    { href: '/reports', icon: FileText, label: 'Report', color: 'bg-orange-500/20 text-orange-500' },
+    { href: '/reports', icon: FileText, label: 'Document', color: 'bg-orange-500/20 text-orange-500' },
   ];
 
   return (
