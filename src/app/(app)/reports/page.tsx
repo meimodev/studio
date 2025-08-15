@@ -7,6 +7,14 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Button } from "@/components/ui/button"
 import { DateRangePicker } from "@/components/date-range-picker"
 import { DateRange } from "react-day-picker"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
+import { Label } from "@/components/ui/label"
 
 const incomeData = [
   { date: "Apr 15", amount: 1200 },
@@ -82,6 +90,54 @@ export default function ReportsPage() {
             </CardContent>
           </Card>
       </div>
+
+       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <Card>
+            <CardHeader>
+              <CardTitle>Outgoing Document Report</CardTitle>
+              <CardDescription>Generate reports for documents sent out.</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+                <div className="space-y-2">
+                    <Label htmlFor="outgoing-doc-type">Document Type</Label>
+                    <Select>
+                        <SelectTrigger id="outgoing-doc-type">
+                            <SelectValue placeholder="Select a document type" />
+                        </SelectTrigger>
+                        <SelectContent>
+                            <SelectItem value="letters">Letters</SelectItem>
+                            <SelectItem value="invoices">Invoices</SelectItem>
+                            <SelectItem value="proposals">Proposals</SelectItem>
+                        </SelectContent>
+                    </Select>
+                </div>
+              <Button className="w-full">Generate Outgoing Report</Button>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardHeader>
+              <CardTitle>Incoming Document Report</CardTitle>
+               <CardDescription>Generate reports for documents received.</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+                <div className="space-y-2">
+                    <Label htmlFor="incoming-doc-type">Document Type</Label>
+                    <Select>
+                        <SelectTrigger id="incoming-doc-type">
+                            <SelectValue placeholder="Select a document type" />
+                        </SelectTrigger>
+                        <SelectContent>
+                             <SelectItem value="applications">Applications</SelectItem>
+                            <SelectItem value="receipts">Receipts</SelectItem>
+                            <SelectItem value="forms">Forms</SelectItem>
+                        </SelectContent>
+                    </Select>
+                </div>
+                <Button className="w-full">Generate Incoming Report</Button>
+            </CardContent>
+          </Card>
+      </div>
+
     </div>
   );
 }
