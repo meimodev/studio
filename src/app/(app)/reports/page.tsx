@@ -26,8 +26,7 @@ const expenseData = [
 
 
 export default function ReportsPage() {
-  const [incomeDate, setIncomeDate] = useState<DateRange | undefined>(undefined);
-  const [expenseDate, setExpenseDate] = useState<DateRange | undefined>(undefined);
+  const [date, setDate] = useState<DateRange | undefined>(undefined);
 
   return (
     <div className="flex flex-col gap-6">
@@ -35,15 +34,21 @@ export default function ReportsPage() {
         <h1 className="text-3xl font-bold font-headline">Report</h1>
         <p className="text-muted-foreground">Generate and view financial and document reports.</p>
       </div>
+      <Card>
+          <CardHeader>
+            <CardTitle>Financial Reports</CardTitle>
+            <CardDescription>View income and expenses over a specified period.</CardDescription>
+            <div className="flex flex-col sm:flex-row justify-between items-center pt-4 gap-4">
+              <DateRangePicker date={date} setDate={setDate} />
+              <Button className="w-full sm:w-auto">Generate Report</Button>
+            </div>
+          </CardHeader>
+      </Card>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <Card>
             <CardHeader>
               <CardTitle>Income Report</CardTitle>
-              <CardDescription>View income over a specified period.</CardDescription>
-              <div className="flex flex-col sm:flex-row justify-between items-center pt-4 gap-4">
-                <DateRangePicker date={incomeDate} setDate={setIncomeDate} />
-                <Button className="w-full sm:w-auto">Generate Report</Button>
-              </div>
+              <CardDescription>Income over the selected period.</CardDescription>
             </CardHeader>
             <CardContent>
               <div className="h-[350px] w-full">
@@ -61,11 +66,7 @@ export default function ReportsPage() {
           <Card>
             <CardHeader>
               <CardTitle>Expense Report</CardTitle>
-               <CardDescription>View expenses over a specified period.</CardDescription>
-                <div className="flex flex-col sm:flex-row justify-between items-center pt-4 gap-4">
-                    <DateRangePicker date={expenseDate} setDate={setExpenseDate} />
-                    <Button className="w-full sm:w-auto">Generate Report</Button>
-                </div>
+               <CardDescription>Expenses over the selected period.</CardDescription>
             </CardHeader>
             <CardContent>
               <div className="h-[350px]">
