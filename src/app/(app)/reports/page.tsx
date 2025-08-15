@@ -7,7 +7,6 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Button } from "@/components/ui/button"
 import { DateRangePicker } from "@/components/date-range-picker"
 import { DateRange } from "react-day-picker"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 
 const incomeData = [
   { date: "Apr 15", amount: 1200 },
@@ -25,20 +24,10 @@ const expenseData = [
   { date: "May 16", amount: 320 },
 ];
 
-const documentData = [
-  { name: "Jan", count: 12 },
-  { name: "Feb", count: 19 },
-  { name: "Mar", count: 3 },
-  { name: "Apr", count: 5 },
-  { name: "May", count: 2 },
-  { name: "Jun", count: 3 },
-];
-
 
 export default function ReportsPage() {
   const [incomeDate, setIncomeDate] = useState<DateRange | undefined>(undefined);
   const [expenseDate, setExpenseDate] = useState<DateRange | undefined>(undefined);
-  const [documentDate, setDocumentDate] = useState<DateRange | undefined>(undefined);
 
   return (
     <div className="flex flex-col gap-6">
@@ -46,13 +35,7 @@ export default function ReportsPage() {
         <h1 className="text-3xl font-bold font-headline">Report</h1>
         <p className="text-muted-foreground">Generate and view financial and document reports.</p>
       </div>
-      <Tabs defaultValue="income" className="w-full">
-        <TabsList className="grid w-full grid-cols-3">
-          <TabsTrigger value="income">Income Report</TabsTrigger>
-          <TabsTrigger value="expenses">Expense Report</TabsTrigger>
-          <TabsTrigger value="documents">Document Report</TabsTrigger>
-        </TabsList>
-        <TabsContent value="income" className="mt-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <Card>
             <CardHeader>
               <CardTitle>Income Report</CardTitle>
@@ -75,8 +58,6 @@ export default function ReportsPage() {
               </div>
             </CardContent>
           </Card>
-        </TabsContent>
-        <TabsContent value="expenses" className="mt-6">
           <Card>
             <CardHeader>
               <CardTitle>Expense Report</CardTitle>
@@ -99,32 +80,7 @@ export default function ReportsPage() {
               </div>
             </CardContent>
           </Card>
-        </TabsContent>
-         <TabsContent value="documents" className="mt-6">
-          <Card>
-            <CardHeader>
-              <CardTitle>Document Report</CardTitle>
-               <CardDescription>View document approvals over a specified period.</CardDescription>
-                <div className="flex flex-col sm:flex-row justify-between items-center pt-4 gap-4">
-                    <DateRangePicker date={documentDate} setDate={setDocumentDate} />
-                    <Button className="w-full sm:w-auto">Generate Report</Button>
-                </div>
-            </CardHeader>
-            <CardContent>
-              <div className="h-[350px]">
-                <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={documentData}>
-                    <XAxis dataKey="name" stroke="hsl(var(--muted-foreground))" fontSize={12} tickLine={false} axisLine={false} />
-                    <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(value) => `${value}`} />
-                    <Tooltip cursor={{ fill: 'hsl(var(--accent))' }} contentStyle={{ background: "hsl(var(--background))", border: "1px solid hsl(var(--border))", borderRadius: "var(--radius)" }}/>
-                    <Bar dataKey="count" name="Documents" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} />
-                  </BarChart>
-                </ResponsiveContainer>
-              </div>
-            </CardContent>
-          </Card>
-        </TabsContent>
-      </Tabs>
+      </div>
     </div>
   );
 }
