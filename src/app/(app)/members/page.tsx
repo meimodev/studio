@@ -188,7 +188,6 @@ export default function MembersPage() {
             <TableHeader>
               <TableRow>
                 <TableHead>Name</TableHead>
-                <TableHead>Column</TableHead>
                 <TableHead>Baptized</TableHead>
                 <TableHead>Sidi</TableHead>
                 <TableHead>
@@ -199,9 +198,9 @@ export default function MembersPage() {
             <TableBody>
               {paginatedMembers.map((member) => (
                 <TableRow key={member.id}>
-                  <TableCell className="font-medium">{member.account.name}</TableCell>
-                  <TableCell>
-                      <Badge variant="secondary">{member.column.name}</Badge>
+                  <TableCell className="font-medium">
+                    <div>{member.account.name}</div>
+                    <div className="text-sm text-muted-foreground">{member.column.name}</div>
                   </TableCell>
                   <TableCell>
                     {member.baptize ? 
