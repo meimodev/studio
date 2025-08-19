@@ -56,16 +56,23 @@ export default function MembersPage() {
   const [members, setMembers] = useState(membersData);
   const [open, setOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
+  const [columnFilter, setColumnFilter] = useState("All");
   const [pageSize, setPageSize] = useState(5);
   const [currentPage, setCurrentPage] = useState(1);
+
+  const availableColumns = useMemo(() => ["All", ...Array.from(new Set(membersData.map(m => m.column.name)))], []);
   
   const filteredMembers = useMemo(() => {
-    return members.filter(member =>
-        Object.values(member.account).some(value =>
+    return members.filter(member => {
+        const searchMatch = Object.values(member.account).some(value =>
             String(value).toLowerCase().includes(searchTerm.toLowerCase())
-        ) || member.column.name.toLowerCase().includes(searchTerm.toLowerCase())
-    );
-  }, [members, searchTerm]);
+        ) || member.column.name.toLowerCase().includes(searchTerm.toLowerCase());
+
+        const columnMatch = columnFilter === "All" || member.column.name === columnFilter;
+
+        return searchMatch && columnMatch;
+    });
+  }, [members, searchTerm, columnFilter]);
 
   const totalPages = Math.ceil(filteredMembers.length / pageSize);
 
@@ -169,8 +176,8 @@ export default function MembersPage() {
             <CardDescription>A list of all members in your church.</CardDescription>
         </CardHeader>
         <CardContent>
-            <div className="mb-4">
-                <div className="relative">
+            <div className="flex gap-4 mb-4">
+                <div className="relative flex-1">
                     <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
                     <Input
                         type="search"
@@ -183,6 +190,19 @@ export default function MembersPage() {
                         }}
                     />
                 </div>
+                <Select value={columnFilter} onValueChange={(value) => {
+                    setColumnFilter(value);
+                    setCurrentPage(1);
+                }}>
+                    <SelectTrigger className="w-[180px]">
+                        <SelectValue placeholder="Filter by column" />
+                    </SelectTrigger>
+                    <SelectContent>
+                        {availableColumns.map(col => (
+                            <SelectItem key={col} value={col}>{col}</SelectItem>
+                        ))}
+                    </SelectContent>
+                </Select>
             </div>
           <Table>
             <TableHeader>
@@ -292,3 +312,5 @@ export default function MembersPage() {
     </div>
   );
 }
+
+  
