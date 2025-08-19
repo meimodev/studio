@@ -4,8 +4,6 @@
 import { useState } from "react"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
-import { DateRangePicker } from "@/components/date-range-picker"
-import { DateRange } from "react-day-picker"
 import {
   Select,
   SelectContent,
@@ -16,7 +14,6 @@ import {
 import { Label } from "@/components/ui/label"
 
 export default function ReportsPage() {
-  const [date, setDate] = useState<DateRange | undefined>(undefined);
 
   return (
     <div className="flex flex-col gap-6">
@@ -24,17 +21,26 @@ export default function ReportsPage() {
         <h1 className="text-3xl font-bold font-headline">Report</h1>
         <p className="text-muted-foreground">Generate and view financial and document reports.</p>
       </div>
-      <Card>
-          <CardHeader>
-            <CardTitle>Financial Reports</CardTitle>
-            <CardDescription>View income and expenses over a specified period.</CardDescription>
-            <div className="flex flex-col sm:flex-row justify-between items-center pt-4 gap-4">
-              <DateRangePicker date={date} setDate={setDate} />
-            </div>
-          </CardHeader>
-      </Card>
 
        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <Card>
+            <CardHeader>
+              <CardTitle>Income Report</CardTitle>
+              <CardDescription>Generate a report of all income.</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Button className="w-full">Generate Income Report</Button>
+            </CardContent>
+          </Card>
+           <Card>
+            <CardHeader>
+              <CardTitle>Expense Report</CardTitle>
+              <CardDescription>Generate a report of all expenses.</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Button className="w-full">Generate Expense Report</Button>
+            </CardContent>
+          </Card>
           <Card>
             <CardHeader>
               <CardTitle>Outgoing Document Report</CardTitle>
