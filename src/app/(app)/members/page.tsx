@@ -183,10 +183,8 @@ export default function MembersPage() {
             <TableHeader>
               <TableRow>
                 <TableHead>Name</TableHead>
-                <TableHead className="hidden md:table-cell">Email</TableHead>
                 <TableHead>Column</TableHead>
                 <TableHead>Baptized</TableHead>
-                <TableHead>Date Joined</TableHead>
                 <TableHead>
                   <span className="sr-only">Actions</span>
                 </TableHead>
@@ -196,7 +194,6 @@ export default function MembersPage() {
               {paginatedMembers.map((member) => (
                 <TableRow key={member.id}>
                   <TableCell className="font-medium">{member.account.name}</TableCell>
-                  <TableCell className="hidden md:table-cell">{member.account.email}</TableCell>
                   <TableCell>
                       <Badge variant="secondary">{member.column.name}</Badge>
                   </TableCell>
@@ -206,7 +203,6 @@ export default function MembersPage() {
                         <XCircle className="h-5 w-5 text-red-500" />
                     }
                   </TableCell>
-                  <TableCell>{member.createdAt}</TableCell>
                   <TableCell className="text-right">
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
