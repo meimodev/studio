@@ -48,7 +48,6 @@ export default function ReportsPage() {
             <CardDescription>View income and expenses over a specified period.</CardDescription>
             <div className="flex flex-col sm:flex-row justify-between items-center pt-4 gap-4">
               <DateRangePicker date={date} setDate={setDate} />
-              <Button className="w-full sm:w-auto">Generate Report</Button>
             </div>
           </CardHeader>
       </Card>
@@ -69,6 +68,7 @@ export default function ReportsPage() {
                   </BarChart>
                 </ResponsiveContainer>
               </div>
+              <Button className="w-full mt-4">Generate Report</Button>
             </CardContent>
           </Card>
           <Card>
@@ -87,6 +87,7 @@ export default function ReportsPage() {
                   </BarChart>
                 </ResponsiveContainer>
               </div>
+               <Button className="w-full mt-4">Generate Report</Button>
             </CardContent>
           </Card>
       </div>
