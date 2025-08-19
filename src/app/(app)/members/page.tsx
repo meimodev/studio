@@ -42,14 +42,14 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
 
 const membersData = [
-  { id: 1, account: { name: "John Doe", email: "john.doe@example.com", phone: "123-456-7890" }, column: { name: "Alpha" }, baptize: true, createdAt: "2023-01-15" },
-  { id: 2, account: { name: "Jane Smith", email: "jane.smith@example.com", phone: "234-567-8901" }, column: { name: "Beta" }, baptize: false, createdAt: "2023-02-20" },
-  { id: 3, account: { name: "Sam Wilson", email: "sam.wilson@example.com", phone: "345-678-9012" }, column: { name: "Alpha" }, baptize: true, createdAt: "2023-03-10" },
-  { id: 4, account: { name: "Alice Johnson", email: "alice.j@example.com", phone: "456-789-0123" }, column: { name: "Gamma" }, baptize: false, createdAt: "2023-04-01" },
-  { id: 5, account: { name: "Michael Brown", email: "michael.b@example.com", phone: "567-890-1234" }, column: { name: "Beta" }, baptize: true, createdAt: "2023-05-12" },
-  { id: 6, account: { name: "Emily Davis", email: "emily.d@example.com", phone: "678-901-2345" }, column: { name: "Gamma" }, baptize: false, createdAt: "2023-06-18" },
-  { id: 7, account: { name: "David Garcia", email: "david.g@example.com", phone: "789-012-3456" }, column: { name: "Alpha" }, baptize: true, createdAt: "2023-07-22" },
-  { id: 8, account: { name: "Sarah Miller", email: "sarah.m@example.com", phone: "890-123-4567" }, column: { name: "Beta" }, baptize: false, createdAt: "2023-08-30" },
+  { id: 1, account: { name: "John Doe", email: "john.doe@example.com", phone: "123-456-7890" }, column: { name: "Alpha" }, baptize: true, sidi: false, createdAt: "2023-01-15" },
+  { id: 2, account: { name: "Jane Smith", email: "jane.smith@example.com", phone: "234-567-8901" }, column: { name: "Beta" }, baptize: false, sidi: true, createdAt: "2023-02-20" },
+  { id: 3, account: { name: "Sam Wilson", email: "sam.wilson@example.com", phone: "345-678-9012" }, column: { name: "Alpha" }, baptize: true, sidi: true, createdAt: "2023-03-10" },
+  { id: 4, account: { name: "Alice Johnson", email: "alice.j@example.com", phone: "456-789-0123" }, column: { name: "Gamma" }, baptize: false, sidi: false, createdAt: "2023-04-01" },
+  { id: 5, account: { name: "Michael Brown", email: "michael.b@example.com", phone: "567-890-1234" }, column: { name: "Beta" }, baptize: true, sidi: true, createdAt: "2023-05-12" },
+  { id: 6, account: { name: "Emily Davis", email: "emily.d@example.com", phone: "678-901-2345" }, column: { name: "Gamma" }, baptize: false, sidi: false, createdAt: "2023-06-18" },
+  { id: 7, account: { name: "David Garcia", email: "david.g@example.com", phone: "789-012-3456" }, column: { name: "Alpha" }, baptize: true, sidi: true, createdAt: "2023-07-22" },
+  { id: 8, account: { name: "Sarah Miller", email: "sarah.m@example.com", phone: "890-123-4567" }, column: { name: "Beta" }, baptize: false, sidi: false, createdAt: "2023-08-30" },
 ];
 
 export default function MembersPage() {
@@ -91,6 +91,7 @@ export default function MembersPage() {
       },
       column: { name: formData.get("column") as string },
       baptize: (formData.get("baptize") as string) === "on",
+      sidi: (formData.get("sidi") as string) === "on",
       createdAt: new Date().toISOString().split('T')[0],
     };
     setMembers([...members, newMember]);
@@ -149,6 +150,10 @@ export default function MembersPage() {
                     <Checkbox id="baptize" name="baptize" />
                     <Label htmlFor="baptize">Baptized</Label>
                 </div>
+                <div className="flex items-center space-x-2">
+                    <Checkbox id="sidi" name="sidi" />
+                    <Label htmlFor="sidi">Sidi</Label>
+                </div>
               </div>
               <SheetFooter>
                 <Button type="submit">Save Member</Button>
@@ -185,6 +190,7 @@ export default function MembersPage() {
                 <TableHead>Name</TableHead>
                 <TableHead>Column</TableHead>
                 <TableHead>Baptized</TableHead>
+                <TableHead>Sidi</TableHead>
                 <TableHead>
                   <span className="sr-only">Actions</span>
                 </TableHead>
@@ -199,6 +205,12 @@ export default function MembersPage() {
                   </TableCell>
                   <TableCell>
                     {member.baptize ? 
+                        <CheckCircle className="h-5 w-5 text-green-500" /> : 
+                        <XCircle className="h-5 w-5 text-red-500" />
+                    }
+                  </TableCell>
+                  <TableCell>
+                    {member.sidi ? 
                         <CheckCircle className="h-5 w-5 text-green-500" /> : 
                         <XCircle className="h-5 w-5 text-red-500" />
                     }
