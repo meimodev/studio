@@ -57,7 +57,6 @@ export default function AppLayout({ children }: { children: ReactNode }) {
   const accountMenuItems = [
     { href: '/column', icon: Hash, label: 'Columns', color: 'bg-green-500/20 text-green-500' },
     { href: '/billing', icon: ReceiptText, label: 'Billing', color: 'bg-blue-500/20 text-blue-500' },
-    { href: '/document', icon: FileText, label: 'Documents', color: 'bg-orange-500/20 text-orange-500' },
   ];
 
   const churchMenuItem = { href: '/church', icon: Church, label: 'Church', color: 'bg-red-500/20 text-red-500' };
@@ -66,7 +65,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
     { href: '/income', icon: DollarSign, label: 'Income', color: 'bg-chart-3/20 text-chart-3' },
     { href: '/expenses', icon: CreditCard, label: 'Expenses', color: 'bg-chart-4/20 text-chart-4' },
     { href: '/inventory', icon: Archive, label: 'Inventory', color: 'bg-purple-500/20 text-purple-500' },
-    { href: '/reports', icon: FileText, label: 'Documents', color: 'bg-orange-500/20 text-orange-500' },
+    { href: '/reports', icon: FileText, label: 'Reports', color: 'bg-orange-500/20 text-orange-500' },
   ];
 
   return (
@@ -162,6 +161,21 @@ export default function AppLayout({ children }: { children: ReactNode }) {
                 </SidebarMenuButton>
               </SidebarMenuItem>
             ))}
+            <SidebarMenuItem>
+                <SidebarMenuButton
+                  asChild
+                  isActive={pathname.startsWith('/document')}
+                  size="lg"
+                  className="[&_svg]:size-5"
+                >
+                  <Link href={'/document'}>
+                     <div className={`flex h-8 w-8 items-center justify-center rounded-md group-data-[active=true]:bg-primary group-data-[active=true]:text-primary-foreground ${!pathname.startsWith('/document') ? 'bg-orange-500/20 text-orange-500' : ''}`}>
+                        <FileText className="h-5 w-5" />
+                    </div>
+                    <span>Document</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
           </SidebarMenu>
 
         </SidebarContent>
