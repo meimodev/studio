@@ -18,63 +18,62 @@ export default function AccountProfilePage() {
   return (
     <div className="flex flex-col gap-6">
         <div>
-            <h1 className="text-3xl font-bold font-headline">Account</h1>
-            <p className="text-muted-foreground">Manage your personal information.</p>
+            <h1 className="text-3xl font-bold font-headline">Akun</h1>
+            <p className="text-muted-foreground">Kelola informasi pribadi Anda.</p>
         </div>
       <Card>
         <CardHeader>
-          <CardTitle>Profile</CardTitle>
+          <CardTitle>Profil</CardTitle>
           <CardDescription>
-            This is your personal account. Your name and picture are visible to other church members.
+            Ini adalah akun pribadi Anda. Nama dan gambar Anda dapat dilihat oleh anggota gereja lainnya.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
             <div className="flex items-center gap-4">
                  <Avatar className="h-20 w-20">
-                    <AvatarImage src="https://placehold.co/100x100.png" alt="User" data-ai-hint="user avatar" />
-                    <AvatarFallback>U</AvatarFallback>
+                    <AvatarImage src="https://placehold.co/100x100.png" alt="Pengguna" data-ai-hint="user avatar" />
+                    <AvatarFallback>P</AvatarFallback>
                 </Avatar>
-                <Button variant="outline">Change Picture</Button>
+                <Button variant="outline">Ganti Foto</Button>
             </div>
           <div className="space-y-2">
-            <Label htmlFor="full-name">Full Name</Label>
-            <Input id="full-name" defaultValue="Admin User" />
+            <Label htmlFor="full-name">Nama Lengkap</Label>
+            <Input id="full-name" defaultValue="Pengguna Admin" />
           </div>
           <div className="space-y-2">
             <Label htmlFor="email">Email</Label>
-            <Input id="email" type="email" defaultValue="admin@church.com" />
+            <Input id="email" type="email" defaultValue="admin@gereja.com" />
           </div>
         </CardContent>
         <CardFooter>
-          <Button>Save Changes</Button>
+          <Button>Simpan Perubahan</Button>
         </CardFooter>
       </Card>
        <Card>
         <CardHeader>
-          <CardTitle>Password</CardTitle>
+          <CardTitle>Kata Sandi</CardTitle>
           <CardDescription>
-            Manage your password here. It's a good practice to use a strong, unique password.
+            Kelola kata sandi Anda di sini. Merupakan praktik yang baik untuk menggunakan kata sandi yang kuat dan unik.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
           <div className="space-y-2">
-            <Label htmlFor="current-password">Current Password</Label>
+            <Label htmlFor="current-password">Kata Sandi Saat Ini</Label>
             <Input id="current-password" type="password" />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="new-password">New Password</Label>
+            <Label htmlFor="new-password">Kata Sandi Baru</Label>
             <Input id="new-password" type="password" />
           </div>
            <div className="space-y-2">
-            <Label htmlFor="confirm-password">Confirm New Password</Label>
+            <Label htmlFor="confirm-password">Konfirmasi Kata Sandi Baru</Label>
             <Input id="confirm-password" type="password" />
           </div>
         </CardContent>
         <CardFooter>
-          <Button>Change Password</Button>
+          <Button>Ubah Kata Sandi</Button>
         </CardFooter>
       </Card>
     </div>
   );
 }
-

@@ -31,14 +31,14 @@ import {
 import { Input } from "@/components/ui/input";
 
 const billingData = [
-  { id: 1, bill: "Web Hosting", dueDate: "2024-06-01", amount: 25.00, status: "Paid" },
-  { id: 2, bill: "Software Subscription", dueDate: "2024-06-15", amount: 49.99, status: "Pending" },
-  { id: 3, bill: "Insurance Premium", dueDate: "2024-05-30", amount: 150.00, status: "Overdue" },
-  { id: 4, bill: "Phone Service", dueDate: "2024-06-20", amount: 75.50, status: "Pending" },
-  { id: 5, bill: "Electricity Bill", dueDate: "2024-06-25", amount: 120.00, status: "Pending" },
-  { id: 6, bill: "Water Bill", dueDate: "2024-06-25", amount: 60.00, status: "Paid" },
-  { id: 7, bill: "Internet Service", dueDate: "2024-07-01", amount: 80.00, status: "Pending" },
-  { id: 8, bill: "Cleaning Services", dueDate: "2024-06-30", amount: 200.00, status: "Overdue" },
+  { id: 1, bill: "Hosting Web", dueDate: "2024-06-01", amount: 25.00, status: "Dibayar" },
+  { id: 2, bill: "Langganan Perangkat Lunak", dueDate: "2024-06-15", amount: 49.99, status: "Tertunda" },
+  { id: 3, bill: "Premi Asuransi", dueDate: "2024-05-30", amount: 150.00, status: "Jatuh Tempo" },
+  { id: 4, bill: "Layanan Telepon", dueDate: "2024-06-20", amount: 75.50, status: "Tertunda" },
+  { id: 5, bill: "Tagihan Listrik", dueDate: "2024-06-25", amount: 120.00, status: "Tertunda" },
+  { id: 6, bill: "Tagihan Air", dueDate: "2024-06-25", amount: 60.00, status: "Dibayar" },
+  { id: 7, bill: "Layanan Internet", dueDate: "2024-07-01", amount: 80.00, status: "Tertunda" },
+  { id: 8, bill: "Layanan Kebersihan", dueDate: "2024-06-30", amount: 200.00, status: "Jatuh Tempo" },
 ];
 
 export default function BillingPage() {
@@ -69,28 +69,35 @@ export default function BillingPage() {
 
     const getStatusVariant = (status: string) => {
         switch (status) {
-            case "Paid":
+            case "Dibayar":
                 return "default";
-            case "Pending":
+            case "Tertunda":
                 return "secondary";
-            case "Overdue":
+            case "Jatuh Tempo":
                 return "destructive";
             default:
                 return "outline";
         }
     };
+    
+    const translateStatus = (status: string) => {
+        if (status === "Paid") return "Dibayar";
+        if (status === "Pending") return "Tertunda";
+        if (status === "Overdue") return "Jatuh Tempo";
+        return status;
+    }
 
     return (
         <div className="flex flex-col gap-6">
             <div>
-                <h1 className="text-3xl font-bold font-headline">Billing</h1>
-                <p className="text-muted-foreground">Manage and pay your church's bills.</p>
+                <h1 className="text-3xl font-bold font-headline">Tagihan</h1>
+                <p className="text-muted-foreground">Kelola dan bayar tagihan gereja Anda.</p>
             </div>
 
             <Card>
                  <CardHeader>
-                    <CardTitle>Current Bills</CardTitle>
-                    <CardDescription>An overview of outstanding and paid bills.</CardDescription>
+                    <CardTitle>Tagihan Saat Ini</CardTitle>
+                    <CardDescription>Gambaran umum tagihan yang belum dibayar dan sudah dibayar.</CardDescription>
                 </CardHeader>
                 <CardContent>
                     <div className="mb-4">
@@ -98,7 +105,7 @@ export default function BillingPage() {
                             <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
                             <Input
                                 type="search"
-                                placeholder="Search bills..."
+                                placeholder="Cari tagihan..."
                                 className="pl-8 w-full"
                                 value={searchTerm}
                                 onChange={(e) => {
@@ -111,12 +118,12 @@ export default function BillingPage() {
                     <Table>
                         <TableHeader>
                             <TableRow>
-                                <TableHead>Bill</TableHead>
-                                <TableHead>Due Date</TableHead>
-                                <TableHead className="text-right">Amount</TableHead>
+                                <TableHead>Tagihan</TableHead>
+                                <TableHead>Jatuh Tempo</TableHead>
+                                <TableHead className="text-right">Jumlah</TableHead>
                                 <TableHead>Status</TableHead>
                                 <TableHead>
-                                    <span className="sr-only">Actions</span>
+                                    <span className="sr-only">Tindakan</span>
                                 </TableHead>
                             </TableRow>
                         </TableHeader>
@@ -127,20 +134,20 @@ export default function BillingPage() {
                                     <TableCell>{item.dueDate}</TableCell>
                                     <TableCell className="text-right font-semibold">${item.amount.toFixed(2)}</TableCell>
                                     <TableCell>
-                                        <Badge variant={getStatusVariant(item.status) as any}>{item.status}</Badge>
+                                        <Badge variant={getStatusVariant(item.status) as any}>{translateStatus(item.status)}</Badge>
                                     </TableCell>
                                     <TableCell className="text-right">
                                         <DropdownMenu>
                                             <DropdownMenuTrigger asChild>
                                                 <Button aria-haspopup="true" size="icon" variant="ghost">
                                                     <MoreHorizontal className="h-4 w-4" />
-                                                    <span className="sr-only">Toggle menu</span>
+                                                    <span className="sr-only">Buka menu</span>
                                                 </Button>
                                             </DropdownMenuTrigger>
                                             <DropdownMenuContent align="end">
-                                                <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                                                <DropdownMenuItem>Pay Now</DropdownMenuItem>
-                                                <DropdownMenuItem>View Details</DropdownMenuItem>
+                                                <DropdownMenuLabel>Tindakan</DropdownMenuLabel>
+                                                <DropdownMenuItem>Bayar Sekarang</DropdownMenuItem>
+                                                <DropdownMenuItem>Lihat Detail</DropdownMenuItem>
                                             </DropdownMenuContent>
                                         </DropdownMenu>
                                     </TableCell>
@@ -150,11 +157,11 @@ export default function BillingPage() {
                     </Table>
                     <div className="flex justify-between items-center mt-4">
                         <span className="text-sm text-muted-foreground">
-                            Showing {paginatedBills.length} of {filteredBills.length} bills
+                            Menampilkan {paginatedBills.length} dari {filteredBills.length} tagihan
                         </span>
                          <div className="flex items-center gap-4">
                             <div className="flex items-center gap-2">
-                                <span className="text-sm">Rows per page</span>
+                                <span className="text-sm">Baris per halaman</span>
                                 <Select value={String(pageSize)} onValueChange={handlePageSizeChange}>
                                     <SelectTrigger className="w-20 h-8">
                                         <SelectValue placeholder={pageSize} />
@@ -169,10 +176,10 @@ export default function BillingPage() {
                             <div className="flex items-center gap-2">
                                 {totalPages > 1 &&
                                     <div className="flex items-center gap-2">
-                                    <span className="text-sm">Page</span>
+                                    <span className="text-sm">Halaman</span>
                                     <Select value={String(currentPage)} onValueChange={(value) => setCurrentPage(Number(value))}>
                                     <SelectTrigger className="w-16 h-8">
-                                        <SelectValue placeholder="Page" />
+                                        <SelectValue placeholder="Halaman" />
                                     </SelectTrigger>
                                     <SelectContent>
                                         {Array.from({ length: totalPages }, (_, i) => i + 1).map(pageNumber => (
@@ -180,7 +187,7 @@ export default function BillingPage() {
                                         ))}
                                     </SelectContent>
                                     </Select>
-                                     <span className="text-sm text-muted-foreground">of {totalPages}</span>
+                                     <span className="text-sm text-muted-foreground">dari {totalPages}</span>
                                     </div>
                                 }
                                 <Button
@@ -189,7 +196,7 @@ export default function BillingPage() {
                                     onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
                                     disabled={currentPage === 1}
                                 >
-                                    Previous
+                                    Sebelumnya
                                 </Button>
                                 <Button
                                     variant="outline"
@@ -197,7 +204,7 @@ export default function BillingPage() {
                                     onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
                                     disabled={currentPage === totalPages}
                                 >
-                                    Next
+                                    Berikutnya
                                 </Button>
                             </div>
                         </div>

@@ -39,14 +39,14 @@ import {
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 const inventoryData = [
-  { id: 1, name: "Chairs", quantity: 150, status: "In Stock" },
-  { id: 2, name: "Hymn Books", quantity: 25, status: "Low Stock" },
-  { id: 3, name: "Communion Wafers", quantity: 500, status: "In Stock" },
-  { id: 4, name: "Projector Bulbs", quantity: 0, status: "Out of Stock" },
-  { id: 5, name: "Offering Envelopes", quantity: 1000, status: "In Stock" },
-  { id: 6, name: "Bibles", quantity: 45, status: "In Stock" },
-  { id: 7, name: "Candles", quantity: 15, status: "Low Stock" },
-  { id: 8, name: "Microphones", quantity: 8, status: "In Stock" },
+  { id: 1, name: "Kursi", quantity: 150, status: "Tersedia" },
+  { id: 2, name: "Buku Nyanyian", quantity: 25, status: "Stok Rendah" },
+  { id: 3, name: "Roti Perjamuan", quantity: 500, status: "Tersedia" },
+  { id: 4, name: "Lampu Proyektor", quantity: 0, status: "Habis" },
+  { id: 5, name: "Amplop Persembahan", quantity: 1000, status: "Tersedia" },
+  { id: 6, name: "Alkitab", quantity: 45, status: "Tersedia" },
+  { id: 7, name: "Lilin", quantity: 15, status: "Stok Rendah" },
+  { id: 8, name: "Mikrofon", quantity: 8, status: "Tersedia" },
 ];
 
 export default function InventoryPage() {
@@ -78,11 +78,11 @@ export default function InventoryPage() {
 
     const getStatusVariant = (status: string) => {
         switch (status) {
-            case "In Stock":
+            case "Tersedia":
                 return "default";
-            case "Low Stock":
+            case "Stok Rendah":
                 return "secondary";
-            case "Out of Stock":
+            case "Habis":
                 return "destructive";
             default:
                 return "outline";
@@ -93,9 +93,9 @@ export default function InventoryPage() {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
     const quantity = parseInt(formData.get("quantity") as string);
-    let status = "In Stock";
-    if (quantity === 0) status = "Out of Stock";
-    else if (quantity < 30) status = "Low Stock";
+    let status = "Tersedia";
+    if (quantity === 0) status = "Habis";
+    else if (quantity < 30) status = "Stok Rendah";
 
     const newItem = {
       id: inventory.length + 1,
@@ -108,37 +108,44 @@ export default function InventoryPage() {
     event.currentTarget.reset();
   };
 
+    const translateStatus = (status: string) => {
+        if (status === "In Stock") return "Tersedia";
+        if (status === "Low Stock") return "Stok Rendah";
+        if (status === "Out of Stock") return "Habis";
+        return status;
+    }
+
 
     return (
         <div className="flex flex-col gap-6">
             <div className="flex justify-between items-center">
                 <div>
-                    <h1 className="text-3xl font-bold font-headline">Inventory</h1>
-                    <p className="text-muted-foreground">Keep track of church assets and supplies.</p>
+                    <h1 className="text-3xl font-bold font-headline">Inventaris</h1>
+                    <p className="text-muted-foreground">Lacak aset dan persediaan gereja.</p>
                 </div>
                 <Sheet open={open} onOpenChange={setOpen}>
                     <SheetTrigger asChild>
                         <Button>
-                            <PlusCircle className="mr-2 h-4 w-4" /> Add Item
+                            <PlusCircle className="mr-2 h-4 w-4" /> Tambah Barang
                         </Button>
                     </SheetTrigger>
                     <SheetContent>
                         <form onSubmit={handleAddItem}>
                             <SheetHeader>
-                                <SheetTitle>Add New Inventory Item</SheetTitle>
+                                <SheetTitle>Tambah Barang Inventaris Baru</SheetTitle>
                             </SheetHeader>
                             <div className="space-y-4 py-4">
                                 <div className="space-y-2">
-                                    <Label htmlFor="name">Item Name</Label>
-                                    <Input id="name" name="name" placeholder="e.g., Chairs" required />
+                                    <Label htmlFor="name">Nama Barang</Label>
+                                    <Input id="name" name="name" placeholder="misalnya, Kursi" required />
                                 </div>
                                 <div className="space-y-2">
-                                    <Label htmlFor="quantity">Quantity</Label>
+                                    <Label htmlFor="quantity">Kuantitas</Label>
                                     <Input id="quantity" name="quantity" type="number" placeholder="0" required />
                                 </div>
                             </div>
                             <SheetFooter>
-                                <Button type="submit">Save Item</Button>
+                                <Button type="submit">Simpan Barang</Button>
                             </SheetFooter>
                         </form>
                     </SheetContent>
@@ -147,8 +154,8 @@ export default function InventoryPage() {
 
             <Card>
                  <CardHeader>
-                    <CardTitle>Inventory List</CardTitle>
-                    <CardDescription>All physical assets and supplies.</CardDescription>
+                    <CardTitle>Daftar Inventaris</CardTitle>
+                    <CardDescription>Semua aset fisik dan persediaan.</CardDescription>
                 </CardHeader>
                 <CardContent>
                     <div className="mb-4">
@@ -156,7 +163,7 @@ export default function InventoryPage() {
                             <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
                             <Input
                                 type="search"
-                                placeholder="Search inventory..."
+                                placeholder="Cari inventaris..."
                                 className="pl-8 w-full"
                                 value={searchTerm}
                                 onChange={(e) => {
@@ -169,11 +176,11 @@ export default function InventoryPage() {
                     <Table>
                         <TableHeader>
                             <TableRow>
-                                <TableHead>Item Name</TableHead>
-                                <TableHead className="text-center">Quantity</TableHead>
+                                <TableHead>Nama Barang</TableHead>
+                                <TableHead className="text-center">Kuantitas</TableHead>
                                 <TableHead>Status</TableHead>
                                 <TableHead>
-                                    <span className="sr-only">Actions</span>
+                                    <span className="sr-only">Tindakan</span>
                                 </TableHead>
                             </TableRow>
                         </TableHeader>
@@ -183,19 +190,19 @@ export default function InventoryPage() {
                                     <TableCell className="font-medium">{item.name}</TableCell>
                                     <TableCell className="text-center">{item.quantity}</TableCell>
                                     <TableCell>
-                                        <Badge variant={getStatusVariant(item.status) as any}>{item.status}</Badge>
+                                        <Badge variant={getStatusVariant(item.status) as any}>{translateStatus(item.status)}</Badge>
                                     </TableCell>
                                     <TableCell className="text-right">
                                         <DropdownMenu>
                                             <DropdownMenuTrigger asChild>
                                                 <Button aria-haspopup="true" size="icon" variant="ghost">
                                                     <MoreHorizontal className="h-4 w-4" />
-                                                    <span className="sr-only">Toggle menu</span>
+                                                    <span className="sr-only">Buka menu</span>
                                                 </Button>
                                             </DropdownMenuTrigger>
                                             <DropdownMenuContent align="end">
-                                                <DropdownMenuItem>Update Quantity</DropdownMenuItem>
-                                                <DropdownMenuItem className="text-destructive">Remove Item</DropdownMenuItem>
+                                                <DropdownMenuItem>Perbarui Kuantitas</DropdownMenuItem>
+                                                <DropdownMenuItem className="text-destructive">Hapus Barang</DropdownMenuItem>
                                             </DropdownMenuContent>
                                         </DropdownMenu>
                                     </TableCell>
@@ -205,11 +212,11 @@ export default function InventoryPage() {
                     </Table>
                     <div className="flex justify-between items-center mt-4">
                         <span className="text-sm text-muted-foreground">
-                            Showing {paginatedInventory.length} of {filteredInventory.length} items
+                            Menampilkan {paginatedInventory.length} dari {filteredInventory.length} barang
                         </span>
                         <div className="flex items-center gap-4">
                             <div className="flex items-center gap-2">
-                                <span className="text-sm">Rows per page</span>
+                                <span className="text-sm">Baris per halaman</span>
                                 <Select value={String(pageSize)} onValueChange={handlePageSizeChange}>
                                     <SelectTrigger className="w-20 h-8">
                                         <SelectValue placeholder={pageSize} />
@@ -224,10 +231,10 @@ export default function InventoryPage() {
                             <div className="flex items-center gap-2">
                                  {totalPages > 1 &&
                                     <div className="flex items-center gap-2">
-                                    <span className="text-sm">Page</span>
+                                    <span className="text-sm">Halaman</span>
                                     <Select value={String(currentPage)} onValueChange={(value) => setCurrentPage(Number(value))}>
                                     <SelectTrigger className="w-16 h-8">
-                                        <SelectValue placeholder="Page" />
+                                        <SelectValue placeholder="Halaman" />
                                     </SelectTrigger>
                                     <SelectContent>
                                         {Array.from({ length: totalPages }, (_, i) => i + 1).map(pageNumber => (
@@ -235,7 +242,7 @@ export default function InventoryPage() {
                                         ))}
                                     </SelectContent>
                                     </Select>
-                                     <span className="text-sm text-muted-foreground">of {totalPages}</span>
+                                     <span className="text-sm text-muted-foreground">dari {totalPages}</span>
                                     </div>
                                 }
                                 <Button
@@ -244,7 +251,7 @@ export default function InventoryPage() {
                                     onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
                                     disabled={currentPage === 1}
                                 >
-                                    Previous
+                                    Sebelumnya
                                 </Button>
                                 <Button
                                     variant="outline"
@@ -252,7 +259,7 @@ export default function InventoryPage() {
                                     onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
                                     disabled={currentPage === totalPages}
                                 >
-                                    Next
+                                    Berikutnya
                                 </Button>
                             </div>
                         </div>

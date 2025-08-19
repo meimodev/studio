@@ -45,7 +45,7 @@ interface Column {
 }
 
 const initialColumns: Column[] = [
-  { id: 1, number: 101, name: "Alpha" },
+  { id: 1, number: 101, name: "Alfa" },
   { id: 2, number: 102, name: "Beta" },
   { id: 3, number: 103, name: "Gamma" },
   { id: 4, number: 201, name: "Delta" },
@@ -123,32 +123,32 @@ export default function ColumnManagementPage() {
     <div className="flex flex-col gap-6">
       <div className="flex justify-between items-center">
         <div>
-            <h1 className="text-3xl font-bold font-headline">Column Management</h1>
-            <p className="text-muted-foreground">Manage your church's columns.</p>
+            <h1 className="text-3xl font-bold font-headline">Manajemen Kolom</h1>
+            <p className="text-muted-foreground">Kelola kolom gereja Anda.</p>
         </div>
         <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger asChild>
             <Button onClick={openSheet}>
-              <PlusCircle className="mr-2 h-4 w-4" /> Add Column
+              <PlusCircle className="mr-2 h-4 w-4" /> Tambah Kolom
             </Button>
           </SheetTrigger>
           <SheetContent>
             <form onSubmit={handleAddOrUpdateColumn}>
               <SheetHeader>
-                <SheetTitle>{editingColumn ? 'Edit Column' : 'Add New Column'}</SheetTitle>
+                <SheetTitle>{editingColumn ? 'Ubah Kolom' : 'Tambah Kolom Baru'}</SheetTitle>
               </SheetHeader>
               <div className="space-y-4 py-4">
                 <div className="space-y-2">
-                  <Label htmlFor="number">Column Number</Label>
-                  <Input id="number" name="number" type="number" placeholder="e.g., 101" defaultValue={editingColumn?.number} required />
+                  <Label htmlFor="number">Nomor Kolom</Label>
+                  <Input id="number" name="number" type="number" placeholder="misalnya, 101" defaultValue={editingColumn?.number} required />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="name">Column Name</Label>
-                  <Input id="name" name="name" placeholder="e.g., Alpha" defaultValue={editingColumn?.name} required />
+                  <Label htmlFor="name">Nama Kolom</Label>
+                  <Input id="name" name="name" placeholder="misalnya, Alfa" defaultValue={editingColumn?.name} required />
                 </div>
               </div>
               <SheetFooter>
-                <Button type="submit">{editingColumn ? 'Save Changes' : 'Save Column'}</Button>
+                <Button type="submit">{editingColumn ? 'Simpan Perubahan' : 'Simpan Kolom'}</Button>
               </SheetFooter>
             </form>
           </SheetContent>
@@ -157,8 +157,8 @@ export default function ColumnManagementPage() {
 
       <Card>
         <CardHeader>
-            <CardTitle>Column List</CardTitle>
-            <CardDescription>Total columns: {columns.length}</CardDescription>
+            <CardTitle>Daftar Kolom</CardTitle>
+            <CardDescription>Total kolom: {columns.length}</CardDescription>
         </CardHeader>
         <CardContent>
             <div className="mb-4">
@@ -166,7 +166,7 @@ export default function ColumnManagementPage() {
                     <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
                     <Input
                         type="search"
-                        placeholder="Search columns..."
+                        placeholder="Cari kolom..."
                         className="pl-8 w-full"
                         value={searchTerm}
                         onChange={(e) => {
@@ -179,10 +179,10 @@ export default function ColumnManagementPage() {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Number</TableHead>
-                <TableHead>Name</TableHead>
+                <TableHead>Nomor</TableHead>
+                <TableHead>Nama</TableHead>
                 <TableHead>
-                  <span className="sr-only">Actions</span>
+                  <span className="sr-only">Tindakan</span>
                 </TableHead>
               </TableRow>
             </TableHeader>
@@ -196,13 +196,13 @@ export default function ColumnManagementPage() {
                       <DropdownMenuTrigger asChild>
                         <Button aria-haspopup="true" size="icon" variant="ghost">
                           <MoreHorizontal className="h-4 w-4" />
-                          <span className="sr-only">Toggle menu</span>
+                          <span className="sr-only">Buka menu</span>
                         </Button>
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end">
-                        <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                        <DropdownMenuItem onClick={() => handleEdit(column)}>Edit</DropdownMenuItem>
-                        <DropdownMenuItem className="text-destructive" onClick={() => handleDelete(column.id)}>Delete</DropdownMenuItem>
+                        <DropdownMenuLabel>Tindakan</DropdownMenuLabel>
+                        <DropdownMenuItem onClick={() => handleEdit(column)}>Ubah</DropdownMenuItem>
+                        <DropdownMenuItem className="text-destructive" onClick={() => handleDelete(column.id)}>Hapus</DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
                   </TableCell>
@@ -212,11 +212,11 @@ export default function ColumnManagementPage() {
           </Table>
             <div className="flex justify-between items-center mt-4">
                 <span className="text-sm text-muted-foreground">
-                    Showing {paginatedColumns.length} of {filteredColumns.length} columns
+                    Menampilkan {paginatedColumns.length} dari {filteredColumns.length} kolom
                 </span>
                 <div className="flex items-center gap-4">
                     <div className="flex items-center gap-2">
-                        <span className="text-sm">Rows per page</span>
+                        <span className="text-sm">Baris per halaman</span>
                         <Select value={String(pageSize)} onValueChange={handlePageSizeChange}>
                             <SelectTrigger className="w-20 h-8">
                                 <SelectValue placeholder={pageSize} />
@@ -231,10 +231,10 @@ export default function ColumnManagementPage() {
                     <div className="flex items-center gap-2">
                         {totalPages > 1 &&
                             <div className="flex items-center gap-2">
-                            <span className="text-sm">Page</span>
+                            <span className="text-sm">Halaman</span>
                             <Select value={String(currentPage)} onValueChange={(value) => setCurrentPage(Number(value))}>
                             <SelectTrigger className="w-16 h-8">
-                                <SelectValue placeholder="Page" />
+                                <SelectValue placeholder="Halaman" />
                             </SelectTrigger>
                             <SelectContent>
                                 {Array.from({ length: totalPages }, (_, i) => i + 1).map(pageNumber => (
@@ -242,7 +242,7 @@ export default function ColumnManagementPage() {
                                 ))}
                             </SelectContent>
                             </Select>
-                             <span className="text-sm text-muted-foreground">of {totalPages}</span>
+                             <span className="text-sm text-muted-foreground">dari {totalPages}</span>
                             </div>
                         }
                         <Button
@@ -251,7 +251,7 @@ export default function ColumnManagementPage() {
                             onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
                             disabled={currentPage === 1}
                         >
-                            Previous
+                            Sebelumnya
                         </Button>
                         <Button
                             variant="outline"
@@ -259,7 +259,7 @@ export default function ColumnManagementPage() {
                             onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
                             disabled={currentPage === totalPages}
                         >
-                            Next
+                            Berikutnya
                         </Button>
                     </div>
                 </div>

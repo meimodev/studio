@@ -24,14 +24,14 @@ import { Label } from "@/components/ui/label";
 import { Search } from "lucide-react";
 
 const recentDocuments = [
-  { id: 1, name: "Financial Report Q1 2024", identityNumber: "FR-2024-Q1-001" },
-  { id: 2, name: "Youth Camp Proposal", identityNumber: "PRO-YC-2024-003" },
-  { id: 3, name: "Building Maintenance Contract", identityNumber: "CTR-BM-2024-015" },
-  { id: 4, name: "Annual General Meeting Minutes", identityNumber: "AGM-2024-M-001" },
-  { id: 5, name: "Charity Event Plan", identityNumber: "PRO-CE-2024-005" },
-  { id: 6, name: "Volunteer Registration Forms", identityNumber: "FORM-VR-2024-010" },
-  { id: 7, name: "Sermon Series Outline", identityNumber: "DOC-SS-2024-002" },
-  { id: 8, name: "Pastoral Council Election Results", identityNumber: "RPT-PC-2024-001" },
+  { id: 1, name: "Laporan Keuangan Q1 2024", identityNumber: "FR-2024-Q1-001" },
+  { id: 2, name: "Proposal Perkemahan Pemuda", identityNumber: "PRO-YC-2024-003" },
+  { id: 3, name: "Kontrak Pemeliharaan Gedung", identityNumber: "CTR-BM-2024-015" },
+  { id: 4, name: "Notulen Rapat Umum Tahunan", identityNumber: "AGM-2024-M-001" },
+  { id: 5, name: "Rencana Acara Amal", identityNumber: "PRO-CE-2024-005" },
+  { id: 6, name: "Formulir Pendaftaran Relawan", identityNumber: "FORM-VR-2024-010" },
+  { id: 7, name: "Garis Besar Seri Khotbah", identityNumber: "DOC-SS-2024-002" },
+  { id: 8, name: "Hasil Pemilihan Dewan Pastoral", identityNumber: "RPT-PC-2024-001" },
 ];
 
 export default function DocumentPage() {
@@ -64,28 +64,28 @@ export default function DocumentPage() {
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <h1 className="text-3xl font-bold font-headline">Document Settings</h1>
-        <p className="text-muted-foreground">Manage document identity numbers and view recent approvals.</p>
+        <h1 className="text-3xl font-bold font-headline">Pengaturan Dokumen</h1>
+        <p className="text-muted-foreground">Kelola nomor identitas dokumen dan lihat persetujuan terkini.</p>
       </div>
 
       <Card>
         <CardHeader>
-          <CardTitle>Identity Number Configuration</CardTitle>
-          <CardDescription>Set the template for new document identity numbers.</CardDescription>
+          <CardTitle>Konfigurasi Nomor Identitas</CardTitle>
+          <CardDescription>Atur templat untuk nomor identitas dokumen baru.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
             <div className="space-y-2">
-                <Label htmlFor="identity-number">Current Identity Number Template</Label>
+                <Label htmlFor="identity-number">Templat Nomor Identitas Saat Ini</Label>
                 <Input id="identity-number" value={identityNumber} onChange={(e) => setIdentityNumber(e.target.value)} />
             </div>
-            <Button>Save Changes</Button>
+            <Button>Simpan Perubahan</Button>
         </CardContent>
       </Card>
 
       <Card>
         <CardHeader>
-          <CardTitle>Recently Approved Documents</CardTitle>
-          <CardDescription>A list of the most recently approved documents.</CardDescription>
+          <CardTitle>Dokumen yang Baru Disetujui</CardTitle>
+          <CardDescription>Daftar dokumen yang paling baru disetujui.</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="mb-4">
@@ -93,7 +93,7 @@ export default function DocumentPage() {
                   <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
                   <Input
                       type="search"
-                      placeholder="Search documents..."
+                      placeholder="Cari dokumen..."
                       className="pl-8 w-full"
                       value={searchTerm}
                       onChange={(e) => {
@@ -106,8 +106,8 @@ export default function DocumentPage() {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Document Name</TableHead>
-                <TableHead>Identity Number</TableHead>
+                <TableHead>Nama Dokumen</TableHead>
+                <TableHead>Nomor Identitas</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -121,11 +121,11 @@ export default function DocumentPage() {
           </Table>
           <div className="flex justify-between items-center mt-4">
                 <span className="text-sm text-muted-foreground">
-                    Showing {paginatedDocuments.length} of {filteredDocuments.length} documents
+                    Menampilkan {paginatedDocuments.length} dari {filteredDocuments.length} dokumen
                 </span>
                 <div className="flex items-center gap-4">
                     <div className="flex items-center gap-2">
-                        <span className="text-sm">Rows per page</span>
+                        <span className="text-sm">Baris per halaman</span>
                         <Select value={String(pageSize)} onValueChange={handlePageSizeChange}>
                             <SelectTrigger className="w-20 h-8">
                                 <SelectValue placeholder={pageSize} />
@@ -140,10 +140,10 @@ export default function DocumentPage() {
                   <div className="flex items-center gap-2">
                        {totalPages > 1 &&
                             <div className="flex items-center gap-2">
-                            <span className="text-sm">Page</span>
+                            <span className="text-sm">Halaman</span>
                             <Select value={String(currentPage)} onValueChange={(value) => setCurrentPage(Number(value))}>
                             <SelectTrigger className="w-16 h-8">
-                                <SelectValue placeholder="Page" />
+                                <SelectValue placeholder="Halaman" />
                             </SelectTrigger>
                             <SelectContent>
                                 {Array.from({ length: totalPages }, (_, i) => i + 1).map(pageNumber => (
@@ -151,7 +151,7 @@ export default function DocumentPage() {
                                 ))}
                             </SelectContent>
                             </Select>
-                             <span className="text-sm text-muted-foreground">of {totalPages}</span>
+                             <span className="text-sm text-muted-foreground">dari {totalPages}</span>
                             </div>
                         }
                       <Button
@@ -160,7 +160,7 @@ export default function DocumentPage() {
                           onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
                           disabled={currentPage === 1}
                       >
-                          Previous
+                          Sebelumnya
                       </Button>
                       <Button
                           variant="outline"
@@ -168,7 +168,7 @@ export default function DocumentPage() {
                           onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
                           disabled={currentPage === totalPages}
                       >
-                          Next
+                          Berikutnya
                       </Button>
                   </div>
               </div>
