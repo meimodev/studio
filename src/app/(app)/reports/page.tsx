@@ -47,19 +47,6 @@ export default function ReportsPage() {
               <CardDescription>Generate reports for documents sent out.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
-                <div className="space-y-2">
-                    <Label htmlFor="outgoing-doc-type">Document Type</Label>
-                    <Select>
-                        <SelectTrigger id="outgoing-doc-type">
-                            <SelectValue placeholder="Select a document type" />
-                        </SelectTrigger>
-                        <SelectContent>
-                            <SelectItem value="letters">Letters</SelectItem>
-                            <SelectItem value="invoices">Invoices</SelectItem>
-                            <SelectItem value="proposals">Proposals</SelectItem>
-                        </SelectContent>
-                    </Select>
-                </div>
               <Button className="w-full">Generate Outgoing Report</Button>
             </CardContent>
           </Card>
@@ -69,19 +56,6 @@ export default function ReportsPage() {
                <CardDescription>Generate reports for documents received.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
-                <div className="space-y-2">
-                    <Label htmlFor="incoming-doc-type">Document Type</Label>
-                    <Select>
-                        <SelectTrigger id="incoming-doc-type">
-                            <SelectValue placeholder="Select a document type" />
-                        </SelectTrigger>
-                        <SelectContent>
-                             <SelectItem value="applications">Applications</SelectItem>
-                            <SelectItem value="receipts">Receipts</SelectItem>
-                            <SelectItem value="forms">Forms</SelectItem>
-                        </SelectContent>
-                    </Select>
-                </div>
                 <Button className="w-full">Generate Incoming Report</Button>
             </CardContent>
           </Card>
@@ -94,19 +68,6 @@ export default function ReportsPage() {
               <CardDescription>Generate reports about the congregation.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
-                <div className="space-y-2">
-                    <Label htmlFor="congregation-report-type">Report Type</Label>
-                    <Select>
-                        <SelectTrigger id="congregation-report-type">
-                            <SelectValue placeholder="Select a report type" />
-                        </SelectTrigger>
-                        <SelectContent>
-                            <SelectItem value="demographics">Demographics</SelectItem>
-                            <SelectItem value="attendance">Attendance</SelectItem>
-                            <SelectItem value="giving">Giving</SelectItem>
-                        </SelectContent>
-                    </Select>
-                </div>
               <Button className="w-full">Generate Congregation Report</Button>
             </CardContent>
           </Card>
