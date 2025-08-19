@@ -49,24 +49,24 @@ export default function AppLayout({ children }: { children: ReactNode }) {
   const pathname = usePathname();
 
   const menuItems = [
-    { href: '/dashboard', icon: LayoutDashboard, label: 'Dasbor', color: 'bg-chart-1/20 text-chart-1' },
-    { href: '/members', icon: Users, label: 'Anggota', color: 'bg-chart-2/20 text-chart-2' },
-    { href: '/approval', icon: CheckSquare, label: 'Persetujuan', color: 'bg-cyan-500/20 text-cyan-500' },
+    { href: '/dashboard', icon: LayoutDashboard, label: 'Dashboard', color: 'bg-chart-1/20 text-chart-1' },
+    { href: '/members', icon: Users, label: 'Members', color: 'bg-chart-2/20 text-chart-2' },
+    { href: '/approval', icon: CheckSquare, label: 'Approvals', color: 'bg-cyan-500/20 text-cyan-500' },
   ];
    
   const accountMenuItems = [
-    { href: '/column', icon: Hash, label: 'Kolom', color: 'bg-green-500/20 text-green-500' },
-    { href: '/billing', icon: ReceiptText, label: 'Tagihan', color: 'bg-blue-500/20 text-blue-500' },
-    { href: '/document', icon: FileText, label: 'Dokumen', color: 'bg-orange-500/20 text-orange-500' },
+    { href: '/column', icon: Hash, label: 'Columns', color: 'bg-green-500/20 text-green-500' },
+    { href: '/billing', icon: ReceiptText, label: 'Billing', color: 'bg-blue-500/20 text-blue-500' },
+    { href: '/document', icon: FileText, label: 'Documents', color: 'bg-orange-500/20 text-orange-500' },
   ];
 
-  const churchMenuItem = { href: '/church', icon: Church, label: 'Gereja', color: 'bg-red-500/20 text-red-500' };
+  const churchMenuItem = { href: '/church', icon: Church, label: 'Church', color: 'bg-red-500/20 text-red-500' };
 
   const reportMenuItems = [
-    { href: '/income', icon: DollarSign, label: 'Pemasukan', color: 'bg-chart-3/20 text-chart-3' },
-    { href: '/expenses', icon: CreditCard, label: 'Pengeluaran', color: 'bg-chart-4/20 text-chart-4' },
-    { href: '/inventory', icon: Archive, label: 'Inventaris', color: 'bg-purple-500/20 text-purple-500' },
-    { href: '/reports', icon: FileText, label: 'Dokumen', color: 'bg-orange-500/20 text-orange-500' },
+    { href: '/income', icon: DollarSign, label: 'Income', color: 'bg-chart-3/20 text-chart-3' },
+    { href: '/expenses', icon: CreditCard, label: 'Expenses', color: 'bg-chart-4/20 text-chart-4' },
+    { href: '/inventory', icon: Archive, label: 'Inventory', color: 'bg-purple-500/20 text-purple-500' },
+    { href: '/reports', icon: FileText, label: 'Documents', color: 'bg-orange-500/20 text-orange-500' },
   ];
 
   return (
@@ -77,7 +77,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
             <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/20 text-primary">
                 <Church className="w-6 h-6" />
             </div>
-            <h1 className="text-2xl font-semibold font-headline text-sidebar-foreground">Admin Gereja</h1>
+            <h1 className="text-2xl font-semibold font-headline text-sidebar-foreground">Church Admin</h1>
           </div>
         </SidebarHeader>
         <SidebarContent className="p-4">
@@ -103,7 +103,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
 
           <SidebarSeparator className="my-4" />
           <div className="px-4 text-sm font-medium text-muted-foreground mb-2">
-            Laporan
+            Reports
           </div>
            <SidebarMenu className="gap-2">
              {reportMenuItems.map((item) => (
@@ -127,7 +127,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
 
           <SidebarSeparator className="my-4" />
           <div className="px-4 text-sm font-medium text-muted-foreground mb-2">
-            Administrasi
+            Administration
           </div>
           <SidebarMenu className="gap-2">
             <SidebarMenuItem>
@@ -170,21 +170,21 @@ export default function AppLayout({ children }: { children: ReactNode }) {
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" className="flex items-center justify-start gap-3 w-full h-auto p-3">
                    <Avatar className="h-10 w-10">
-                    <AvatarImage src="https://placehold.co/100x100.png" alt="Pengguna" data-ai-hint="user avatar" />
-                    <AvatarFallback>P</AvatarFallback>
+                    <AvatarImage src="https://placehold.co/100x100.png" alt="User" data-ai-hint="user avatar" />
+                    <AvatarFallback>U</AvatarFallback>
                   </Avatar>
                   <div className="text-left">
-                    <div className="font-semibold text-sidebar-foreground">Pengguna Admin</div>
-                    <div className="text-xs text-muted-foreground">admin@gereja.com</div>
+                    <div className="font-semibold text-sidebar-foreground">Admin User</div>
+                    <div className="text-xs text-muted-foreground">admin@church.com</div>
                   </div>
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent className="w-56" align="end" forceMount>
                 <DropdownMenuLabel className="font-normal">
                   <div className="flex flex-col space-y-1">
-                    <p className="text-sm font-medium leading-none">Pengguna Admin</p>
+                    <p className="text-sm font-medium leading-none">Admin User</p>
                     <p className="text-xs leading-none text-muted-foreground">
-                      admin@gereja.com
+                      admin@church.com
                     </p>
                   </div>
                 </DropdownMenuLabel>
@@ -192,10 +192,10 @@ export default function AppLayout({ children }: { children: ReactNode }) {
                 <DropdownMenuItem asChild>
                     <Link href="/account">
                         <CircleUser className="mr-2 h-4 w-4" />
-                        <span>Profil</span>
+                        <span>Profile</span>
                     </Link>
                 </DropdownMenuItem>
-                <DropdownMenuItem>Keluar</DropdownMenuItem>
+                <DropdownMenuItem>Log out</DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
         </SidebarFooter>
@@ -204,7 +204,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
         <header className="flex items-center justify-between p-4 bg-background border-b md:hidden">
           <Link href="/dashboard" className="flex items-center gap-2">
             <Church className="w-6 h-6 text-primary" />
-            <h1 className="text-lg font-bold font-headline">Admin Gereja</h1>
+            <h1 className="text-lg font-bold font-headline">Church Admin</h1>
           </Link>
           <SidebarTrigger>
               <Menu/>

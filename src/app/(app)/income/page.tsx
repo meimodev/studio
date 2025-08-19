@@ -40,14 +40,14 @@ import {
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 const incomeData = [
-  { id: 1, date: "2024-05-01", amount: 1200.00, category: "Perpuluhan", notes: "Persembahan mingguan" },
-  { id: 2, date: "2024-05-01", amount: 350.50, category: "Sumbangan", notes: "Dana pembangunan" },
-  { id: 3, date: "2024-05-08", amount: 1350.00, category: "Perpuluhan", notes: "Persembahan mingguan" },
-  { id: 4, date: "2024-05-10", amount: 500.00, category: "Penggalangan Dana", notes: "Penjualan kue" },
-  { id: 5, date: "2024-05-15", amount: 1250.00, category: "Perpuluhan", notes: "Persembahan mingguan" },
-  { id: 6, date: "2024-05-15", amount: 200.00, category: "Sumbangan", notes: "Dukungan perjalanan misi" },
-  { id: 7, date: "2024-05-22", amount: 1400.00, category: "Perpuluhan", notes: "Persembahan mingguan" },
-  { id: 8, date: "2024-05-25", amount: 75.00, category: "Lainnya", notes: "Penjualan toko buku" },
+  { id: 1, date: "2024-05-01", amount: 1200.00, category: "Tithe", notes: "Weekly offering" },
+  { id: 2, date: "2024-05-01", amount: 350.50, category: "Donation", notes: "Building fund" },
+  { id: 3, date: "2024-05-08", amount: 1350.00, category: "Tithe", notes: "Weekly offering" },
+  { id: 4, date: "2024-05-10", amount: 500.00, category: "Fundraiser", notes: "Bake sale" },
+  { id: 5, date: "2024-05-15", amount: 1250.00, category: "Tithe", notes: "Weekly offering" },
+  { id: 6, date: "2024-05-15", amount: 200.00, category: "Donation", notes: "Mission trip support" },
+  { id: 7, date: "2024-05-22", amount: 1400.00, category: "Tithe", notes: "Weekly offering" },
+  { id: 8, date: "2024-05-25", amount: 75.00, category: "Other", notes: "Bookstore sales" },
 ];
 
 export default function IncomePage() {
@@ -96,46 +96,46 @@ export default function IncomePage() {
     <div className="flex flex-col gap-6">
       <div className="flex justify-between items-center">
         <div>
-            <h1 className="text-3xl font-bold font-headline">Pemasukan</h1>
-            <p className="text-muted-foreground">Lacak dan kelola semua sumber pemasukan.</p>
+            <h1 className="text-3xl font-bold font-headline">Income</h1>
+            <p className="text-muted-foreground">Track and manage all income sources.</p>
         </div>
         <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger asChild>
             <Button>
-              <PlusCircle className="mr-2 h-4 w-4" /> Tambah Pemasukan
+              <PlusCircle className="mr-2 h-4 w-4" /> Add Income
             </Button>
           </SheetTrigger>
           <SheetContent>
             <form onSubmit={handleAddIncome}>
               <SheetHeader>
-                <SheetTitle>Catat Pemasukan Baru</SheetTitle>
+                <SheetTitle>Record New Income</SheetTitle>
               </SheetHeader>
               <div className="space-y-4 py-4">
                 <div className="space-y-2">
-                  <Label htmlFor="amount">Jumlah</Label>
+                  <Label htmlFor="amount">Amount</Label>
                   <Input id="amount" name="amount" type="number" step="0.01" placeholder="0.00" required />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="category">Kategori</Label>
+                  <Label htmlFor="category">Category</Label>
                   <Select name="category" required>
                     <SelectTrigger id="category">
-                      <SelectValue placeholder="Pilih kategori" />
+                      <SelectValue placeholder="Select a category" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="Perpuluhan">Perpuluhan</SelectItem>
-                      <SelectItem value="Sumbangan">Sumbangan</SelectItem>
-                      <SelectItem value="Penggalangan Dana">Penggalangan Dana</SelectItem>
-                      <SelectItem value="Lainnya">Lainnya</SelectItem>
+                      <SelectItem value="Tithe">Tithe</SelectItem>
+                      <SelectItem value="Donation">Donation</SelectItem>
+                      <SelectItem value="Fundraiser">Fundraiser</SelectItem>
+                      <SelectItem value="Other">Other</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="notes">Catatan</Label>
-                  <Textarea id="notes" name="notes" placeholder="misalnya, Persembahan mingguan, sumbangan dana pembangunan" />
+                  <Label htmlFor="notes">Notes</Label>
+                  <Textarea id="notes" name="notes" placeholder="e.g., Weekly offering, building fund donation" />
                 </div>
               </div>
               <SheetFooter>
-                <Button type="submit">Simpan Pemasukan</Button>
+                <Button type="submit">Save Income</Button>
               </SheetFooter>
             </form>
           </SheetContent>
@@ -144,8 +144,8 @@ export default function IncomePage() {
 
       <Card>
         <CardHeader>
-            <CardTitle>Catatan Pemasukan</CardTitle>
-            <CardDescription>Catatan semua pemasukan yang tercatat.</CardDescription>
+            <CardTitle>Income Log</CardTitle>
+            <CardDescription>A record of all logged income.</CardDescription>
         </CardHeader>
         <CardContent>
             <div className="mb-4">
@@ -153,7 +153,7 @@ export default function IncomePage() {
                     <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
                     <Input
                         type="search"
-                        placeholder="Cari pemasukan..."
+                        placeholder="Search income..."
                         className="pl-8 w-full"
                         value={searchTerm}
                         onChange={(e) => {
@@ -166,12 +166,12 @@ export default function IncomePage() {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Tanggal</TableHead>
-                <TableHead>Kategori</TableHead>
-                <TableHead className="hidden md:table-cell">Catatan</TableHead>
-                <TableHead className="text-right">Jumlah</TableHead>
+                <TableHead>Date</TableHead>
+                <TableHead>Category</TableHead>
+                <TableHead className="hidden md:table-cell">Notes</TableHead>
+                <TableHead className="text-right">Amount</TableHead>
                 <TableHead>
-                  <span className="sr-only">Tindakan</span>
+                  <span className="sr-only">Actions</span>
                 </TableHead>
               </TableRow>
             </TableHeader>
@@ -187,13 +187,13 @@ export default function IncomePage() {
                       <DropdownMenuTrigger asChild>
                         <Button aria-haspopup="true" size="icon" variant="ghost">
                           <MoreHorizontal className="h-4 w-4" />
-                          <span className="sr-only">Buka menu</span>
+                          <span className="sr-only">Toggle menu</span>
                         </Button>
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end">
-                        <DropdownMenuLabel>Tindakan</DropdownMenuLabel>
-                        <DropdownMenuItem>Ubah</DropdownMenuItem>
-                        <DropdownMenuItem className="text-destructive">Hapus</DropdownMenuItem>
+                        <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                        <DropdownMenuItem>Edit</DropdownMenuItem>
+                        <DropdownMenuItem className="text-destructive">Delete</DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
                   </TableCell>
@@ -203,11 +203,11 @@ export default function IncomePage() {
           </Table>
             <div className="flex justify-between items-center mt-4">
                 <span className="text-sm text-muted-foreground">
-                    Menampilkan {paginatedIncome.length} dari {filteredIncome.length} catatan
+                    Showing {paginatedIncome.length} of {filteredIncome.length} records
                 </span>
                 <div className="flex items-center gap-4">
                     <div className="flex items-center gap-2">
-                        <span className="text-sm">Baris per halaman</span>
+                        <span className="text-sm">Rows per page</span>
                         <Select value={String(pageSize)} onValueChange={handlePageSizeChange}>
                             <SelectTrigger className="w-20 h-8">
                                 <SelectValue placeholder={pageSize} />
@@ -222,10 +222,10 @@ export default function IncomePage() {
                     <div className="flex items-center gap-2">
                          {totalPages > 1 &&
                             <div className="flex items-center gap-2">
-                            <span className="text-sm">Halaman</span>
+                            <span className="text-sm">Page</span>
                             <Select value={String(currentPage)} onValueChange={(value) => setCurrentPage(Number(value))}>
                             <SelectTrigger className="w-16 h-8">
-                                <SelectValue placeholder="Halaman" />
+                                <SelectValue placeholder="Page" />
                             </SelectTrigger>
                             <SelectContent>
                                 {Array.from({ length: totalPages }, (_, i) => i + 1).map(pageNumber => (
@@ -233,7 +233,7 @@ export default function IncomePage() {
                                 ))}
                             </SelectContent>
                             </Select>
-                            <span className="text-sm text-muted-foreground">dari {totalPages}</span>
+                            <span className="text-sm text-muted-foreground">of {totalPages}</span>
                             </div>
                         }
                         <Button
@@ -242,7 +242,7 @@ export default function IncomePage() {
                             onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
                             disabled={currentPage === 1}
                         >
-                            Sebelumnya
+                            Previous
                         </Button>
                         <Button
                             variant="outline"
@@ -250,7 +250,7 @@ export default function IncomePage() {
                             onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
                             disabled={currentPage === totalPages}
                         >
-                            Berikutnya
+                            Next
                         </Button>
                     </div>
                 </div>

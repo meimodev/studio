@@ -31,14 +31,14 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 
 const approvalData = [
-  { id: 1, item: "Pembelian sistem suara baru", requester: "John Doe", date: "2024-05-18", status: "Tertunda" },
-  { id: 2, item: "Anggaran acara kelompok pemuda", requester: "Jane Smith", date: "2024-05-17", status: "Disetujui" },
-  { id: 3, item: "Kontrak pemeliharaan gedung", requester: "Sam Wilson", date: "2024-05-16", status: "Ditolak" },
-  { id: 4, item: "Proposal desain ulang situs web", requester: "Alice Johnson", date: "2024-05-15", status: "Tertunda" },
-  { id: 5, item: "Pendanaan perjalanan misi", requester: "Chris Lee", date: "2024-05-14", status: "Disetujui" },
-  { id: 6, item: "Acara penjangkauan komunitas", requester: "Patricia Green", date: "2024-05-13", status: "Tertunda" },
-  { id: 7, item: "Perekrutan anggota staf baru", requester: "Michael Brown", date: "2024-05-12", status: "Ditolak" },
-  { id: 8, item: "Kurikulum sekolah minggu", requester: "Sarah Davis", date: "2024-05-11", status: "Disetujui" },
+  { id: 1, item: "New sound system purchase", requester: "John Doe", date: "2024-05-18", status: "Pending" },
+  { id: 2, item: "Youth group event budget", requester: "Jane Smith", date: "2024-05-17", status: "Approved" },
+  { id: 3, item: "Building maintenance contract", requester: "Sam Wilson", date: "2024-05-16", status: "Rejected" },
+  { id: 4, item: "Website redesign proposal", requester: "Alice Johnson", date: "2024-05-15", status: "Pending" },
+  { id: 5, item: "Mission trip funding", requester: "Chris Lee", date: "2024-05-14", status: "Approved" },
+  { id: 6, item: "Community outreach event", requester: "Patricia Green", date: "2024-05-13", status: "Pending" },
+  { id: 7, item: "New staff member hire", requester: "Michael Brown", date: "2024-05-12", status: "Rejected" },
+  { id: 8, item: "Sunday school curriculum", requester: "Sarah Davis", date: "2024-05-11", status: "Approved" },
 ];
 
 export default function ApprovalPage() {
@@ -69,11 +69,11 @@ export default function ApprovalPage() {
 
     const getStatusVariant = (status: string) => {
         switch (status) {
-            case "Disetujui":
+            case "Approved":
                 return "default";
-            case "Tertunda":
+            case "Pending":
                 return "secondary";
-            case "Ditolak":
+            case "Rejected":
                 return "destructive";
             default:
                 return "outline";
@@ -81,9 +81,9 @@ export default function ApprovalPage() {
     };
     
     const translateStatus = (status: string) => {
-        if (status === "Pending") return "Tertunda";
-        if (status === "Approved") return "Disetujui";
-        if (status === "Rejected") return "Ditolak";
+        if (status === "Pending") return "Pending";
+        if (status === "Approved") return "Approved";
+        if (status === "Rejected") return "Rejected";
         return status;
     }
 
@@ -91,15 +91,15 @@ export default function ApprovalPage() {
         <div className="flex flex-col gap-6">
             <div className="flex justify-between items-center">
                 <div>
-                    <h1 className="text-3xl font-bold font-headline">Persetujuan</h1>
-                    <p className="text-muted-foreground">Kelola persetujuan untuk operasional gereja.</p>
+                    <h1 className="text-3xl font-bold font-headline">Approvals</h1>
+                    <p className="text-muted-foreground">Manage approvals for church operations.</p>
                 </div>
             </div>
 
             <Card>
                  <CardHeader>
-                    <CardTitle>Permintaan Persetujuan</CardTitle>
-                    <CardDescription>Tinjau dan tindak lanjuti permintaan yang tertunda.</CardDescription>
+                    <CardTitle>Approval Requests</CardTitle>
+                    <CardDescription>Review and act on pending requests.</CardDescription>
                 </CardHeader>
                 <CardContent>
                     <div className="mb-4">
@@ -107,7 +107,7 @@ export default function ApprovalPage() {
                             <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
                             <Input
                                 type="search"
-                                placeholder="Cari persetujuan..."
+                                placeholder="Search approvals..."
                                 className="pl-8 w-full"
                                 value={searchTerm}
                                 onChange={(e) => {
@@ -121,11 +121,11 @@ export default function ApprovalPage() {
                         <TableHeader>
                             <TableRow>
                                 <TableHead>Item</TableHead>
-                                <TableHead>Pemohon</TableHead>
-                                <TableHead>Tanggal</TableHead>
+                                <TableHead>Requester</TableHead>
+                                <TableHead>Date</TableHead>
                                 <TableHead>Status</TableHead>
                                 <TableHead>
-                                    <span className="sr-only">Tindakan</span>
+                                    <span className="sr-only">Actions</span>
                                 </TableHead>
                             </TableRow>
                         </TableHeader>
@@ -143,14 +143,14 @@ export default function ApprovalPage() {
                                             <DropdownMenuTrigger asChild>
                                                 <Button aria-haspopup="true" size="icon" variant="ghost">
                                                     <MoreHorizontal className="h-4 w-4" />
-                                                    <span className="sr-only">Buka menu</span>
+                                                    <span className="sr-only">Toggle menu</span>
                                                 </Button>
                                             </DropdownMenuTrigger>
                                             <DropdownMenuContent align="end">
-                                                <DropdownMenuLabel>Tindakan</DropdownMenuLabel>
-                                                <DropdownMenuItem>Setujui</DropdownMenuItem>
-                                                <DropdownMenuItem>Tolak</DropdownMenuItem>
-                                                <DropdownMenuItem>Lihat Detail</DropdownMenuItem>
+                                                <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                                                <DropdownMenuItem>Approve</DropdownMenuItem>
+                                                <DropdownMenuItem>Reject</DropdownMenuItem>
+                                                <DropdownMenuItem>View Details</DropdownMenuItem>
                                             </DropdownMenuContent>
                                         </DropdownMenu>
                                     </TableCell>
@@ -160,11 +160,11 @@ export default function ApprovalPage() {
                     </Table>
                     <div className="flex justify-between items-center mt-4">
                         <span className="text-sm text-muted-foreground">
-                            Menampilkan {paginatedApprovals.length} dari {filteredApprovals.length} permintaan
+                            Showing {paginatedApprovals.length} of {filteredApprovals.length} requests
                         </span>
                         <div className="flex items-center gap-4">
                             <div className="flex items-center gap-2">
-                                <span className="text-sm">Baris per halaman</span>
+                                <span className="text-sm">Rows per page</span>
                                 <Select value={String(pageSize)} onValueChange={handlePageSizeChange}>
                                     <SelectTrigger className="w-20 h-8">
                                         <SelectValue placeholder={pageSize} />
@@ -179,10 +179,10 @@ export default function ApprovalPage() {
                             <div className="flex items-center gap-2">
                                  {totalPages > 1 &&
                                     <div className="flex items-center gap-2">
-                                    <span className="text-sm">Halaman</span>
+                                    <span className="text-sm">Page</span>
                                     <Select value={String(currentPage)} onValueChange={(value) => setCurrentPage(Number(value))}>
                                     <SelectTrigger className="w-16 h-8">
-                                        <SelectValue placeholder="Halaman" />
+                                        <SelectValue placeholder="Page" />
                                     </SelectTrigger>
                                     <SelectContent>
                                         {Array.from({ length: totalPages }, (_, i) => i + 1).map(pageNumber => (
@@ -190,7 +190,7 @@ export default function ApprovalPage() {
                                         ))}
                                     </SelectContent>
                                     </Select>
-                                     <span className="text-sm text-muted-foreground">dari {totalPages}</span>
+                                     <span className="text-sm text-muted-foreground">of {totalPages}</span>
                                     </div>
                                 }
                                 <Button
@@ -199,7 +199,7 @@ export default function ApprovalPage() {
                                     onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
                                     disabled={currentPage === 1}
                                 >
-                                    Sebelumnya
+                                    Previous
                                 </Button>
                                 <Button
                                     variant="outline"
@@ -207,7 +207,7 @@ export default function ApprovalPage() {
                                     onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
                                     disabled={currentPage === totalPages}
                                 >
-                                    Berikutnya
+                                    Next
                                 </Button>
                             </div>
                         </div>

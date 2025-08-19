@@ -40,14 +40,14 @@ import {
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 const expensesData = [
-  { id: 1, date: "2024-05-03", amount: 450.00, category: "Utilitas", notes: "Tagihan listrik" },
-  { id: 2, date: "2024-05-05", amount: 120.75, category: "Perlengkapan", notes: "Perlengkapan kantor" },
-  { id: 3, date: "2024-05-10", amount: 2500.00, category: "Gaji", notes: "Gaji pendeta" },
-  { id: 4, date: "2024-05-12", amount: 300.00, category: "Pemeliharaan", notes: "Perbaikan pipa" },
-  { id: 5, date: "2024-05-15", amount: 500.00, category: "Penjangkauan", notes: "Perlengkapan acara komunitas" },
-  { id: 6, date: "2024-05-18", amount: 75.00, category: "Perlengkapan", notes: "Materi sekolah minggu" },
-  { id: 7, date: "2024-05-20", amount: 1200.00, category: "Gaji", notes: "Gaji staf admin" },
-  { id: 8, date: "2024-05-22", amount: 85.50, category: "Utilitas", notes: "Tagihan air" },
+  { id: 1, date: "2024-05-03", amount: 450.00, category: "Utilities", notes: "Electricity bill" },
+  { id: 2, date: "2024-05-05", amount: 120.75, category: "Supplies", notes: "Office supplies" },
+  { id: 3, date: "2024-05-10", amount: 2500.00, category: "Salary", notes: "Pastor's salary" },
+  { id: 4, date: "2024-05-12", amount: 300.00, category: "Maintenance", notes: "Plumbing repair" },
+  { id: 5, date: "2024-05-15", amount: 500.00, category: "Outreach", notes: "Community event supplies" },
+  { id: 6, date: "2024-05-18", amount: 75.00, category: "Supplies", notes: "Sunday school materials" },
+  { id: 7, date: "2024-05-20", amount: 1200.00, category: "Salary", notes: "Admin staff salary" },
+  { id: 8, date: "2024-05-22", amount: 85.50, category: "Utilities", notes: "Water bill" },
 ];
 
 export default function ExpensesPage() {
@@ -96,48 +96,48 @@ export default function ExpensesPage() {
     <div className="flex flex-col gap-6">
       <div className="flex justify-between items-center">
         <div>
-            <h1 className="text-3xl font-bold font-headline">Pengeluaran</h1>
-            <p className="text-muted-foreground">Lacak dan kelola semua pengeluaran gereja.</p>
+            <h1 className="text-3xl font-bold font-headline">Expenses</h1>
+            <p className="text-muted-foreground">Track and manage all church expenses.</p>
         </div>
         <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger asChild>
             <Button>
-              <PlusCircle className="mr-2 h-4 w-4" /> Tambah Pengeluaran
+              <PlusCircle className="mr-2 h-4 w-4" /> Add Expense
             </Button>
           </SheetTrigger>
           <SheetContent>
             <form onSubmit={handleAddExpense}>
               <SheetHeader>
-                <SheetTitle>Catat Pengeluaran Baru</SheetTitle>
+                <SheetTitle>Record New Expense</SheetTitle>
               </SheetHeader>
               <div className="space-y-4 py-4">
                 <div className="space-y-2">
-                  <Label htmlFor="amount">Jumlah</Label>
+                  <Label htmlFor="amount">Amount</Label>
                   <Input id="amount" name="amount" type="number" step="0.01" placeholder="0.00" required />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="category">Kategori</Label>
+                  <Label htmlFor="category">Category</Label>
                   <Select name="category" required>
                     <SelectTrigger id="category">
-                      <SelectValue placeholder="Pilih kategori" />
+                      <SelectValue placeholder="Select a category" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="Utilitas">Utilitas</SelectItem>
-                      <SelectItem value="Gaji">Gaji</SelectItem>
-                      <SelectItem value="Perlengkapan">Perlengkapan</SelectItem>
-                      <SelectItem value="Pemeliharaan">Pemeliharaan</SelectItem>
-                      <SelectItem value="Penjangkauan">Penjangkauan</SelectItem>
-                      <SelectItem value="Lainnya">Lainnya</SelectItem>
+                      <SelectItem value="Utilities">Utilities</SelectItem>
+                      <SelectItem value="Salary">Salary</SelectItem>
+                      <SelectItem value="Supplies">Supplies</SelectItem>
+                      <SelectItem value="Maintenance">Maintenance</SelectItem>
+                      <SelectItem value="Outreach">Outreach</SelectItem>
+                      <SelectItem value="Other">Other</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="notes">Catatan</Label>
-                  <Textarea id="notes" name="notes" placeholder="misalnya, Tagihan listrik, perlengkapan kantor" />
+                  <Label htmlFor="notes">Notes</Label>
+                  <Textarea id="notes" name="notes" placeholder="e.g., Electricity bill, office supplies" />
                 </div>
               </div>
               <SheetFooter>
-                <Button type="submit">Simpan Pengeluaran</Button>
+                <Button type="submit">Save Expense</Button>
               </SheetFooter>
             </form>
           </SheetContent>
@@ -146,8 +146,8 @@ export default function ExpensesPage() {
 
       <Card>
         <CardHeader>
-            <CardTitle>Catatan Pengeluaran</CardTitle>
-            <CardDescription>Catatan semua pengeluaran yang tercatat.</CardDescription>
+            <CardTitle>Expense Log</CardTitle>
+            <CardDescription>A record of all logged expenses.</CardDescription>
         </CardHeader>
         <CardContent>
             <div className="mb-4">
@@ -155,7 +155,7 @@ export default function ExpensesPage() {
                     <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
                     <Input
                         type="search"
-                        placeholder="Cari pengeluaran..."
+                        placeholder="Search expenses..."
                         className="pl-8 w-full"
                         value={searchTerm}
                         onChange={(e) => {
@@ -168,12 +168,12 @@ export default function ExpensesPage() {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Tanggal</TableHead>
-                <TableHead>Kategori</TableHead>
-                <TableHead className="hidden md:table-cell">Catatan</TableHead>
-                <TableHead className="text-right">Jumlah</TableHead>
+                <TableHead>Date</TableHead>
+                <TableHead>Category</TableHead>
+                <TableHead className="hidden md:table-cell">Notes</TableHead>
+                <TableHead className="text-right">Amount</TableHead>
                 <TableHead>
-                  <span className="sr-only">Tindakan</span>
+                  <span className="sr-only">Actions</span>
                 </TableHead>
               </TableRow>
             </TableHeader>
@@ -189,13 +189,13 @@ export default function ExpensesPage() {
                       <DropdownMenuTrigger asChild>
                         <Button aria-haspopup="true" size="icon" variant="ghost">
                           <MoreHorizontal className="h-4 w-4" />
-                          <span className="sr-only">Buka menu</span>
+                          <span className="sr-only">Toggle menu</span>
                         </Button>
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end">
-                        <DropdownMenuLabel>Tindakan</DropdownMenuLabel>
-                        <DropdownMenuItem>Ubah</DropdownMenuItem>
-                        <DropdownMenuItem className="text-destructive">Hapus</DropdownMenuItem>
+                        <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                        <DropdownMenuItem>Edit</DropdownMenuItem>
+                        <DropdownMenuItem className="text-destructive">Delete</DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
                   </TableCell>
@@ -205,11 +205,11 @@ export default function ExpensesPage() {
           </Table>
             <div className="flex justify-between items-center mt-4">
                 <span className="text-sm text-muted-foreground">
-                    Menampilkan {paginatedExpenses.length} dari {filteredExpenses.length} pengeluaran
+                    Showing {paginatedExpenses.length} of {filteredExpenses.length} expenses
                 </span>
                  <div className="flex items-center gap-4">
                     <div className="flex items-center gap-2">
-                        <span className="text-sm">Baris per halaman</span>
+                        <span className="text-sm">Rows per page</span>
                         <Select value={String(pageSize)} onValueChange={handlePageSizeChange}>
                             <SelectTrigger className="w-20 h-8">
                                 <SelectValue placeholder={pageSize} />
@@ -224,10 +224,10 @@ export default function ExpensesPage() {
                      <div className="flex items-center gap-2">
                          {totalPages > 1 &&
                             <div className="flex items-center gap-2">
-                            <span className="text-sm">Halaman</span>
+                            <span className="text-sm">Page</span>
                             <Select value={String(currentPage)} onValueChange={(value) => setCurrentPage(Number(value))}>
                             <SelectTrigger className="w-16 h-8">
-                                <SelectValue placeholder="Halaman" />
+                                <SelectValue placeholder="Page" />
                             </SelectTrigger>
                             <SelectContent>
                                 {Array.from({ length: totalPages }, (_, i) => i + 1).map(pageNumber => (
@@ -235,7 +235,7 @@ export default function ExpensesPage() {
                                 ))}
                             </SelectContent>
                             </Select>
-                             <span className="text-sm text-muted-foreground">dari {totalPages}</span>
+                             <span className="text-sm text-muted-foreground">of {totalPages}</span>
                             </div>
                         }
                         <Button
@@ -244,7 +244,7 @@ export default function ExpensesPage() {
                             onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
                             disabled={currentPage === 1}
                         >
-                            Sebelumnya
+                            Previous
                         </Button>
                         <Button
                             variant="outline"
@@ -252,7 +252,7 @@ export default function ExpensesPage() {
                             onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
                             disabled={currentPage === totalPages}
                         >
-                            Berikutnya
+                            Next
                         </Button>
                     </div>
                 </div>

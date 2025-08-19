@@ -18,45 +18,45 @@ export default function ReportsPage() {
   return (
     <div className="flex flex-col gap-6">
        <div>
-        <h1 className="text-3xl font-bold font-headline">Laporan</h1>
-        <p className="text-muted-foreground">Buat dan lihat laporan keuangan dan dokumen.</p>
+        <h1 className="text-3xl font-bold font-headline">Reports</h1>
+        <p className="text-muted-foreground">Generate and view financial and document reports.</p>
       </div>
 
        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <Card>
             <CardHeader>
-              <CardTitle>Laporan Pemasukan</CardTitle>
-              <CardDescription>Buat laporan semua pemasukan.</CardDescription>
+              <CardTitle>Income Report</CardTitle>
+              <CardDescription>Generate a report of all income.</CardDescription>
             </CardHeader>
             <CardContent>
-              <Button className="w-full">Buat Laporan Pemasukan</Button>
+              <Button className="w-full">Generate Income Report</Button>
             </CardContent>
           </Card>
            <Card>
             <CardHeader>
-              <CardTitle>Laporan Pengeluaran</CardTitle>
-              <CardDescription>Buat laporan semua pengeluaran.</CardDescription>
+              <CardTitle>Expense Report</CardTitle>
+              <CardDescription>Generate a report of all expenses.</CardDescription>
             </CardHeader>
             <CardContent>
-              <Button className="w-full">Buat Laporan Pengeluaran</Button>
+              <Button className="w-full">Generate Expense Report</Button>
             </CardContent>
           </Card>
           <Card>
             <CardHeader>
-              <CardTitle>Laporan Dokumen Keluar</CardTitle>
-              <CardDescription>Buat laporan untuk dokumen yang dikirim keluar.</CardDescription>
+              <CardTitle>Outgoing Document Report</CardTitle>
+              <CardDescription>Generate a report for documents sent out.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
-              <Button className="w-full">Buat Laporan Keluar</Button>
+              <Button className="w-full">Generate Outgoing Report</Button>
             </CardContent>
           </Card>
           <Card>
             <CardHeader>
-              <CardTitle>Laporan Dokumen Masuk</CardTitle>
-               <CardDescription>Buat laporan untuk dokumen yang diterima.</CardDescription>
+              <CardTitle>Incoming Document Report</CardTitle>
+               <CardDescription>Generate a report for documents received.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
-                <Button className="w-full">Buat Laporan Masuk</Button>
+                <Button className="w-full">Generate Incoming Report</Button>
             </CardContent>
           </Card>
       </div>
@@ -64,11 +64,11 @@ export default function ReportsPage() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <Card>
             <CardHeader>
-              <CardTitle>Laporan Jemaat</CardTitle>
-              <CardDescription>Buat laporan tentang jemaat.</CardDescription>
+              <CardTitle>Congregation Report</CardTitle>
+              <CardDescription>Generate a report on the congregation.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
-              <Button className="w-full">Buat Laporan Jemaat</Button>
+              <Button className="w-full">Generate Congregation Report</Button>
             </CardContent>
           </Card>
       </div>

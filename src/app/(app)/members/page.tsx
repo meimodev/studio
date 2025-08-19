@@ -96,39 +96,39 @@ export default function MembersPage() {
     <div className="flex flex-col gap-6">
       <div className="flex justify-between items-center">
         <div>
-            <h1 className="text-3xl font-bold font-headline">Anggota</h1>
-            <p className="text-muted-foreground">Kelola direktori anggota gereja Anda.</p>
+            <h1 className="text-3xl font-bold font-headline">Members</h1>
+            <p className="text-muted-foreground">Manage your church's member directory.</p>
         </div>
         <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger asChild>
             <Button>
-              <PlusCircle className="mr-2 h-4 w-4" /> Tambah Anggota
+              <PlusCircle className="mr-2 h-4 w-4" /> Add Member
             </Button>
           </SheetTrigger>
           <SheetContent>
             <form onSubmit={handleAddMember}>
               <SheetHeader>
-                <SheetTitle>Tambah Anggota Baru</SheetTitle>
+                <SheetTitle>Add New Member</SheetTitle>
                 <SheetDescription>
-                  Isi detail di bawah ini untuk menambahkan anggota baru ke direktori.
+                  Fill in the details below to add a new member to the directory.
                 </SheetDescription>
               </SheetHeader>
               <div className="space-y-4 py-4">
                 <div className="space-y-2">
-                  <Label htmlFor="name">Nama Lengkap</Label>
+                  <Label htmlFor="name">Full Name</Label>
                   <Input id="name" name="name" placeholder="John Doe" required />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="email">Alamat Email</Label>
-                  <Input id="email" name="email" type="email" placeholder="nama@contoh.com" required />
+                  <Label htmlFor="email">Email Address</Label>
+                  <Input id="email" name="email" type="email" placeholder="name@example.com" required />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="phone">Nomor Telepon</Label>
+                  <Label htmlFor="phone">Phone Number</Label>
                   <Input id="phone" name="phone" placeholder="123-456-7890" />
                 </div>
               </div>
               <SheetFooter>
-                <Button type="submit">Simpan Anggota</Button>
+                <Button type="submit">Save Member</Button>
               </SheetFooter>
             </form>
           </SheetContent>
@@ -137,8 +137,8 @@ export default function MembersPage() {
 
       <Card>
         <CardHeader>
-            <CardTitle>Daftar Anggota</CardTitle>
-            <CardDescription>Daftar semua anggota di gereja Anda.</CardDescription>
+            <CardTitle>Member List</CardTitle>
+            <CardDescription>A list of all members in your church.</CardDescription>
         </CardHeader>
         <CardContent>
             <div className="mb-4">
@@ -146,7 +146,7 @@ export default function MembersPage() {
                     <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
                     <Input
                         type="search"
-                        placeholder="Cari anggota..."
+                        placeholder="Search members..."
                         className="pl-8 w-full"
                         value={searchTerm}
                         onChange={(e) => {
@@ -159,12 +159,12 @@ export default function MembersPage() {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Nama</TableHead>
+                <TableHead>Name</TableHead>
                 <TableHead className="hidden md:table-cell">Email</TableHead>
-                <TableHead className="hidden md:table-cell">Telepon</TableHead>
-                <TableHead>Tanggal Bergabung</TableHead>
+                <TableHead className="hidden md:table-cell">Phone</TableHead>
+                <TableHead>Date Joined</TableHead>
                 <TableHead>
-                  <span className="sr-only">Tindakan</span>
+                  <span className="sr-only">Actions</span>
                 </TableHead>
               </TableRow>
             </TableHeader>
@@ -180,13 +180,13 @@ export default function MembersPage() {
                       <DropdownMenuTrigger asChild>
                         <Button aria-haspopup="true" size="icon" variant="ghost">
                           <MoreHorizontal className="h-4 w-4" />
-                          <span className="sr-only">Buka menu</span>
+                          <span className="sr-only">Toggle menu</span>
                         </Button>
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end">
-                        <DropdownMenuLabel>Tindakan</DropdownMenuLabel>
-                        <DropdownMenuItem>Ubah</DropdownMenuItem>
-                        <DropdownMenuItem className="text-destructive">Hapus</DropdownMenuItem>
+                        <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                        <DropdownMenuItem>Edit</DropdownMenuItem>
+                        <DropdownMenuItem className="text-destructive">Delete</DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
                   </TableCell>
@@ -196,11 +196,11 @@ export default function MembersPage() {
           </Table>
             <div className="flex justify-between items-center mt-4">
                 <span className="text-sm text-muted-foreground">
-                    Menampilkan {paginatedMembers.length} dari {filteredMembers.length} anggota
+                    Showing {paginatedMembers.length} of {filteredMembers.length} members
                 </span>
                 <div className="flex items-center gap-4">
                     <div className="flex items-center gap-2">
-                        <span className="text-sm">Baris per halaman</span>
+                        <span className="text-sm">Rows per page</span>
                         <Select value={String(pageSize)} onValueChange={handlePageSizeChange}>
                             <SelectTrigger className="w-20 h-8">
                                 <SelectValue placeholder={pageSize} />
@@ -215,10 +215,10 @@ export default function MembersPage() {
                     <div className="flex items-center gap-2">
                          {totalPages > 1 &&
                             <div className="flex items-center gap-2">
-                            <span className="text-sm">Halaman</span>
+                            <span className="text-sm">Page</span>
                             <Select value={String(currentPage)} onValueChange={(value) => setCurrentPage(Number(value))}>
                             <SelectTrigger className="w-16 h-8">
-                                <SelectValue placeholder="Halaman" />
+                                <SelectValue placeholder="Page" />
                             </SelectTrigger>
                             <SelectContent>
                                 {Array.from({ length: totalPages }, (_, i) => i + 1).map(pageNumber => (
@@ -226,7 +226,7 @@ export default function MembersPage() {
                                 ))}
                             </SelectContent>
                             </Select>
-                             <span className="text-sm text-muted-foreground">dari {totalPages}</span>
+                             <span className="text-sm text-muted-foreground">of {totalPages}</span>
                             </div>
                         }
                         <Button
@@ -235,7 +235,7 @@ export default function MembersPage() {
                             onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
                             disabled={currentPage === 1}
                         >
-                            Sebelumnya
+                            Previous
                         </Button>
                         <Button
                             variant="outline"
@@ -243,7 +243,7 @@ export default function MembersPage() {
                             onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
                             disabled={currentPage === totalPages}
                         >
-                            Berikutnya
+                            Next
                         </Button>
                     </div>
                 </div>
