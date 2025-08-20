@@ -350,6 +350,7 @@ export default function MembersPage() {
             <TableHeader>
               <TableRow>
                 <TableHead>Name</TableHead>
+                <TableHead>Phone</TableHead>
                 <TableHead>Position</TableHead>
                 <TableHead>
                   <span className="sr-only">Actions</span>
@@ -368,6 +369,7 @@ export default function MembersPage() {
                     </div>
                     <div className="text-xs text-muted-foreground">Column {member.column.name}</div>
                   </TableCell>
+                  <TableCell>{member.account.phone}</TableCell>
                    <TableCell>
                     <div className="flex flex-col gap-1">
                         {member.account.positions.map((position, index) => (
