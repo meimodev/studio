@@ -152,7 +152,7 @@ const EditMemberSheet = ({
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="email">Email Address</Label>
-                  <Input id="email" name="email" type="email" placeholder="name@example.com" defaultValue={editingMember?.account.email} required />
+                  <Input id="email" name="email" type="email" placeholder="name@example.com" defaultValue={editingMember?.account.email} />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="phone">Phone Number</Label>
@@ -453,4 +453,3 @@ export default function MembersPage() {
     </div>
   );
 }
-
