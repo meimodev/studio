@@ -29,7 +29,7 @@ import {
     SelectValue,
 } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
-import { PlusCircle, MoreHorizontal, Search, Users, CheckCircle, Hash } from "lucide-react";
+import { PlusCircle, MoreHorizontal, Search, Users, CheckCircle, Hash, AlertCircle } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -40,6 +40,8 @@ import {
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+
 
 const membersData = [
   { id: 1, account: { name: "John Doe", email: "john.doe@example.com", phone: "123-456-7890", positions: ["Pastor"] }, column: { name: "Alpha" }, baptize: true, sidi: false, createdAt: "2023-01-15" },
@@ -192,48 +194,17 @@ export default function MembersPage() {
         </Sheet>
       </div>
 
-       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Members</CardTitle>
-            <Users className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{members.length}</div>
-            <p className="text-xs text-muted-foreground">All registered members</p>
+       <Card>
+          <CardContent className="p-4">
+               <Alert>
+                  <AlertCircle className="h-4 w-4" />
+                  <AlertTitle>Information</AlertTitle>
+                  <AlertDescription>
+                    This page allows you to manage church members. You can add, edit, and filter members.
+                  </AlertDescription>
+                </Alert>
           </CardContent>
         </Card>
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Baptized</CardTitle>
-            <CheckCircle className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{members.filter(m => m.baptize).length}</div>
-            <p className="text-xs text-muted-foreground">Total baptized members</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Sidi</CardTitle>
-            <CheckCircle className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{members.filter(m => m.sidi).length}</div>
-            <p className="text-xs text-muted-foreground">Total sidi members</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Columns</CardTitle>
-            <Hash className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{availableColumns.length > 1 ? availableColumns.length - 1 : 0}</div>
-            <p className="text-xs text-muted-foreground">Number of columns</p>
-          </CardContent>
-        </Card>
-      </div>
 
       <Card>
         <CardHeader>
@@ -389,3 +360,6 @@ export default function MembersPage() {
   );
 }
 
+
+
+    
