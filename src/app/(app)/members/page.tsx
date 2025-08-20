@@ -42,6 +42,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 
 
 const membersData = [
@@ -371,11 +372,27 @@ export default function MembersPage() {
                   </TableCell>
                   <TableCell>{member.account.phone}</TableCell>
                    <TableCell>
-                    <div className="flex flex-wrap gap-1">
-                        {member.account.positions.map((position, index) => (
-                            <Badge key={index} variant="secondary">{position}</Badge>
-                        ))}
-                    </div>
+                      <TooltipProvider>
+                        <div className="flex items-center gap-1">
+                          {member.account.positions.length > 0 && (
+                            <Badge variant="secondary">{member.account.positions[0]}</Badge>
+                          )}
+                          {member.account.positions.length > 1 && (
+                             <Tooltip>
+                              <TooltipTrigger asChild>
+                                <Badge variant="outline">+{member.account.positions.length - 1}</Badge>
+                              </TooltipTrigger>
+                              <TooltipContent>
+                                <div className="flex flex-col gap-1">
+                                  {member.account.positions.slice(1).map((pos) => (
+                                    <div key={pos}>{pos}</div>
+                                  ))}
+                                </div>
+                              </TooltipContent>
+                            </Tooltip>
+                          )}
+                        </div>
+                      </TooltipProvider>
                    </TableCell>
                   <TableCell className="text-right">
                     <DropdownMenu>
@@ -455,3 +472,5 @@ export default function MembersPage() {
     </div>
   );
 }
+
+    
