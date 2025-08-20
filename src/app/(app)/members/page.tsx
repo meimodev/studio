@@ -29,7 +29,7 @@ import {
     SelectValue,
 } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
-import { PlusCircle, MoreHorizontal, Search, Users, CheckCircle, Hash, AlertCircle, Droplet, FileText, Smartphone } from "lucide-react";
+import { PlusCircle, MoreHorizontal, Search, Droplet, FileText, Smartphone, AlertCircle } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -54,9 +54,12 @@ const membersData = [
   { id: 8, account: { name: "Sarah Miller", email: "sarah.m@example.com", phone: "890-123-4567", positions: ["Sunday School Teacher", "Youth Leader"] }, column: { name: "Beta" }, baptize: false, sidi: false, hasAppAccess: true, createdAt: "2023-08-30" },
 ];
 
+type Member = typeof membersData[0];
+
 export default function MembersPage() {
   const [members, setMembers] = useState(membersData);
   const [open, setOpen] = useState(false);
+  const [editingMember, setEditingMember] = useState<Member | null>(null);
   const [searchTerm, setSearchTerm] = useState("");
   const [columnFilter, setColumnFilter] = useState("All");
   const [positionFilter, setPositionFilter] = useState("All");
@@ -95,7 +98,7 @@ export default function MembersPage() {
     setCurrentPage(1);
   };
 
-  const handleAddMember = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleAddOrUpdateMember = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
     const positions = [
@@ -105,8 +108,7 @@ export default function MembersPage() {
       formData.get("position4") as string,
     ].filter(Boolean);
 
-    const newMember = {
-      id: members.length + 1,
+    const memberData = {
       account: {
         name: formData.get("name") as string,
         email: formData.get("email") as string,
@@ -117,12 +119,37 @@ export default function MembersPage() {
       baptize: (formData.get("baptize") as string) === "on",
       sidi: (formData.get("sidi") as string) === "on",
       hasAppAccess: (formData.get("hasAppAccess") as string) === "on",
-      createdAt: new Date().toISOString().split('T')[0],
     };
-    setMembers([...members, newMember]);
+
+    if (editingMember) {
+        setMembers(members.map(m => m.id === editingMember.id ? { ...editingMember, ...memberData } : m));
+    } else {
+        const newMember = {
+            id: members.length > 0 ? Math.max(...members.map(c => c.id)) + 1 : 1,
+            ...memberData,
+            createdAt: new Date().toISOString().split('T')[0],
+        };
+        setMembers([...members, newMember]);
+    }
+
+    setEditingMember(null);
     setOpen(false);
     event.currentTarget.reset();
   };
+
+  const handleEdit = (member: Member) => {
+    setEditingMember(member);
+    setOpen(true);
+  };
+  
+  const handleDelete = (id: number) => {
+    setMembers(members.filter(m => m.id !== id));
+  };
+
+  const openSheet = (member: Member | null = null) => {
+    setEditingMember(member);
+    setOpen(true);
+  }
 
   return (
     <div className="flex flex-col gap-6">
@@ -133,41 +160,41 @@ export default function MembersPage() {
         </div>
         <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger asChild>
-            <Button>
+            <Button onClick={() => openSheet()}>
               <PlusCircle className="mr-2 h-4 w-4" /> Add Member
             </Button>
           </SheetTrigger>
           <SheetContent>
-            <form onSubmit={handleAddMember}>
+            <form onSubmit={handleAddOrUpdateMember}>
               <SheetHeader>
-                <SheetTitle>Add New Member</SheetTitle>
+                <SheetTitle>{editingMember ? 'Edit Member' : 'Add New Member'}</SheetTitle>
                 <SheetDescription>
-                  Fill in the details below to add a new member to the directory.
+                  {editingMember ? 'Update the details for this member.' : 'Fill in the details below to add a new member.'}
                 </SheetDescription>
               </SheetHeader>
               <div className="space-y-4 py-4">
                 <div className="space-y-2">
                   <Label htmlFor="name">Full Name</Label>
-                  <Input id="name" name="name" placeholder="John Doe" required />
+                  <Input id="name" name="name" placeholder="John Doe" defaultValue={editingMember?.account.name} required />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="email">Email Address</Label>
-                  <Input id="email" name="email" type="email" placeholder="name@example.com" required />
+                  <Input id="email" name="email" type="email" placeholder="name@example.com" defaultValue={editingMember?.account.email} required />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="phone">Phone Number</Label>
-                  <Input id="phone" name="phone" placeholder="123-456-7890" />
+                  <Input id="phone" name="phone" placeholder="123-456-7890" defaultValue={editingMember?.account.phone} />
                 </div>
                  <div className="space-y-2">
                   <Label>Positions (up to 4)</Label>
-                  <Input id="position1" name="position1" placeholder="e.g., Pastor" />
-                  <Input id="position2" name="position2" placeholder="e.g., Choir Leader" />
-                  <Input id="position3" name="position3" placeholder="e.g., Youth Leader" />
-                  <Input id="position4" name="position4" placeholder="e.g., Deacon" />
+                  <Input id="position1" name="position1" placeholder="e.g., Pastor" defaultValue={editingMember?.account.positions[0]}/>
+                  <Input id="position2" name="position2" placeholder="e.g., Choir Leader" defaultValue={editingMember?.account.positions[1]} />
+                  <Input id="position3" name="position3" placeholder="e.g., Youth Leader" defaultValue={editingMember?.account.positions[2]} />
+                  <Input id="position4" name="position4" placeholder="e.g., Deacon" defaultValue={editingMember?.account.positions[3]} />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="column">Column</Label>
-                    <Select name="column">
+                    <Select name="column" defaultValue={editingMember?.column.name}>
                         <SelectTrigger>
                             <SelectValue placeholder="Select a column" />
                         </SelectTrigger>
@@ -179,20 +206,20 @@ export default function MembersPage() {
                     </Select>
                 </div>
                 <div className="flex items-center space-x-2">
-                    <Checkbox id="baptize" name="baptize" />
+                    <Checkbox id="baptize" name="baptize" defaultChecked={editingMember?.baptize} />
                     <Label htmlFor="baptize">Baptized</Label>
                 </div>
                 <div className="flex items-center space-x-2">
-                    <Checkbox id="sidi" name="sidi" />
+                    <Checkbox id="sidi" name="sidi" defaultChecked={editingMember?.sidi} />
                     <Label htmlFor="sidi">Sidi</Label>
                 </div>
                  <div className="flex items-center space-x-2">
-                    <Checkbox id="hasAppAccess" name="hasAppAccess" />
+                    <Checkbox id="hasAppAccess" name="hasAppAccess" defaultChecked={editingMember?.hasAppAccess} />
                     <Label htmlFor="hasAppAccess">Has App Access</Label>
                 </div>
               </div>
               <SheetFooter>
-                <Button type="submit">Save Member</Button>
+                <Button type="submit">{editingMember ? 'Save Changes' : 'Save Member'}</Button>
               </SheetFooter>
             </form>
           </SheetContent>
@@ -297,8 +324,8 @@ export default function MembersPage() {
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end">
                         <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                        <DropdownMenuItem>Edit</DropdownMenuItem>
-                        <DropdownMenuItem className="text-destructive">Delete</DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => handleEdit(member)}>Edit</DropdownMenuItem>
+                        <DropdownMenuItem className="text-destructive" onClick={() => handleDelete(member.id)}>Delete</DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
                   </TableCell>
@@ -365,3 +392,5 @@ export default function MembersPage() {
     </div>
   );
 }
+
+    
