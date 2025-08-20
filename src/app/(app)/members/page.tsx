@@ -46,7 +46,7 @@ const membersData = [
   { id: 2, account: { name: "Jane Smith", email: "jane.smith@example.com", phone: "234-567-8901", positions: ["Deacon"] }, column: { name: "Beta" }, baptize: false, sidi: true, createdAt: "2023-02-20" },
   { id: 3, account: { name: "Sam Wilson", email: "sam.wilson@example.com", phone: "345-678-9012", positions: ["Elder"] }, column: { name: "Alpha" }, baptize: true, sidi: true, createdAt: "2023-03-10" },
   { id: 4, account: { name: "Alice Johnson", email: "alice.j@example.com", phone: "456-789-0123", positions: ["Member"] }, column: { name: "Gamma" }, baptize: false, sidi: false, createdAt: "2023-04-01" },
-  { id: 5, account: { name: "Michael Brown", email: "michael.b@example.com", phone: "567-890-1234", positions: ["Member", "Choir Member"] }, column: { name: "Beta" }, baptize: true, sidi: true, createdAt: "2023-05-12" },
+  { id: 5, account: { name: "Michael Brown", email: "michael.b@example.com", phone: "567-890-1234", positions: ["Member", "Choir Member", "Elder","BPMS"] }, column: { name: "Beta" }, baptize: true, sidi: true, createdAt: "2023-05-12" },
   { id: 6, account: { name: "Emily Davis", email: "emily.d@example.com", phone: "678-901-2345", positions: ["Choir Leader"] }, column: { name: "Gamma" }, baptize: false, sidi: false, createdAt: "2023-06-18" },
   { id: 7, account: { name: "David Garcia", email: "david.g@example.com", phone: "789-012-3456", positions: ["Member"] }, column: { name: "Alpha" }, baptize: true, sidi: true, createdAt: "2023-07-22" },
   { id: 8, account: { name: "Sarah Miller", email: "sarah.m@example.com", phone: "890-123-4567", positions: ["Sunday School Teacher", "Youth Leader"] }, column: { name: "Beta" }, baptize: false, sidi: false, createdAt: "2023-08-30" },
@@ -224,8 +224,6 @@ export default function MembersPage() {
               <TableRow>
                 <TableHead>Name</TableHead>
                 <TableHead>Position</TableHead>
-                <TableHead>Baptized</TableHead>
-                <TableHead>Sidi</TableHead>
                 <TableHead>
                   <span className="sr-only">Actions</span>
                 </TableHead>
@@ -235,28 +233,20 @@ export default function MembersPage() {
               {paginatedMembers.map((member) => (
                 <TableRow key={member.id}>
                   <TableCell className="font-medium">
-                    <div>{member.account.name}</div>
-                    <div className="text-sm text-muted-foreground">{member.column.name}</div>
+                    <div className="flex items-center gap-2">
+                      <span>{member.account.name}</span>
+                      {member.baptize && <Badge variant="outline" className="text-green-500 border-green-500">B</Badge>}
+                      {member.sidi && <Badge variant="outline" className="text-blue-500 border-blue-500">S</Badge>}
+                    </div>
+                    <div className="text-xs text-muted-foreground">Column {member.column.name}</div>
                   </TableCell>
                    <TableCell>
-                    <div className="flex flex-wrap gap-1">
+                    <div className="flex flex-col gap-1">
                         {member.account.positions.map((position, index) => (
                             <Badge key={index} variant="secondary">{position}</Badge>
                         ))}
                     </div>
                    </TableCell>
-                  <TableCell>
-                    {member.baptize ? 
-                        <CheckCircle className="h-5 w-5 text-green-500" /> : 
-                        <XCircle className="h-5 w-5 text-red-500" />
-                    }
-                  </TableCell>
-                  <TableCell>
-                    {member.sidi ? 
-                        <CheckCircle className="h-5 w-5 text-green-500" /> : 
-                        <XCircle className="h-5 w-5 text-red-500" />
-                    }
-                  </TableCell>
                   <TableCell className="text-right">
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
@@ -335,5 +325,3 @@ export default function MembersPage() {
     </div>
   );
 }
-
-    
