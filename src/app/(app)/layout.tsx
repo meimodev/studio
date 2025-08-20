@@ -55,7 +55,6 @@ export default function AppLayout({ children }: { children: ReactNode }) {
   ];
    
   const accountMenuItems = [
-    { href: '/column', icon: Hash, label: 'Columns', color: 'bg-green-500/20 text-green-500' },
     { href: '/billing', icon: ReceiptText, label: 'Billing', color: 'bg-blue-500/20 text-blue-500' },
   ];
 
