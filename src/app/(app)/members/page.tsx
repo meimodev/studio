@@ -29,7 +29,7 @@ import {
     SelectValue,
 } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
-import { PlusCircle, MoreHorizontal, Search, Droplet, FileText, Smartphone, AlertCircle } from "lucide-react";
+import { PlusCircle, MoreHorizontal, Search, Droplet, FileText, Smartphone, AlertCircle, X } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -56,111 +56,91 @@ const membersData = [
 
 type Member = typeof membersData[0];
 
-export default function MembersPage() {
-  const [members, setMembers] = useState(membersData);
-  const [open, setOpen] = useState(false);
-  const [editingMember, setEditingMember] = useState<Member | null>(null);
-  const [searchTerm, setSearchTerm] = useState("");
-  const [columnFilter, setColumnFilter] = useState("All");
-  const [positionFilter, setPositionFilter] = useState("All");
-  const [pageSize, setPageSize] = useState(5);
-  const [currentPage, setCurrentPage] = useState(1);
+const EditMemberSheet = ({
+    open,
+    onOpenChange,
+    editingMember,
+    members,
+    setMembers,
+    availablePositions
+}: {
+    open: boolean;
+    onOpenChange: (open: boolean) => void;
+    editingMember: Member | null;
+    members: Member[];
+    setMembers: React.Dispatch<React.SetStateAction<Member[]>>;
+    availablePositions: string[];
+}) => {
+    const [positions, setPositions] = useState<string[]>([]);
+    const [newPosition, setNewPosition] = useState("");
 
-  const availableColumns = useMemo(() => ["All", ...Array.from(new Set(membersData.map(m => m.column.name)))], []);
-  const availablePositions = useMemo(() => {
-    const allPositions = membersData.flatMap(m => m.account.positions);
-    return ["All", ...Array.from(new Set(allPositions))];
-  }, []);
-  
-  const filteredMembers = useMemo(() => {
-    return members.filter(member => {
-        const searchMatch = Object.values(member.account).some(value =>
-            Array.isArray(value) ? value.join(' ').toLowerCase().includes(searchTerm.toLowerCase()) : String(value).toLowerCase().includes(searchTerm.toLowerCase())
-        ) || member.column.name.toLowerCase().includes(searchTerm.toLowerCase());
+    React.useEffect(() => {
+        if (editingMember) {
+            setPositions(editingMember.account.positions);
+        } else {
+            setPositions([]);
+        }
+    }, [editingMember]);
 
-        const columnMatch = columnFilter === "All" || member.column.name === columnFilter;
-
-        const positionMatch = positionFilter === "All" || member.account.positions.includes(positionFilter);
-
-        return searchMatch && columnMatch && positionMatch;
-    });
-  }, [members, searchTerm, columnFilter, positionFilter]);
-
-  const totalPages = Math.ceil(filteredMembers.length / pageSize);
-
-  const paginatedMembers = useMemo(() => {
-      const startIndex = (currentPage - 1) * pageSize;
-      return filteredMembers.slice(startIndex, startIndex + pageSize);
-  }, [filteredMembers, currentPage, pageSize]);
-
-  const handlePageSizeChange = (value: string) => {
-    setPageSize(Number(value));
-    setCurrentPage(1);
-  };
-
-  const handleAddOrUpdateMember = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const formData = new FormData(event.currentTarget);
-    const positions = [
-      formData.get("position1") as string,
-      formData.get("position2") as string,
-      formData.get("position3") as string,
-      formData.get("position4") as string,
-    ].filter(Boolean);
-
-    const memberData = {
-      account: {
-        name: formData.get("name") as string,
-        email: formData.get("email") as string,
-        phone: formData.get("phone") as string,
-        positions: positions,
-      },
-      column: { name: formData.get("column") as string },
-      baptize: (formData.get("baptize") as string) === "on",
-      sidi: (formData.get("sidi") as string) === "on",
-      hasAppAccess: (formData.get("hasAppAccess") as string) === "on",
+    const handleAddPositionFromSelect = (position: string) => {
+        if (position && !positions.includes(position)) {
+            setPositions([...positions, position]);
+        }
+    };
+    
+    const handleAddPositionFromInput = () => {
+        if (newPosition && !positions.includes(newPosition)) {
+            setPositions([...positions, newPosition]);
+            setNewPosition("");
+        }
     };
 
-    if (editingMember) {
-        setMembers(members.map(m => m.id === editingMember.id ? { ...editingMember, ...memberData } : m));
-    } else {
-        const newMember = {
-            id: members.length > 0 ? Math.max(...members.map(c => c.id)) + 1 : 1,
-            ...memberData,
-            createdAt: new Date().toISOString().split('T')[0],
+    const handleRemovePosition = (positionToRemove: string) => {
+        setPositions(positions.filter(p => p !== positionToRemove));
+    };
+
+    const handleAddOrUpdateMember = (event: React.FormEvent<HTMLFormElement>) => {
+        event.preventDefault();
+        const formData = new FormData(event.currentTarget);
+       
+        const memberData = {
+          account: {
+            name: formData.get("name") as string,
+            email: formData.get("email") as string,
+            phone: formData.get("phone") as string,
+            positions: positions,
+          },
+          column: { name: formData.get("column") as string },
+          baptize: (formData.get("baptize") as string) === "on",
+          sidi: (formData.get("sidi") as string) === "on",
+          hasAppAccess: (formData.get("hasAppAccess") as string) === "on",
         };
-        setMembers([...members, newMember]);
-    }
 
-    setEditingMember(null);
-    setOpen(false);
-    event.currentTarget.reset();
-  };
+        if (editingMember) {
+            setMembers(members.map(m => m.id === editingMember.id ? { ...editingMember, ...memberData } : m));
+        } else {
+            const newMember = {
+                id: members.length > 0 ? Math.max(...members.map(c => c.id)) + 1 : 1,
+                ...memberData,
+                createdAt: new Date().toISOString().split('T')[0],
+            };
+            setMembers([...members, newMember]);
+        }
 
-  const handleEdit = (member: Member) => {
-    setEditingMember(member);
-    setOpen(true);
-  };
-  
-  const handleDelete = (id: number) => {
-    setMembers(members.filter(m => m.id !== id));
-  };
+        onOpenChange(false);
+        event.currentTarget.reset();
+        setPositions([]);
+      };
 
-  const openSheet = (member: Member | null = null) => {
-    setEditingMember(member);
-    setOpen(true);
-  }
-
-  return (
-    <div className="flex flex-col gap-6">
-      <div className="flex justify-between items-center">
-        <div>
-            <h1 className="text-3xl font-bold font-headline">Members</h1>
-            <p className="text-muted-foreground">Manage your church's member directory.</p>
-        </div>
-        <Sheet open={open} onOpenChange={setOpen}>
+    return (
+        <Sheet open={open} onOpenChange={(isOpen) => {
+            if (!isOpen) {
+                setPositions([]);
+            }
+            onOpenChange(isOpen);
+        }}>
           <SheetTrigger asChild>
-            <Button onClick={() => openSheet()}>
+            <Button onClick={() => onOpenChange(true)}>
               <PlusCircle className="mr-2 h-4 w-4" /> Add Member
             </Button>
           </SheetTrigger>
@@ -185,12 +165,36 @@ export default function MembersPage() {
                   <Label htmlFor="phone">Phone Number</Label>
                   <Input id="phone" name="phone" placeholder="123-456-7890" defaultValue={editingMember?.account.phone} />
                 </div>
-                 <div className="space-y-2">
-                  <Label>Positions (up to 4)</Label>
-                  <Input id="position1" name="position1" placeholder="e.g., Pastor" defaultValue={editingMember?.account.positions[0]}/>
-                  <Input id="position2" name="position2" placeholder="e.g., Choir Leader" defaultValue={editingMember?.account.positions[1]} />
-                  <Input id="position3" name="position3" placeholder="e.g., Youth Leader" defaultValue={editingMember?.account.positions[2]} />
-                  <Input id="position4" name="position4" placeholder="e.g., Deacon" defaultValue={editingMember?.account.positions[3]} />
+                <div className="space-y-2">
+                  <Label>Positions</Label>
+                  <div className="flex flex-wrap gap-2">
+                      {positions.map(pos => (
+                          <Badge key={pos} variant="secondary" className="flex items-center gap-1">
+                              {pos}
+                              <button type="button" onClick={() => handleRemovePosition(pos)} className="rounded-full hover:bg-muted-foreground/20 p-0.5">
+                                <X className="h-3 w-3" />
+                              </button>
+                          </Badge>
+                      ))}
+                  </div>
+                   <Select onValueChange={handleAddPositionFromSelect}>
+                        <SelectTrigger>
+                            <SelectValue placeholder="Add from existing positions..." />
+                        </SelectTrigger>
+                        <SelectContent>
+                            {availablePositions.filter(p => p !== "All" && !positions.includes(p)).map(pos => (
+                                <SelectItem key={pos} value={pos}>{pos}</SelectItem>
+                            ))}
+                        </SelectContent>
+                    </Select>
+                    <div className="flex gap-2">
+                        <Input 
+                            value={newPosition} 
+                            onChange={(e) => setNewPosition(e.target.value)}
+                            placeholder="Or add a new position"
+                        />
+                        <Button type="button" onClick={handleAddPositionFromInput}>Add</Button>
+                    </div>
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="column">Column</Label>
@@ -224,6 +228,78 @@ export default function MembersPage() {
             </form>
           </SheetContent>
         </Sheet>
+    )
+}
+
+export default function MembersPage() {
+  const [members, setMembers] = useState(membersData);
+  const [open, setOpen] = useState(false);
+  const [editingMember, setEditingMember] = useState<Member | null>(null);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [columnFilter, setColumnFilter] = useState("All");
+  const [positionFilter, setPositionFilter] = useState("All");
+  const [pageSize, setPageSize] = useState(5);
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const availableColumns = useMemo(() => ["All", ...Array.from(new Set(membersData.map(m => m.column.name)))], []);
+  const availablePositions = useMemo(() => {
+    const allPositions = membersData.flatMap(m => m.account.positions);
+    return ["All", ...Array.from(new Set(allPositions))];
+  }, [membersData]);
+  
+  const filteredMembers = useMemo(() => {
+    return members.filter(member => {
+        const searchMatch = Object.values(member.account).some(value =>
+            Array.isArray(value) ? value.join(' ').toLowerCase().includes(searchTerm.toLowerCase()) : String(value).toLowerCase().includes(searchTerm.toLowerCase())
+        ) || member.column.name.toLowerCase().includes(searchTerm.toLowerCase());
+
+        const columnMatch = columnFilter === "All" || member.column.name === columnFilter;
+
+        const positionMatch = positionFilter === "All" || member.account.positions.includes(positionFilter);
+
+        return searchMatch && columnMatch && positionMatch;
+    });
+  }, [members, searchTerm, columnFilter, positionFilter]);
+
+  const totalPages = Math.ceil(filteredMembers.length / pageSize);
+
+  const paginatedMembers = useMemo(() => {
+      const startIndex = (currentPage - 1) * pageSize;
+      return filteredMembers.slice(startIndex, startIndex + pageSize);
+  }, [filteredMembers, currentPage, pageSize]);
+
+  const handlePageSizeChange = (value: string) => {
+    setPageSize(Number(value));
+    setCurrentPage(1);
+  };
+  
+  const handleDelete = (id: number) => {
+    setMembers(members.filter(m => m.id !== id));
+  };
+
+  const openSheet = (member: Member | null = null) => {
+    setEditingMember(member);
+    setOpen(true);
+  }
+
+  return (
+    <div className="flex flex-col gap-6">
+      <div className="flex justify-between items-center">
+        <div>
+            <h1 className="text-3xl font-bold font-headline">Members</h1>
+            <p className="text-muted-foreground">Manage your church's member directory.</p>
+        </div>
+        <EditMemberSheet 
+            open={open}
+            onOpenChange={(isOpen) => {
+                if (!isOpen) setEditingMember(null);
+                setOpen(isOpen);
+            }}
+            editingMember={editingMember}
+            members={members}
+            setMembers={setMembers}
+            availablePositions={availablePositions}
+        />
       </div>
 
        <Card>
@@ -324,7 +400,7 @@ export default function MembersPage() {
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end">
                         <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                        <DropdownMenuItem onClick={() => handleEdit(member)}>Edit</DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => openSheet(member)}>Edit</DropdownMenuItem>
                         <DropdownMenuItem className="text-destructive" onClick={() => handleDelete(member.id)}>Delete</DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
@@ -392,5 +468,3 @@ export default function MembersPage() {
     </div>
   );
 }
-
-    
