@@ -14,7 +14,6 @@ import {
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
-  SheetContent,
   SheetDescription,
   SheetFooter,
   SheetHeader,
@@ -371,7 +370,7 @@ export default function MembersPage() {
                   </TableCell>
                   <TableCell>{member.account.phone}</TableCell>
                    <TableCell>
-                    <div className="flex flex-col gap-1">
+                    <div className="flex flex-wrap gap-1">
                         {member.account.positions.map((position, index) => (
                             <Badge key={index} variant="secondary">{position}</Badge>
                         ))}
