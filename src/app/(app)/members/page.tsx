@@ -46,14 +46,14 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 
 
 const membersData = [
-  { id: 1, account: { name: "John Doe", email: "john.doe@example.com", phone: "123-456-7890", positions: ["Pastor"] }, column: { name: "Alpha" }, baptize: true, sidi: false, hasAppAccess: true, createdAt: "2023-01-15" },
-  { id: 2, account: { name: "Jane Smith", email: "jane.smith@example.com", phone: "234-567-8901", positions: ["Deacon"] }, column: { name: "Beta" }, baptize: false, sidi: true, hasAppAccess: false, createdAt: "2023-02-20" },
-  { id: 3, account: { name: "Sam Wilson", email: "sam.wilson@example.com", phone: "345-678-9012", positions: ["Elder"] }, column: { name: "Alpha" }, baptize: true, sidi: true, hasAppAccess: true, createdAt: "2023-03-10" },
-  { id: 4, account: { name: "Alice Johnson", email: "alice.j@example.com", phone: "456-789-0123", positions: ["Member"] }, column: { name: "Gamma" }, baptize: false, sidi: false, hasAppAccess: false, createdAt: "2023-04-01" },
-  { id: 5, account: { name: "Michael Brown", email: "michael.b@example.com", phone: "567-890-1234", positions: ["Member", "Choir Member", "Elder","BPMS"] }, column: { name: "Beta" }, baptize: true, sidi: true, hasAppAccess: true, createdAt: "2023-05-12" },
-  { id: 6, account: { name: "Emily Davis", email: "emily.d@example.com", phone: "678-901-2345", positions: ["Choir Leader"] }, column: { name: "Gamma" }, baptize: false, sidi: false, hasAppAccess: false, createdAt: "2023-06-18" },
-  { id: 7, account: { name: "David Garcia", email: "david.g@example.com", phone: "789-012-3456", positions: ["Member"] }, column: { name: "Alpha" }, baptize: true, sidi: true, hasAppAccess: false, createdAt: "2023-07-22" },
-  { id: 8, account: { name: "Sarah Miller", email: "sarah.m@example.com", phone: "890-123-4567", positions: ["Sunday School Teacher", "Youth Leader"] }, column: { name: "Beta" }, baptize: false, sidi: false, hasAppAccess: true, createdAt: "2023-08-30" },
+  { id: 1, account: { name: "John Doe", email: "john.doe@example.com", phone: "123-456-7890", positions: ["Pastor"] }, column: { name: "Alpha" }, baptize: "Yes", sidi: "", married: "Yes", hasAppAccess: true, createdAt: "2023-01-15" },
+  { id: 2, account: { name: "Jane Smith", email: "jane.smith@example.com", phone: "234-567-8901", positions: ["Deacon"] }, column: { name: "Beta" }, baptize: "", sidi: "Yes", married: "", hasAppAccess: false, createdAt: "2023-02-20" },
+  { id: 3, account: { name: "Sam Wilson", email: "sam.wilson@example.com", phone: "345-678-9012", positions: ["Elder"] }, column: { name: "Alpha" }, baptize: "Yes", sidi: "Yes", married: "Yes", hasAppAccess: true, createdAt: "2023-03-10" },
+  { id: 4, account: { name: "Alice Johnson", email: "alice.j@example.com", phone: "456-789-0123", positions: ["Member"] }, column: { name: "Gamma" }, baptize: "", sidi: "", married: "", hasAppAccess: false, createdAt: "2023-04-01" },
+  { id: 5, account: { name: "Michael Brown", email: "michael.b@example.com", phone: "567-890-1234", positions: ["Member", "Choir Member", "Elder","BPMS"] }, column: { name: "Beta" }, baptize: "Yes", sidi: "Yes", married: "", hasAppAccess: true, createdAt: "2023-05-12" },
+  { id: 6, account: { name: "Emily Davis", email: "emily.d@example.com", phone: "678-901-2345", positions: ["Choir Leader"] }, column: { name: "Gamma" }, baptize: "", sidi: "", married: "Yes", hasAppAccess: false, createdAt: "2023-06-18" },
+  { id: 7, account: { name: "David Garcia", email: "david.g@example.com", phone: "789-012-3456", positions: ["Member"] }, column: { name: "Alpha" }, baptize: "Yes", sidi: "Yes", married: "", hasAppAccess: false, createdAt: "2023-07-22" },
+  { id: 8, account: { name: "Sarah Miller", email: "sarah.m@example.com", phone: "890-123-4567", positions: ["Sunday School Teacher", "Youth Leader"] }, column: { name: "Beta" }, baptize: "", sidi: "", married: "Yes", hasAppAccess: true, createdAt: "2023-08-30" },
 ];
 
 type Member = typeof membersData[0];
@@ -105,8 +105,9 @@ const EditMemberSheet = ({
             positions: positions,
           },
           column: { name: formData.get("column") as string },
-          baptize: (formData.get("baptize") as string) === "on",
-          sidi: (formData.get("sidi") as string) === "on",
+          baptize: formData.get("baptize") as string,
+          sidi: formData.get("sidi") as string,
+          married: formData.get("married") as string,
           hasAppAccess: (formData.get("hasAppAccess") as string) === "on",
         };
 
@@ -195,13 +196,17 @@ const EditMemberSheet = ({
                         </SelectContent>
                     </Select>
                 </div>
-                <div className="flex items-center space-x-2">
-                    <Checkbox id="baptize" name="baptize" defaultChecked={editingMember?.baptize} />
+                <div className="space-y-2">
                     <Label htmlFor="baptize">Baptized</Label>
+                    <Input id="baptize" name="baptize" defaultValue={editingMember?.baptize} />
                 </div>
-                <div className="flex items-center space-x-2">
-                    <Checkbox id="sidi" name="sidi" defaultChecked={editingMember?.sidi} />
+                <div className="space-y-2">
                     <Label htmlFor="sidi">Sidi</Label>
+                    <Input id="sidi" name="sidi" defaultValue={editingMember?.sidi} />
+                </div>
+                <div className="space-y-2">
+                    <Label htmlFor="married">Married</Label>
+                    <Input id="married" name="married" defaultValue={editingMember?.married} />
                 </div>
                  <div className="flex items-center space-x-2">
                     <Checkbox id="hasAppAccess" name="hasAppAccess" defaultChecked={editingMember?.hasAppAccess} />
@@ -364,9 +369,9 @@ export default function MembersPage() {
                   <TableCell className="font-medium">
                     <div className="flex items-center gap-2">
                       <span>{member.account.name}</span>
-                      {member.baptize && <Droplet className="h-4 w-4 text-blue-500" title="Baptized" />}
-                      {member.sidi && <FileText className="h-4 w-4 text-green-500" title="Sidi" />}
-                      {member.hasAppAccess && <Smartphone className="h-4 w-4 text-gray-500" title="Has App Access" />}
+                      {member.baptize && <TooltipProvider><Tooltip><TooltipTrigger><Droplet className="h-4 w-4 text-blue-500" /></TooltipTrigger><TooltipContent>Baptized</TooltipContent></Tooltip></TooltipProvider>}
+                      {member.sidi && <TooltipProvider><Tooltip><TooltipTrigger><FileText className="h-4 w-4 text-green-500" /></TooltipTrigger><TooltipContent>Sidi</TooltipContent></Tooltip></TooltipProvider>}
+                      {member.hasAppAccess && <TooltipProvider><Tooltip><TooltipTrigger><Smartphone className="h-4 w-4 text-gray-500" /></TooltipTrigger><TooltipContent>Has App Access</TooltipContent></Tooltip></TooltipProvider>}
                     </div>
                     <div className="text-xs text-muted-foreground">Column {member.column.name}</div>
                   </TableCell>
@@ -472,5 +477,7 @@ export default function MembersPage() {
     </div>
   );
 }
+
+    
 
     
