@@ -29,7 +29,7 @@ import {
     SelectValue,
 } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
-import { PlusCircle, MoreHorizontal, Search } from "lucide-react";
+import { PlusCircle, MoreHorizontal, Search, Users, CheckCircle, Hash } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -192,6 +192,49 @@ export default function MembersPage() {
         </Sheet>
       </div>
 
+       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">Total Members</CardTitle>
+            <Users className="h-4 w-4 text-muted-foreground" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold">{members.length}</div>
+            <p className="text-xs text-muted-foreground">All registered members</p>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">Baptized</CardTitle>
+            <CheckCircle className="h-4 w-4 text-muted-foreground" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold">{members.filter(m => m.baptize).length}</div>
+            <p className="text-xs text-muted-foreground">Total baptized members</p>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">Sidi</CardTitle>
+            <CheckCircle className="h-4 w-4 text-muted-foreground" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold">{members.filter(m => m.sidi).length}</div>
+            <p className="text-xs text-muted-foreground">Total sidi members</p>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">Total Columns</CardTitle>
+            <Hash className="h-4 w-4 text-muted-foreground" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold">{availableColumns.length > 1 ? availableColumns.length - 1 : 0}</div>
+            <p className="text-xs text-muted-foreground">Number of columns</p>
+          </CardContent>
+        </Card>
+      </div>
+
       <Card>
         <CardHeader>
             <CardTitle>Member List</CardTitle>
@@ -345,3 +388,4 @@ export default function MembersPage() {
     </div>
   );
 }
+
