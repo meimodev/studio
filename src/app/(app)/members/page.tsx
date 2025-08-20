@@ -73,7 +73,6 @@ const EditMemberSheet = ({
     availablePositions: string[];
 }) => {
     const [positions, setPositions] = useState<string[]>([]);
-    const [newPosition, setNewPosition] = useState("");
 
     React.useEffect(() => {
         if (editingMember) {
@@ -89,13 +88,6 @@ const EditMemberSheet = ({
         }
     };
     
-    const handleAddPositionFromInput = () => {
-        if (newPosition && !positions.includes(newPosition)) {
-            setPositions([...positions, newPosition]);
-            setNewPosition("");
-        }
-    };
-
     const handleRemovePosition = (positionToRemove: string) => {
         setPositions(positions.filter(p => p !== positionToRemove));
     };
@@ -188,14 +180,6 @@ const EditMemberSheet = ({
                             ))}
                         </SelectContent>
                     </Select>
-                    <div className="flex gap-2">
-                        <Input 
-                            value={newPosition} 
-                            onChange={(e) => setNewPosition(e.target.value)}
-                            placeholder="Or add a new position"
-                        />
-                        <Button type="button" onClick={handleAddPositionFromInput}>Add</Button>
-                    </div>
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="column">Column</Label>
@@ -246,7 +230,7 @@ export default function MembersPage() {
   const availablePositions = useMemo(() => {
     const allPositions = membersData.flatMap(m => m.account.positions);
     return ["All", ...Array.from(new Set(allPositions))];
-  }, [membersData]);
+  }, []);
   
   const filteredMembers = useMemo(() => {
     return members.filter(member => {
@@ -469,3 +453,4 @@ export default function MembersPage() {
     </div>
   );
 }
+
