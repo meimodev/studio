@@ -42,14 +42,14 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
 
 const membersData = [
-  { id: 1, account: { name: "John Doe", email: "john.doe@example.com", phone: "123-456-7890" }, column: { name: "Alpha" }, baptize: true, sidi: false, createdAt: "2023-01-15" },
-  { id: 2, account: { name: "Jane Smith", email: "jane.smith@example.com", phone: "234-567-8901" }, column: { name: "Beta" }, baptize: false, sidi: true, createdAt: "2023-02-20" },
-  { id: 3, account: { name: "Sam Wilson", email: "sam.wilson@example.com", phone: "345-678-9012" }, column: { name: "Alpha" }, baptize: true, sidi: true, createdAt: "2023-03-10" },
-  { id: 4, account: { name: "Alice Johnson", email: "alice.j@example.com", phone: "456-789-0123" }, column: { name: "Gamma" }, baptize: false, sidi: false, createdAt: "2023-04-01" },
-  { id: 5, account: { name: "Michael Brown", email: "michael.b@example.com", phone: "567-890-1234" }, column: { name: "Beta" }, baptize: true, sidi: true, createdAt: "2023-05-12" },
-  { id: 6, account: { name: "Emily Davis", email: "emily.d@example.com", phone: "678-901-2345" }, column: { name: "Gamma" }, baptize: false, sidi: false, createdAt: "2023-06-18" },
-  { id: 7, account: { name: "David Garcia", email: "david.g@example.com", phone: "789-012-3456" }, column: { name: "Alpha" }, baptize: true, sidi: true, createdAt: "2023-07-22" },
-  { id: 8, account: { name: "Sarah Miller", email: "sarah.m@example.com", phone: "890-123-4567" }, column: { name: "Beta" }, baptize: false, sidi: false, createdAt: "2023-08-30" },
+  { id: 1, account: { name: "John Doe", email: "john.doe@example.com", phone: "123-456-7890", position: "Pastor" }, column: { name: "Alpha" }, baptize: true, sidi: false, createdAt: "2023-01-15" },
+  { id: 2, account: { name: "Jane Smith", email: "jane.smith@example.com", phone: "234-567-8901", position: "Deacon" }, column: { name: "Beta" }, baptize: false, sidi: true, createdAt: "2023-02-20" },
+  { id: 3, account: { name: "Sam Wilson", email: "sam.wilson@example.com", phone: "345-678-9012", position: "Elder" }, column: { name: "Alpha" }, baptize: true, sidi: true, createdAt: "2023-03-10" },
+  { id: 4, account: { name: "Alice Johnson", email: "alice.j@example.com", phone: "456-789-0123", position: "Member" }, column: { name: "Gamma" }, baptize: false, sidi: false, createdAt: "2023-04-01" },
+  { id: 5, account: { name: "Michael Brown", email: "michael.b@example.com", phone: "567-890-1234", position: "Member" }, column: { name: "Beta" }, baptize: true, sidi: true, createdAt: "2023-05-12" },
+  { id: 6, account: { name: "Emily Davis", email: "emily.d@example.com", phone: "678-901-2345", position: "Choir Leader" }, column: { name: "Gamma" }, baptize: false, sidi: false, createdAt: "2023-06-18" },
+  { id: 7, account: { name: "David Garcia", email: "david.g@example.com", phone: "789-012-3456", position: "Member" }, column: { name: "Alpha" }, baptize: true, sidi: true, createdAt: "2023-07-22" },
+  { id: 8, account: { name: "Sarah Miller", email: "sarah.m@example.com", phone: "890-123-4567", position: "Sunday School Teacher" }, column: { name: "Beta" }, baptize: false, sidi: false, createdAt: "2023-08-30" },
 ];
 
 export default function MembersPage() {
@@ -95,6 +95,7 @@ export default function MembersPage() {
         name: formData.get("name") as string,
         email: formData.get("email") as string,
         phone: formData.get("phone") as string,
+        position: formData.get("position") as string,
       },
       column: { name: formData.get("column") as string },
       baptize: (formData.get("baptize") as string) === "on",
@@ -139,6 +140,10 @@ export default function MembersPage() {
                 <div className="space-y-2">
                   <Label htmlFor="phone">Phone Number</Label>
                   <Input id="phone" name="phone" placeholder="123-456-7890" />
+                </div>
+                 <div className="space-y-2">
+                  <Label htmlFor="position">Position</Label>
+                  <Input id="position" name="position" placeholder="e.g., Pastor" />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="column">Column</Label>
@@ -208,6 +213,7 @@ export default function MembersPage() {
             <TableHeader>
               <TableRow>
                 <TableHead>Name</TableHead>
+                <TableHead>Position</TableHead>
                 <TableHead>Baptized</TableHead>
                 <TableHead>Sidi</TableHead>
                 <TableHead>
@@ -222,6 +228,7 @@ export default function MembersPage() {
                     <div>{member.account.name}</div>
                     <div className="text-sm text-muted-foreground">{member.column.name}</div>
                   </TableCell>
+                   <TableCell>{member.account.position}</TableCell>
                   <TableCell>
                     {member.baptize ? 
                         <CheckCircle className="h-5 w-5 text-green-500" /> : 
@@ -312,5 +319,3 @@ export default function MembersPage() {
     </div>
   );
 }
-
-  
