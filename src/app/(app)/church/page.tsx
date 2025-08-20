@@ -63,6 +63,24 @@ const initialColumns: Column[] = [
   { id: 8, number: 302, name: "Theta" },
 ];
 
+interface Position {
+  id: number;
+  name: string;
+}
+
+const initialPositions: Position[] = [
+    { id: 1, name: "Pastor" },
+    { id: 2, name: "Deacon" },
+    { id: 3, name: "Elder" },
+    { id: 4, name: "Member" },
+    { id: 5, name: "Choir Member" },
+    { id: 6, name: "BPMS" },
+    { id: 7, name: "Choir Leader" },
+    { id: 8, name: "Sunday School Teacher" },
+    { id: 9, name: "Youth Leader" },
+];
+
+
 export default function ChurchProfilePage() {
   const [columns, setColumns] = useState<Column[]>(initialColumns);
   const [open, setOpen] = useState(false);
@@ -70,6 +88,13 @@ export default function ChurchProfilePage() {
   const [searchTerm, setSearchTerm] = useState("");
   const [pageSize, setPageSize] = useState(5);
   const [currentPage, setCurrentPage] = useState(1);
+
+  const [positions, setPositions] = useState<Position[]>(initialPositions);
+  const [positionOpen, setPositionOpen] = useState(false);
+  const [editingPosition, setEditingPosition] = useState<Position | null>(null);
+  const [positionSearchTerm, setPositionSearchTerm] = useState("");
+  const [positionPageSize, setPositionPageSize] = useState(5);
+  const [positionCurrentPage, setPositionCurrentPage] = useState(1);
 
   const filteredColumns = useMemo(() => {
       return columns.filter(column =>
@@ -126,6 +151,61 @@ export default function ChurchProfilePage() {
     setEditingColumn(null);
     setOpen(true);
   }
+
+  const filteredPositions = useMemo(() => {
+      return positions.filter(position =>
+          position.name.toLowerCase().includes(positionSearchTerm.toLowerCase())
+      );
+  }, [positions, positionSearchTerm]);
+
+  const totalPositionPages = Math.ceil(filteredPositions.length / positionPageSize);
+
+  const paginatedPositions = useMemo(() => {
+      const startIndex = (positionCurrentPage - 1) * positionPageSize;
+      return filteredPositions.slice(startIndex, startIndex + positionPageSize);
+  }, [filteredPositions, positionCurrentPage, positionPageSize]);
+  
+  const handlePositionPageSizeChange = (value: string) => {
+    setPositionPageSize(Number(value));
+    setPositionCurrentPage(1);
+  };
+  
+  const handleAddOrUpdatePosition = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const positionData = {
+      name: formData.get("name") as string,
+    };
+
+    if (editingPosition) {
+      setPositions(positions.map(p => p.id === editingPosition.id ? { ...p, ...positionData } : p));
+    } else {
+      const newPosition = {
+        id: positions.length > 0 ? Math.max(...positions.map(p => p.id)) + 1 : 1,
+        ...positionData,
+      };
+      setPositions([...positions, newPosition]);
+    }
+
+    setEditingPosition(null);
+    setPositionOpen(false);
+    event.currentTarget.reset();
+  };
+  
+  const handleEditPosition = (position: Position) => {
+    setEditingPosition(position);
+    setPositionOpen(true);
+  };
+  
+  const handleDeletePosition = (id: number) => {
+    setPositions(positions.filter(p => p.id !== id));
+  };
+
+  const openPositionSheet = () => {
+    setEditingPosition(null);
+    setPositionOpen(true);
+  }
+
 
   return (
     <div className="flex flex-col gap-6">
@@ -305,6 +385,141 @@ export default function ChurchProfilePage() {
                             size="sm"
                             onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
                             disabled={currentPage === totalPages}
+                        >
+                            Next
+                        </Button>
+                    </div>
+                </div>
+            </div>
+        </CardContent>
+      </Card>
+      
+      <Card>
+        <CardHeader className="flex flex-row items-center justify-between">
+            <div>
+                <CardTitle>Position Management</CardTitle>
+                <CardDescription>Manage member positions. Total positions: {positions.length}</CardDescription>
+            </div>
+             <Sheet open={positionOpen} onOpenChange={setPositionOpen}>
+              <SheetTrigger asChild>
+                <Button onClick={openPositionSheet}>
+                  <PlusCircle className="mr-2 h-4 w-4" /> Add Position
+                </Button>
+              </SheetTrigger>
+              <SheetContent>
+                <form onSubmit={handleAddOrUpdatePosition}>
+                  <SheetHeader>
+                    <SheetTitle>{editingPosition ? 'Edit Position' : 'Add New Position'}</SheetTitle>
+                  </SheetHeader>
+                  <div className="space-y-4 py-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="name">Position Name</Label>
+                      <Input id="name" name="name" placeholder="e.g., Pastor" defaultValue={editingPosition?.name} required />
+                    </div>
+                  </div>
+                  <SheetFooter>
+                    <Button type="submit">{editingPosition ? 'Save Changes' : 'Save Position'}</Button>
+                  </SheetFooter>
+                </form>
+              </SheetContent>
+            </Sheet>
+        </CardHeader>
+        <CardContent>
+            <div className="mb-4">
+                <div className="relative">
+                    <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+                    <Input
+                        type="search"
+                        placeholder="Search positions..."
+                        className="pl-8 w-full"
+                        value={positionSearchTerm}
+                        onChange={(e) => {
+                            setPositionSearchTerm(e.target.value);
+                            setPositionCurrentPage(1);
+                        }}
+                    />
+                </div>
+            </div>
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Name</TableHead>
+                <TableHead>
+                  <span className="sr-only">Actions</span>
+                </TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {paginatedPositions.map((position) => (
+                <TableRow key={position.id}>
+                  <TableCell className="font-medium">{position.name}</TableCell>
+                  <TableCell className="text-right">
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button aria-haspopup="true" size="icon" variant="ghost">
+                          <MoreHorizontal className="h-4 w-4" />
+                          <span className="sr-only">Toggle menu</span>
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end">
+                        <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                        <DropdownMenuItem onClick={() => handleEditPosition(position)}>Edit</DropdownMenuItem>
+                        <DropdownMenuItem className="text-destructive" onClick={() => handleDeletePosition(position.id)}>Delete</DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+            <div className="flex justify-between items-center mt-4">
+                <span className="text-sm text-muted-foreground">
+                    Showing {paginatedPositions.length} of {filteredPositions.length} positions
+                </span>
+                <div className="flex items-center gap-4">
+                    <div className="flex items-center gap-2">
+                        <span className="text-sm">Rows per page</span>
+                        <Select value={String(positionPageSize)} onValueChange={handlePositionPageSizeChange}>
+                            <SelectTrigger className="w-20 h-8">
+                                <SelectValue placeholder={positionPageSize} />
+                            </SelectTrigger>
+                            <SelectContent>
+                                {[5, 10, 20, 50].map(size => (
+                                    <SelectItem key={size} value={String(size)}>{size}</SelectItem>
+                                ))}
+                            </SelectContent>
+                        </Select>
+                    </div>
+                    <div className="flex items-center gap-2">
+                        {totalPositionPages > 1 &&
+                            <div className="flex items-center gap-2">
+                            <span className="text-sm">Page</span>
+                            <Select value={String(positionCurrentPage)} onValueChange={(value) => setPositionCurrentPage(Number(value))}>
+                            <SelectTrigger className="w-16 h-8">
+                                <SelectValue placeholder="Page" />
+                            </SelectTrigger>
+                            <SelectContent>
+                                {Array.from({ length: totalPositionPages }, (_, i) => i + 1).map(pageNumber => (
+                                    <SelectItem key={pageNumber} value={String(pageNumber)}>{pageNumber}</SelectItem>
+                                ))}
+                            </SelectContent>
+                            </Select>
+                             <span className="text-sm text-muted-foreground">of {totalPositionPages}</span>
+                            </div>
+                        }
+                        <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => setPositionCurrentPage(prev => Math.max(prev - 1, 1))}
+                            disabled={positionCurrentPage === 1}
+                        >
+                            Previous
+                        </Button>
+                        <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => setPositionCurrentPage(prev => Math.min(prev + 1, totalPositionPages))}
+                            disabled={positionCurrentPage === totalPositionPages}
                         >
                             Next
                         </Button>
