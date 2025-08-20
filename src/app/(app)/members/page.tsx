@@ -57,22 +57,29 @@ export default function MembersPage() {
   const [open, setOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const [columnFilter, setColumnFilter] = useState("All");
+  const [positionFilter, setPositionFilter] = useState("All");
   const [pageSize, setPageSize] = useState(5);
   const [currentPage, setCurrentPage] = useState(1);
 
   const availableColumns = useMemo(() => ["All", ...Array.from(new Set(membersData.map(m => m.column.name)))], []);
+  const availablePositions = useMemo(() => {
+    const allPositions = membersData.flatMap(m => m.account.positions);
+    return ["All", ...Array.from(new Set(allPositions))];
+  }, []);
   
   const filteredMembers = useMemo(() => {
     return members.filter(member => {
         const searchMatch = Object.values(member.account).some(value =>
-            String(value).toLowerCase().includes(searchTerm.toLowerCase())
+            Array.isArray(value) ? value.join(' ').toLowerCase().includes(searchTerm.toLowerCase()) : String(value).toLowerCase().includes(searchTerm.toLowerCase())
         ) || member.column.name.toLowerCase().includes(searchTerm.toLowerCase());
 
         const columnMatch = columnFilter === "All" || member.column.name === columnFilter;
 
-        return searchMatch && columnMatch;
+        const positionMatch = positionFilter === "All" || member.account.positions.includes(positionFilter);
+
+        return searchMatch && columnMatch && positionMatch;
     });
-  }, [members, searchTerm, columnFilter]);
+  }, [members, searchTerm, columnFilter, positionFilter]);
 
   const totalPages = Math.ceil(filteredMembers.length / pageSize);
 
@@ -215,6 +222,19 @@ export default function MembersPage() {
                     <SelectContent>
                         {availableColumns.map(col => (
                             <SelectItem key={col} value={col}>{col}</SelectItem>
+                        ))}
+                    </SelectContent>
+                </Select>
+                <Select value={positionFilter} onValueChange={(value) => {
+                    setPositionFilter(value);
+                    setCurrentPage(1);
+                }}>
+                    <SelectTrigger className="w-[180px]">
+                        <SelectValue placeholder="Filter by position" />
+                    </SelectTrigger>
+                    <SelectContent>
+                        {availablePositions.map(pos => (
+                            <SelectItem key={pos} value={pos}>{pos}</SelectItem>
                         ))}
                     </SelectContent>
                 </Select>
