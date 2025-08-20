@@ -73,7 +73,7 @@ const EditMemberSheet = ({
     setMembers: React.Dispatch<React.SetStateAction<Member[]>>;
     availablePositions: string[];
 }) => {
-    const [positions, setPositions] = useState<string[]>([]);
+    const [positions, setPositions] = React.useState<string[]>([]);
 
     React.useEffect(() => {
         if (editingMember) {
@@ -198,15 +198,15 @@ const EditMemberSheet = ({
                 </div>
                 <div className="space-y-2">
                     <Label htmlFor="baptize">Baptized</Label>
-                    <Input id="baptize" name="baptize" defaultValue={editingMember?.baptize} />
+                    <Input id="baptize" name="baptize" placeholder="input document registration number" defaultValue={editingMember?.baptize} />
                 </div>
                 <div className="space-y-2">
                     <Label htmlFor="sidi">Sidi</Label>
-                    <Input id="sidi" name="sidi" defaultValue={editingMember?.sidi} />
+                    <Input id="sidi" name="sidi" placeholder="input document registration number" defaultValue={editingMember?.sidi} />
                 </div>
                 <div className="space-y-2">
                     <Label htmlFor="married">Married</Label>
-                    <Input id="married" name="married" defaultValue={editingMember?.married} />
+                    <Input id="married" name="married" placeholder="input document registration number" defaultValue={editingMember?.married} />
                 </div>
                  <div className="flex items-center space-x-2">
                     <Checkbox id="hasAppAccess" name="hasAppAccess" defaultChecked={editingMember?.hasAppAccess} />
@@ -477,7 +477,5 @@ export default function MembersPage() {
     </div>
   );
 }
-
-    
 
     
