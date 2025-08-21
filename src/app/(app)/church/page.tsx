@@ -223,7 +223,7 @@ export default function ChurchProfilePage() {
         <Accordion type="multiple" defaultValue={["item-1", "item-2", "item-3"]} className="space-y-6">
           <AccordionItem value="item-1" className="border-none">
              <Card>
-                <AccordionTrigger className="p-0 hover:no-underline">
+                <AccordionTrigger className="p-0 hover:no-underline [&>svg]:mr-6">
                   <CardHeader className="flex-1 text-left">
                     <CardTitle>Church Information</CardTitle>
                     <CardDescription>
@@ -269,41 +269,41 @@ export default function ChurchProfilePage() {
           
            <AccordionItem value="item-2" className="border-none">
              <Card>
-                <AccordionTrigger className="p-0 hover:no-underline">
-                  <CardHeader className="flex flex-row items-center justify-between flex-1">
+                <CardHeader className="flex flex-row items-center justify-between">
+                    <AccordionTrigger className="p-0 hover:no-underline flex-1 text-left">
                       <div>
                           <CardTitle>Column Management</CardTitle>
                           <CardDescription>Manage your church columns. Total columns: {columns.length}</CardDescription>
                       </div>
-                       <Sheet open={open} onOpenChange={setOpen}>
-                        <SheetTrigger asChild>
-                          <Button onClick={(e) => { e.stopPropagation(); openSheet(); }}>
-                            <PlusCircle className="mr-2 h-4 w-4" /> Add Column
-                          </Button>
-                        </SheetTrigger>
-                        <SheetContent>
-                          <form onSubmit={handleAddOrUpdateColumn}>
-                            <SheetHeader>
-                              <SheetTitle>{editingColumn ? 'Edit Column' : 'Add New Column'}</SheetTitle>
-                            </SheetHeader>
-                            <div className="space-y-4 py-4">
-                              <div className="space-y-2">
-                                <Label htmlFor="number">Column Number</Label>
-                                <Input id="number" name="number" type="number" placeholder="e.g., 101" defaultValue={editingColumn?.number} required />
-                              </div>
-                              <div className="space-y-2">
-                                <Label htmlFor="name">Column Name</Label>
-                                <Input id="name" name="name" placeholder="e.g., Alpha" defaultValue={editingColumn?.name} required />
-                              </div>
+                    </AccordionTrigger>
+                     <Sheet open={open} onOpenChange={setOpen}>
+                      <SheetTrigger asChild>
+                        <Button onClick={(e) => { e.stopPropagation(); openSheet(); }}>
+                          <PlusCircle className="mr-2 h-4 w-4" /> Add Column
+                        </Button>
+                      </SheetTrigger>
+                      <SheetContent>
+                        <form onSubmit={handleAddOrUpdateColumn}>
+                          <SheetHeader>
+                            <SheetTitle>{editingColumn ? 'Edit Column' : 'Add New Column'}</SheetTitle>
+                          </SheetHeader>
+                          <div className="space-y-4 py-4">
+                            <div className="space-y-2">
+                              <Label htmlFor="number">Column Number</Label>
+                              <Input id="number" name="number" type="number" placeholder="e.g., 101" defaultValue={editingColumn?.number} required />
                             </div>
-                            <SheetFooter>
-                              <Button type="submit">{editingColumn ? 'Save Changes' : 'Save Column'}</Button>
-                            </SheetFooter>
-                          </form>
-                        </SheetContent>
-                      </Sheet>
-                  </CardHeader>
-                </AccordionTrigger>
+                            <div className="space-y-2">
+                              <Label htmlFor="name">Column Name</Label>
+                              <Input id="name" name="name" placeholder="e.g., Alpha" defaultValue={editingColumn?.name} required />
+                            </div>
+                          </div>
+                          <SheetFooter>
+                            <Button type="submit">{editingColumn ? 'Save Changes' : 'Save Column'}</Button>
+                          </SheetFooter>
+                        </form>
+                      </SheetContent>
+                    </Sheet>
+                </CardHeader>
                 <AccordionContent>
                   <CardContent>
                       <div className="mb-4">
@@ -416,37 +416,37 @@ export default function ChurchProfilePage() {
           
            <AccordionItem value="item-3" className="border-none">
              <Card>
-                <AccordionTrigger className="p-0 hover:no-underline">
-                  <CardHeader className="flex flex-row items-center justify-between flex-1">
+                <CardHeader className="flex flex-row items-center justify-between">
+                    <AccordionTrigger className="p-0 hover:no-underline flex-1 text-left">
                       <div>
                           <CardTitle>Position Management</CardTitle>
                           <CardDescription>Manage member positions. Total positions: {positions.length}</CardDescription>
                       </div>
-                       <Sheet open={positionOpen} onOpenChange={setPositionOpen}>
-                        <SheetTrigger asChild>
-                          <Button onClick={(e) => { e.stopPropagation(); openPositionSheet(); }}>
-                            <PlusCircle className="mr-2 h-4 w-4" /> Add Position
-                          </Button>
-                        </SheetTrigger>
-                        <SheetContent>
-                          <form onSubmit={handleAddOrUpdatePosition}>
-                            <SheetHeader>
-                              <SheetTitle>{editingPosition ? 'Edit Position' : 'Add New Position'}</SheetTitle>
-                            </SheetHeader>
-                            <div className="space-y-4 py-4">
-                              <div className="space-y-2">
-                                <Label htmlFor="name">Position Name</Label>
-                                <Input id="name" name="name" placeholder="e.g., Pastor" defaultValue={editingPosition?.name} required />
-                              </div>
+                    </AccordionTrigger>
+                     <Sheet open={positionOpen} onOpenChange={setPositionOpen}>
+                      <SheetTrigger asChild>
+                        <Button onClick={(e) => { e.stopPropagation(); openPositionSheet(); }}>
+                          <PlusCircle className="mr-2 h-4 w-4" /> Add Position
+                        </Button>
+                      </SheetTrigger>
+                      <SheetContent>
+                        <form onSubmit={handleAddOrUpdatePosition}>
+                          <SheetHeader>
+                            <SheetTitle>{editingPosition ? 'Edit Position' : 'Add New Position'}</SheetTitle>
+                          </SheetHeader>
+                          <div className="space-y-4 py-4">
+                            <div className="space-y-2">
+                              <Label htmlFor="name">Position Name</Label>
+                              <Input id="name" name="name" placeholder="e.g., Pastor" defaultValue={editingPosition?.name} required />
                             </div>
-                            <SheetFooter>
-                              <Button type="submit">{editingPosition ? 'Save Changes' : 'Save Position'}</Button>
-                            </SheetFooter>
-                          </form>
-                        </SheetContent>
-                      </Sheet>
-                  </CardHeader>
-                </AccordionTrigger>
+                          </div>
+                          <SheetFooter>
+                            <Button type="submit">{editingPosition ? 'Save Changes' : 'Save Position'}</Button>
+                          </SheetFooter>
+                        </form>
+                      </SheetContent>
+                    </Sheet>
+                </CardHeader>
                 <AccordionContent>
                   <CardContent>
                       <div className="mb-4">
