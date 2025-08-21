@@ -276,33 +276,6 @@ export default function ChurchProfilePage() {
                           <CardDescription>Manage your church columns. Total columns: {columns.length}</CardDescription>
                       </div>
                     </AccordionTrigger>
-                     <Sheet open={open} onOpenChange={setOpen}>
-                      <SheetTrigger asChild>
-                        <Button onClick={(e) => { e.stopPropagation(); openSheet(); }}>
-                          <PlusCircle className="mr-2 h-4 w-4" /> Add Column
-                        </Button>
-                      </SheetTrigger>
-                      <SheetContent>
-                        <form onSubmit={handleAddOrUpdateColumn}>
-                          <SheetHeader>
-                            <SheetTitle>{editingColumn ? 'Edit Column' : 'Add New Column'}</SheetTitle>
-                          </SheetHeader>
-                          <div className="space-y-4 py-4">
-                            <div className="space-y-2">
-                              <Label htmlFor="number">Column Number</Label>
-                              <Input id="number" name="number" type="number" placeholder="e.g., 101" defaultValue={editingColumn?.number} required />
-                            </div>
-                            <div className="space-y-2">
-                              <Label htmlFor="name">Column Name</Label>
-                              <Input id="name" name="name" placeholder="e.g., Alpha" defaultValue={editingColumn?.name} required />
-                            </div>
-                          </div>
-                          <SheetFooter>
-                            <Button type="submit">{editingColumn ? 'Save Changes' : 'Save Column'}</Button>
-                          </SheetFooter>
-                        </form>
-                      </SheetContent>
-                    </Sheet>
                 </CardHeader>
                 <AccordionContent>
                   <CardContent>
@@ -355,11 +328,40 @@ export default function ChurchProfilePage() {
                         ))}
                       </TableBody>
                     </Table>
-                      <div className="flex justify-between items-center mt-4">
-                          <span className="text-sm text-muted-foreground">
-                              Showing {paginatedColumns.length} of {filteredColumns.length} columns
-                          </span>
-                          <div className="flex items-center gap-4">
+                    <div className="flex justify-between items-center mt-4">
+                        <div className="flex items-center gap-4">
+                             <Sheet open={open} onOpenChange={setOpen}>
+                              <SheetTrigger asChild>
+                                <Button onClick={(e) => { e.stopPropagation(); openSheet(); }}>
+                                  <PlusCircle className="mr-2 h-4 w-4" /> Add Column
+                                </Button>
+                              </SheetTrigger>
+                              <SheetContent>
+                                <form onSubmit={handleAddOrUpdateColumn}>
+                                  <SheetHeader>
+                                    <SheetTitle>{editingColumn ? 'Edit Column' : 'Add New Column'}</SheetTitle>
+                                  </SheetHeader>
+                                  <div className="space-y-4 py-4">
+                                    <div className="space-y-2">
+                                      <Label htmlFor="number">Column Number</Label>
+                                      <Input id="number" name="number" type="number" placeholder="e.g., 101" defaultValue={editingColumn?.number} required />
+                                    </div>
+                                    <div className="space-y-2">
+                                      <Label htmlFor="name">Column Name</Label>
+                                      <Input id="name" name="name" placeholder="e.g., Alpha" defaultValue={editingColumn?.name} required />
+                                    </div>
+                                  </div>
+                                  <SheetFooter>
+                                    <Button type="submit">{editingColumn ? 'Save Changes' : 'Save Column'}</Button>
+                                  </SheetFooter>
+                                </form>
+                              </SheetContent>
+                            </Sheet>
+                            <span className="text-sm text-muted-foreground">
+                                Showing {paginatedColumns.length} of {filteredColumns.length} columns
+                            </span>
+                        </div>
+                        <div className="flex items-center gap-4">
                               <div className="flex items-center gap-2">
                                   <span className="text-sm">Rows per page</span>
                                   <Select value={String(pageSize)} onValueChange={handlePageSizeChange}>
@@ -423,29 +425,6 @@ export default function ChurchProfilePage() {
                           <CardDescription>Manage member positions. Total positions: {positions.length}</CardDescription>
                       </div>
                     </AccordionTrigger>
-                     <Sheet open={positionOpen} onOpenChange={setPositionOpen}>
-                      <SheetTrigger asChild>
-                        <Button onClick={(e) => { e.stopPropagation(); openPositionSheet(); }}>
-                          <PlusCircle className="mr-2 h-4 w-4" /> Add Position
-                        </Button>
-                      </SheetTrigger>
-                      <SheetContent>
-                        <form onSubmit={handleAddOrUpdatePosition}>
-                          <SheetHeader>
-                            <SheetTitle>{editingPosition ? 'Edit Position' : 'Add New Position'}</SheetTitle>
-                          </SheetHeader>
-                          <div className="space-y-4 py-4">
-                            <div className="space-y-2">
-                              <Label htmlFor="name">Position Name</Label>
-                              <Input id="name" name="name" placeholder="e.g., Pastor" defaultValue={editingPosition?.name} required />
-                            </div>
-                          </div>
-                          <SheetFooter>
-                            <Button type="submit">{editingPosition ? 'Save Changes' : 'Save Position'}</Button>
-                          </SheetFooter>
-                        </form>
-                      </SheetContent>
-                    </Sheet>
                 </CardHeader>
                 <AccordionContent>
                   <CardContent>
@@ -496,11 +475,36 @@ export default function ChurchProfilePage() {
                         ))}
                       </TableBody>
                     </Table>
-                      <div className="flex justify-between items-center mt-4">
-                          <span className="text-sm text-muted-foreground">
-                              Showing {paginatedPositions.length} of {filteredPositions.length} positions
-                          </span>
-                          <div className="flex items-center gap-4">
+                    <div className="flex justify-between items-center mt-4">
+                        <div className="flex items-center gap-4">
+                           <Sheet open={positionOpen} onOpenChange={setPositionOpen}>
+                            <SheetTrigger asChild>
+                                <Button onClick={(e) => { e.stopPropagation(); openPositionSheet(); }}>
+                                <PlusCircle className="mr-2 h-4 w-4" /> Add Position
+                                </Button>
+                            </SheetTrigger>
+                            <SheetContent>
+                                <form onSubmit={handleAddOrUpdatePosition}>
+                                <SheetHeader>
+                                    <SheetTitle>{editingPosition ? 'Edit Position' : 'Add New Position'}</SheetTitle>
+                                </SheetHeader>
+                                <div className="space-y-4 py-4">
+                                    <div className="space-y-2">
+                                    <Label htmlFor="name">Position Name</Label>
+                                    <Input id="name" name="name" placeholder="e.g., Pastor" defaultValue={editingPosition?.name} required />
+                                    </div>
+                                </div>
+                                <SheetFooter>
+                                    <Button type="submit">{editingPosition ? 'Save Changes' : 'Save Position'}</Button>
+                                </SheetFooter>
+                                </form>
+                            </SheetContent>
+                            </Sheet>
+                            <span className="text-sm text-muted-foreground">
+                                Showing {paginatedPositions.length} of {filteredPositions.length} positions
+                            </span>
+                        </div>
+                        <div className="flex items-center gap-4">
                               <div className="flex items-center gap-2">
                                   <span className="text-sm">Rows per page</span>
                                   <Select value={String(positionPageSize)} onValueChange={handlePositionPageSizeChange}>
