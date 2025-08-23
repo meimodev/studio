@@ -255,7 +255,7 @@ export default function ApprovalPage() {
                                 <TableRow key={item.id}>
                                     <TableCell>{item.date}</TableCell>
                                     <TableCell className="font-medium">{item.description}</TableCell>
-                                    <TableCell>{item.type}</TableCell>
+                                    <TableCell><Badge variant="outline">{item.type}</Badge></TableCell>
                                     <TableCell>{item.requester}</TableCell>
                                     <TableCell>
                                         <TooltipProvider>
@@ -368,4 +368,5 @@ export default function ApprovalPage() {
 
     
 
+    
     
