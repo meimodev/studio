@@ -40,6 +40,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tooltip, TooltipProvider, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 
 const approvalData = [
@@ -146,16 +147,17 @@ const approvalData = [
 
 interface ApprovalRoute {
     id: number;
+    name: string;
     type: string;
     positions: string[];
 }
 
 const initialApprovalRoutes: ApprovalRoute[] = [
-    { id: 1, type: "Income", positions: ["Senior Pastor", "Administrator"] },
-    { id: 2, type: "Expense", positions: ["Senior Pastor", "Administrator", "Deacon"] },
-    { id: 3, type: "Document", positions: ["Administrator"] },
-    { id: 4, type: "Service", positions: ["Deacon", "Worship Leader"] },
-    { id: 5, type: "Announcement", positions: ["Worship Leader", "Administrator"] },
+    { id: 1, name: "General Income", type: "Income", positions: ["Senior Pastor", "Administrator"] },
+    { id: 2, name: "Standard Expense", type: "Expense", positions: ["Senior Pastor", "Administrator", "Deacon"] },
+    { id: 3, name: "Contract", type: "Document", positions: ["Administrator"] },
+    { id: 4, name: "Guest Speaker", type: "Service", positions: ["Deacon", "Worship Leader"] },
+    { id: 5, name: "Weekly Bulletin", type: "Announcement", positions: ["Worship Leader", "Administrator"] },
 ]
 
 const allPositions = ["Senior Pastor", "Administrator", "Deacon", "Worship Leader", "Elder", "Youth Leader"];
@@ -198,6 +200,7 @@ const EditApprovalRouteSheet = ({
         event.preventDefault();
         const formData = new FormData(event.currentTarget);
         const routeData = {
+            name: formData.get("name") as string,
             type: formData.get("type") as string,
             positions: positions,
         };
@@ -230,6 +233,10 @@ const EditApprovalRouteSheet = ({
                         </SheetDescription>
                     </SheetHeader>
                     <div className="space-y-4 py-4">
+                        <div className="space-y-2">
+                            <Label htmlFor="name">Approval Name</Label>
+                            <Input id="name" name="name" defaultValue={editingRoute?.name} placeholder="e.g. General Income" required />
+                        </div>
                         <div className="space-y-2">
                             <Label htmlFor="type">Approval Type</Label>
                              <Select name="type" defaultValue={editingRoute?.type} required>
@@ -543,26 +550,44 @@ export default function ApprovalPage() {
                     </Button>
                 </CardHeader>
                 <CardContent>
-                    <div className="space-y-6">
-                        {Object.entries(groupedRoutes).map(([type, routes]) => (
-                            <div key={type}>
-                                <h3 className="text-lg font-semibold mb-2">{type}</h3>
-                                <div className="space-y-2">
-                                {routes.map(route => (
-                                    <div key={route.id} className="flex items-center justify-between p-2 rounded-md border">
-                                        <div className="flex flex-wrap gap-1">
-                                            {route.positions.map(pos => <Badge key={pos} variant="secondary">{pos}</Badge>)}
-                                        </div>
-                                        <Button variant="ghost" size="icon" onClick={() => handleEditRoute(route)}>
-                                            <Edit className="h-4 w-4" />
-                                            <span className="sr-only">Edit Route</span>
-                                        </Button>
-                                    </div>
-                                ))}
-                                </div>
-                            </div>
-                        ))}
-                    </div>
+                   <Accordion type="multiple" className="w-full space-y-2">
+                    {Object.entries(groupedRoutes).map(([type, routes]) => (
+                        <AccordionItem value={type} key={type}>
+                            <AccordionTrigger className="p-4 bg-muted/50 rounded-md">
+                                <h3 className="text-lg font-semibold">{type}</h3>
+                            </AccordionTrigger>
+                            <AccordionContent className="p-2">
+                                <Table>
+                                    <TableHeader>
+                                        <TableRow>
+                                            <TableHead>Approval Name</TableHead>
+                                            <TableHead>Authorized Positions</TableHead>
+                                            <TableHead className="text-right">Actions</TableHead>
+                                        </TableRow>
+                                    </TableHeader>
+                                    <TableBody>
+                                        {routes.map(route => (
+                                            <TableRow key={route.id}>
+                                                <TableCell>{route.name}</TableCell>
+                                                <TableCell>
+                                                    <div className="flex flex-wrap gap-1">
+                                                        {route.positions.map(pos => <Badge key={pos} variant="secondary">{pos}</Badge>)}
+                                                    </div>
+                                                </TableCell>
+                                                <TableCell className="text-right">
+                                                    <Button variant="ghost" size="icon" onClick={() => handleEditRoute(route)}>
+                                                        <Edit className="h-4 w-4" />
+                                                        <span className="sr-only">Edit Route</span>
+                                                    </Button>
+                                                </TableCell>
+                                            </TableRow>
+                                        ))}
+                                    </TableBody>
+                                </Table>
+                            </AccordionContent>
+                        </AccordionItem>
+                    ))}
+                   </Accordion>
                 </CardContent>
             </Card>
             <EditApprovalRouteSheet
