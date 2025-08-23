@@ -40,6 +40,7 @@ const approvalData = [
     date: "2024-05-18",
     status: "Pending",
     reason: "",
+    type: "Expense",
     authorizers: [
       { name: "Pastor John", positions: ["Senior Pastor"], status: "Pending", statusDate: "2024-05-18" },
     ],
@@ -51,6 +52,7 @@ const approvalData = [
     date: "2024-05-17",
     status: "Approved",
     reason: "",
+    type: "Expense",
     authorizers: [
       { name: "Pastor John", positions: ["Senior Pastor"], status: "Approved", statusDate: "2024-05-17" },
       { name: "Deacon Mary", positions: ["Deacon", "Worship Leader"], status: "Approved", statusDate: "2024-05-17" },
@@ -63,6 +65,7 @@ const approvalData = [
     date: "2024-05-16",
     status: "Rejected",
     reason: "Budget constraints",
+    type: "Document",
     authorizers: [
       { name: "Pastor John", positions: ["Senior Pastor"], status: "Approved", statusDate: "2024-05-16" },
       { name: "Admin Bob", positions: ["Administrator"], status: "Rejected", statusDate: "2024-05-16" },
@@ -75,6 +78,7 @@ const approvalData = [
     date: "2024-05-15",
     status: "Pending",
     reason: "",
+    type: "Service",
     authorizers: [
       { name: "Deacon Mary", positions: ["Deacon", "Worship Leader"], status: "Pending", statusDate: "2024-05-15" },
     ],
@@ -86,6 +90,7 @@ const approvalData = [
     date: "2024-05-14",
     status: "Approved",
     reason: "",
+    type: "Income",
     authorizers: [
       { name: "Pastor John", positions: ["Senior Pastor"], status: "Approved", statusDate: "2024-05-14" },
     ],
@@ -97,6 +102,7 @@ const approvalData = [
     date: "2024-05-13",
     status: "Pending",
     reason: "",
+    type: "Announcement",
     authorizers: [
       { name: "Deacon Mary", positions: ["Deacon", "Worship Leader"], status: "Pending", statusDate: "2024-05-13" },
       { name: "Admin Bob", positions: ["Administrator"], status: "Pending", statusDate: "2024-05-13" },
@@ -109,6 +115,7 @@ const approvalData = [
     date: "2024-05-12",
     status: "Rejected",
     reason: "Hiring freeze",
+    type: "Service",
     authorizers: [
       { name: "Pastor John", positions: ["Senior Pastor"], status: "Rejected", statusDate: "2024-05-12" },
     ],
@@ -120,6 +127,7 @@ const approvalData = [
     date: "2024-05-11",
     status: "Approved",
     reason: "",
+    type: "Document",
     authorizers: [
       { name: "Pastor John", positions: ["Senior Pastor"], status: "Approved", statusDate: "2024-05-11" },
     ],
@@ -233,6 +241,7 @@ export default function ApprovalPage() {
                             <TableRow>
                             <TableHead>Date</TableHead>
                                 <TableHead>Description</TableHead>
+                                <TableHead>Type</TableHead>
                                 <TableHead>Requester</TableHead>
                                 <TableHead>Authorizer</TableHead>
                                 <TableHead>Status</TableHead>
@@ -246,6 +255,7 @@ export default function ApprovalPage() {
                                 <TableRow key={item.id}>
                                     <TableCell>{item.date}</TableCell>
                                     <TableCell className="font-medium">{item.description}</TableCell>
+                                    <TableCell>{item.type}</TableCell>
                                     <TableCell>{item.requester}</TableCell>
                                     <TableCell>
                                         <TooltipProvider>
@@ -355,5 +365,7 @@ export default function ApprovalPage() {
             </Card>
         </div>
     );
+
+    
 
     
