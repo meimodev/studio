@@ -235,7 +235,6 @@ export default function ApprovalPage() {
                                 <TableHead>Description</TableHead>
                                 <TableHead>Requester</TableHead>
                                 <TableHead>Authorizer</TableHead>
-                                <TableHead>Reason</TableHead>
                                 <TableHead>Status</TableHead>
                                 <TableHead>
                                     <span className="sr-only">Actions</span>
@@ -270,9 +269,13 @@ export default function ApprovalPage() {
                                             </div>
                                         </TooltipProvider>
                                     </TableCell>
-                                    <TableCell>{item.reason}</TableCell>
                                     <TableCell>
-                                        <Badge variant={getStatusVariant(item.status) as any}>{translateStatus(item.status)}</Badge>
+                                        <div className="flex flex-col items-start gap-1">
+                                            <Badge variant={getStatusVariant(item.status) as any}>{translateStatus(item.status)}</Badge>
+                                            {item.status === 'Rejected' && item.reason && (
+                                                <p className="text-xs text-muted-foreground">{item.reason}</p>
+                                            )}
+                                        </div>
                                     </TableCell>
                                     <TableCell className="text-right">
                                         <DropdownMenu>
@@ -352,6 +355,8 @@ export default function ApprovalPage() {
             </Card>
         </div>
     );
+
+    
 
     
 
