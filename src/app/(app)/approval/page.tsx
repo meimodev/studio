@@ -41,7 +41,7 @@ const approvalData = [
     status: "Pending",
     reason: "",
     authorizers: [
-      { name: "Pastor John", position: "Senior Pastor", status: "Pending", statusDate: "2024-05-18" },
+      { name: "Pastor John", positions: ["Senior Pastor"], status: "Pending", statusDate: "2024-05-18" },
     ],
   },
   {
@@ -52,8 +52,8 @@ const approvalData = [
     status: "Approved",
     reason: "",
     authorizers: [
-      { name: "Pastor John", position: "Senior Pastor", status: "Approved", statusDate: "2024-05-17" },
-      { name: "Deacon Mary", position: "Deacon", status: "Approved", statusDate: "2024-05-17" },
+      { name: "Pastor John", positions: ["Senior Pastor"], status: "Approved", statusDate: "2024-05-17" },
+      { name: "Deacon Mary", positions: ["Deacon", "Worship Leader"], status: "Approved", statusDate: "2024-05-17" },
     ],
   },
   {
@@ -64,8 +64,8 @@ const approvalData = [
     status: "Rejected",
     reason: "Budget constraints",
     authorizers: [
-      { name: "Pastor John", position: "Senior Pastor", status: "Approved", statusDate: "2024-05-16" },
-      { name: "Admin Bob", position: "Administrator", status: "Rejected", statusDate: "2024-05-16" },
+      { name: "Pastor John", positions: ["Senior Pastor"], status: "Approved", statusDate: "2024-05-16" },
+      { name: "Admin Bob", positions: ["Administrator"], status: "Rejected", statusDate: "2024-05-16" },
     ],
   },
   {
@@ -76,7 +76,7 @@ const approvalData = [
     status: "Pending",
     reason: "",
     authorizers: [
-      { name: "Deacon Mary", position: "Deacon", status: "Pending", statusDate: "2024-05-15" },
+      { name: "Deacon Mary", positions: ["Deacon", "Worship Leader"], status: "Pending", statusDate: "2024-05-15" },
     ],
   },
   {
@@ -87,7 +87,7 @@ const approvalData = [
     status: "Approved",
     reason: "",
     authorizers: [
-      { name: "Pastor John", position: "Senior Pastor", status: "Approved", statusDate: "2024-05-14" },
+      { name: "Pastor John", positions: ["Senior Pastor"], status: "Approved", statusDate: "2024-05-14" },
     ],
   },
   {
@@ -98,8 +98,8 @@ const approvalData = [
     status: "Pending",
     reason: "",
     authorizers: [
-      { name: "Deacon Mary", position: "Deacon", status: "Pending", statusDate: "2024-05-13" },
-      { name: "Admin Bob", position: "Administrator", status: "Pending", statusDate: "2024-05-13" },
+      { name: "Deacon Mary", positions: ["Deacon", "Worship Leader"], status: "Pending", statusDate: "2024-05-13" },
+      { name: "Admin Bob", positions: ["Administrator"], status: "Pending", statusDate: "2024-05-13" },
     ],
   },
   {
@@ -110,7 +110,7 @@ const approvalData = [
     status: "Rejected",
     reason: "Hiring freeze",
     authorizers: [
-      { name: "Pastor John", position: "Senior Pastor", status: "Rejected", statusDate: "2024-05-12" },
+      { name: "Pastor John", positions: ["Senior Pastor"], status: "Rejected", statusDate: "2024-05-12" },
     ],
   },
   {
@@ -121,7 +121,7 @@ const approvalData = [
     status: "Approved",
     reason: "",
     authorizers: [
-      { name: "Pastor John", position: "Senior Pastor", status: "Approved", statusDate: "2024-05-11" },
+      { name: "Pastor John", positions: ["Senior Pastor"], status: "Approved", statusDate: "2024-05-11" },
     ],
   },
 ];
@@ -260,7 +260,7 @@ export default function ApprovalPage() {
                                                             </Badge>
                                                         </TooltipTrigger>
                                                         <TooltipContent>
-                                                            <p className="font-semibold">{authorizer.position}</p>
+                                                            <div className="font-semibold">{authorizer.positions.join(", ")}</div>
                                                             <p>Status: <span className="font-medium">{authorizer.status}</span></p>
                                                             <p>Date: <span className="font-medium">{authorizer.statusDate}</span></p>
                                                         </TooltipContent>
@@ -355,6 +355,8 @@ export default function ApprovalPage() {
             </Card>
         </div>
     );
+
+    
 
     
 
