@@ -33,90 +33,99 @@ import { Tooltip, TooltipProvider, TooltipContent, TooltipTrigger } from "@/comp
 
 
 const approvalData = [
-  { 
-    id: 1, 
-    description: "New sound system purchase", 
-    requester: "John Doe", 
-    date: "2024-05-18", 
+  {
+    id: 1,
+    description: "New sound system purchase",
+    requester: "John Doe",
+    date: "2024-05-18",
     status: "Pending",
+    reason: "",
     authorizers: [
-        { name: "Pastor John", position: "Senior Pastor", status: "Pending" }
-    ] 
+      { name: "Pastor John", position: "Senior Pastor", status: "Pending", statusDate: "2024-05-18" },
+    ],
   },
-  { 
-    id: 2, 
-    description: "Youth group event budget", 
-    requester: "Jane Smith", 
-    date: "2024-05-17", 
+  {
+    id: 2,
+    description: "Youth group event budget",
+    requester: "Jane Smith",
+    date: "2024-05-17",
     status: "Approved",
+    reason: "",
     authorizers: [
-        { name: "Pastor John", position: "Senior Pastor", status: "Approved" },
-        { name: "Deacon Mary", position: "Deacon", status: "Approved" }
-    ]
+      { name: "Pastor John", position: "Senior Pastor", status: "Approved", statusDate: "2024-05-17" },
+      { name: "Deacon Mary", position: "Deacon", status: "Approved", statusDate: "2024-05-17" },
+    ],
   },
-  { 
-    id: 3, 
-    description: "Building maintenance contract", 
-    requester: "Sam Wilson", 
-    date: "2024-05-16", 
+  {
+    id: 3,
+    description: "Building maintenance contract",
+    requester: "Sam Wilson",
+    date: "2024-05-16",
     status: "Rejected",
+    reason: "Budget constraints",
     authorizers: [
-        { name: "Pastor John", position: "Senior Pastor", status: "Approved" },
-        { name: "Admin Bob", position: "Administrator", status: "Rejected" }
-    ]
+      { name: "Pastor John", position: "Senior Pastor", status: "Approved", statusDate: "2024-05-16" },
+      { name: "Admin Bob", position: "Administrator", status: "Rejected", statusDate: "2024-05-16" },
+    ],
   },
-  { 
-    id: 4, 
-    description: "Website redesign proposal", 
-    requester: "Alice Johnson", 
-    date: "2024-05-15", 
+  {
+    id: 4,
+    description: "Website redesign proposal",
+    requester: "Alice Johnson",
+    date: "2024-05-15",
     status: "Pending",
+    reason: "",
     authorizers: [
-        { name: "Deacon Mary", position: "Deacon", status: "Pending" }
-    ]
+      { name: "Deacon Mary", position: "Deacon", status: "Pending", statusDate: "2024-05-15" },
+    ],
   },
-  { 
-    id: 5, 
-    description: "Mission trip funding", 
-    requester: "Chris Lee", 
-    date: "2024-05-14", 
+  {
+    id: 5,
+    description: "Mission trip funding",
+    requester: "Chris Lee",
+    date: "2024-05-14",
     status: "Approved",
-     authorizers: [
-        { name: "Pastor John", position: "Senior Pastor", status: "Approved" }
-    ]
-  },
-  { 
-    id: 6, 
-    description: "Community outreach event", 
-    requester: "Patricia Green", 
-    date: "2024-05-13", 
-    status: "Pending",
+    reason: "",
     authorizers: [
-        { name: "Deacon Mary", position: "Deacon", status: "Pending" },
-        { name: "Admin Bob", position: "Administrator", status: "Pending" }
-    ]
+      { name: "Pastor John", position: "Senior Pastor", status: "Approved", statusDate: "2024-05-14" },
+    ],
   },
-  { 
-    id: 7, 
-    description: "New staff member hire", 
-    requester: "Michael Brown", 
-    date: "2024-05-12", 
+  {
+    id: 6,
+    description: "Community outreach event",
+    requester: "Patricia Green",
+    date: "2024-05-13",
+    status: "Pending",
+    reason: "",
+    authorizers: [
+      { name: "Deacon Mary", position: "Deacon", status: "Pending", statusDate: "2024-05-13" },
+      { name: "Admin Bob", position: "Administrator", status: "Pending", statusDate: "2024-05-13" },
+    ],
+  },
+  {
+    id: 7,
+    description: "New staff member hire",
+    requester: "Michael Brown",
+    date: "2024-05-12",
     status: "Rejected",
+    reason: "Hiring freeze",
     authorizers: [
-        { name: "Pastor John", position: "Senior Pastor", status: "Rejected" }
-    ]
+      { name: "Pastor John", position: "Senior Pastor", status: "Rejected", statusDate: "2024-05-12" },
+    ],
   },
-  { 
-    id: 8, 
-    description: "Sunday school curriculum", 
-    requester: "Sarah Davis", 
-    date: "2024-05-11", 
+  {
+    id: 8,
+    description: "Sunday school curriculum",
+    requester: "Sarah Davis",
+    date: "2024-05-11",
     status: "Approved",
+    reason: "",
     authorizers: [
-        { name: "Pastor John", position: "Senior Pastor", status: "Approved" }
-    ]
+      { name: "Pastor John", position: "Senior Pastor", status: "Approved", statusDate: "2024-05-11" },
+    ],
   },
 ];
+
 
 export default function ApprovalPage() {
     const [approvals, setApprovals] = useState(approvalData);
@@ -222,10 +231,11 @@ export default function ApprovalPage() {
                     <Table>
                         <TableHeader>
                             <TableRow>
+                            <TableHead>Date</TableHead>
                                 <TableHead>Description</TableHead>
                                 <TableHead>Requester</TableHead>
                                 <TableHead>Authorizer</TableHead>
-                                <TableHead>Date</TableHead>
+                                <TableHead>Reason</TableHead>
                                 <TableHead>Status</TableHead>
                                 <TableHead>
                                     <span className="sr-only">Actions</span>
@@ -235,11 +245,12 @@ export default function ApprovalPage() {
                         <TableBody>
                             {paginatedApprovals.map((item) => (
                                 <TableRow key={item.id}>
+                                    <TableCell>{item.date}</TableCell>
                                     <TableCell className="font-medium">{item.description}</TableCell>
                                     <TableCell>{item.requester}</TableCell>
                                     <TableCell>
                                         <TooltipProvider>
-                                            <div className="flex flex-wrap gap-2">
+                                            <div className="flex flex-col flex-wrap gap-2">
                                                 {item.authorizers.map((authorizer, index) => (
                                                      <Tooltip key={index}>
                                                         <TooltipTrigger asChild>
@@ -252,13 +263,14 @@ export default function ApprovalPage() {
                                                         <TooltipContent>
                                                             <p className="font-semibold">{authorizer.position}</p>
                                                             <p>Status: <span className="font-medium">{authorizer.status}</span></p>
+                                                            <p>Date: <span className="font-medium">{authorizer.statusDate}</span></p>
                                                         </TooltipContent>
                                                     </Tooltip>
                                                 ))}
                                             </div>
                                         </TooltipProvider>
                                     </TableCell>
-                                    <TableCell>{item.date}</TableCell>
+                                    <TableCell>{item.reason}</TableCell>
                                     <TableCell>
                                         <Badge variant={getStatusVariant(item.status) as any}>{translateStatus(item.status)}</Badge>
                                     </TableCell>
@@ -340,5 +352,7 @@ export default function ApprovalPage() {
             </Card>
         </div>
     );
+
+    
 
     
