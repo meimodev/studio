@@ -71,6 +71,24 @@ export default function ReportsPage() {
               <Button className="w-full">Generate Congregation Report</Button>
             </CardContent>
           </Card>
+          <Card>
+            <CardHeader>
+              <CardTitle>Services Report</CardTitle>
+              <CardDescription>Generate a report of all services.</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Button className="w-full">Generate Services Report</Button>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardHeader>
+              <CardTitle>Activity Report</CardTitle>
+              <CardDescription>Generate a report of all activities.</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Button className="w-full">Generate Activity Report</Button>
+            </CardContent>
+          </Card>
       </div>
 
     </div>
