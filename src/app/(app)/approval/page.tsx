@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { MoreHorizontal, Search, User, Check, X, Clock, PlusCircle, Edit } from "lucide-react";
+import { MoreHorizontal, Search, User, Check, X, Clock, PlusCircle } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -154,11 +154,22 @@ interface ApprovalRoute {
 
 const initialApprovalRoutes: ApprovalRoute[] = [
     { id: 1, name: "General Income", type: "Income", positions: ["Senior Pastor", "Administrator"] },
-    { id: 2, name: "Standard Expense", type: "Expense", positions: ["Senior Pastor", "Administrator", "Deacon"] },
-    { id: 3, name: "Contract", type: "Document", positions: ["Administrator"] },
-    { id: 4, name: "Guest Speaker", type: "Service", positions: ["Deacon", "Worship Leader"] },
-    { id: 5, name: "Weekly Bulletin", type: "Announcement", positions: ["Worship Leader", "Administrator"] },
+    { id: 2, name: "Special Offering", type: "Income", positions: ["Senior Pastor", "Deacon"] },
+    { id: 3, name: "Fundraiser Proceeds", type: "Income", positions: ["Administrator", "Youth Leader"] },
+    { id: 4, name: "Standard Expense", type: "Expense", positions: ["Senior Pastor", "Administrator", "Deacon"] },
+    { id: 5, name: "Major Purchase", type: "Expense", positions: ["Senior Pastor", "Elder"] },
+    { id: 6, name: "Staff Reimbursement", type: "Expense", positions: ["Administrator"] },
+    { id: 7, name: "Contract", type: "Document", positions: ["Administrator", "Elder"] },
+    { id: 8, name: "Meeting Minutes", type: "Document", positions: ["Administrator"] },
+    { id: 9, name: "Policy Update", type: "Document", positions: ["Senior Pastor", "Elder"] },
+    { id: 10, name: "Guest Speaker", type: "Service", positions: ["Deacon", "Worship Leader"] },
+    { id: 11, name: "Maintenance Request", type: "Service", positions: ["Administrator", "Deacon"] },
+    { id: 12, name: "Event Plan", type: "Service", positions: ["Youth Leader", "Worship Leader"] },
+    { id: 13, name: "Weekly Bulletin", type: "Announcement", positions: ["Worship Leader", "Administrator"] },
+    { id: 14, name: "Special Event", type: "Announcement", positions: ["Senior Pastor", "Worship Leader"] },
+    { id: 15, name: "Emergency Notice", type: "Announcement", positions: ["Senior Pastor", "Administrator", "Elder"] },
 ]
+
 
 const allPositions = ["Senior Pastor", "Administrator", "Deacon", "Worship Leader", "Elder", "Youth Leader"];
 const approvalTypes = ["Income", "Expense", "Document", "Service", "Announcement"];
@@ -560,18 +571,12 @@ export default function ApprovalPage() {
                                 <Table>
                                     <TableBody>
                                         {routes.map(route => (
-                                            <TableRow key={route.id}>
+                                            <TableRow key={route.id} onClick={() => handleEditRoute(route)} className="cursor-pointer">
                                                 <TableCell>{route.name}</TableCell>
                                                 <TableCell>
                                                     <div className="flex flex-wrap gap-1">
                                                         {route.positions.map(pos => <Badge key={pos} variant="secondary">{pos}</Badge>)}
                                                     </div>
-                                                </TableCell>
-                                                <TableCell className="text-right">
-                                                    <Button variant="ghost" size="icon" onClick={() => handleEditRoute(route)}>
-                                                        <Edit className="h-4 w-4" />
-                                                        <span className="sr-only">Edit Route</span>
-                                                    </Button>
                                                 </TableCell>
                                             </TableRow>
                                         ))}
