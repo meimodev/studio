@@ -128,6 +128,13 @@ export default function ApprovalPage() {
         return approvals.filter(approval =>
             Object.values(approval).some(value => {
                 if(typeof value === 'object' && value !== null) {
+                    if(Array.isArray(value)) {
+                       return value.some(item => 
+                            Object.values(item).some(innerValue => 
+                                String(innerValue).toLowerCase().includes(searchTerm.toLowerCase())
+                            )
+                        )
+                    }
                     return Object.values(value).some(innerValue => 
                         String(innerValue).toLowerCase().includes(searchTerm.toLowerCase())
                     );
@@ -232,21 +239,19 @@ export default function ApprovalPage() {
                                     <TableCell>{item.requester}</TableCell>
                                     <TableCell>
                                         <TooltipProvider>
-                                            <div className="flex items-center gap-2">
+                                            <div className="flex flex-wrap gap-2">
                                                 {item.authorizers.map((authorizer, index) => (
                                                      <Tooltip key={index}>
                                                         <TooltipTrigger asChild>
-                                                            <div className="flex items-center gap-1 cursor-pointer">
-                                                                <Badge variant="outline" className="flex items-center gap-1">
-                                                                    <User className="h-3 w-3" />
-                                                                    {authorizer.name}
-                                                                    {getStatusIcon(authorizer.status)}
-                                                                </Badge>
-                                                            </div>
+                                                            <Badge variant="outline" className="flex items-center gap-1 cursor-pointer">
+                                                                <User className="h-3 w-3" />
+                                                                <span>{authorizer.name}</span>
+                                                                {getStatusIcon(authorizer.status)}
+                                                            </Badge>
                                                         </TooltipTrigger>
                                                         <TooltipContent>
-                                                            <p>{authorizer.position}</p>
-                                                            <p>Status: {authorizer.status}</p>
+                                                            <p className="font-semibold">{authorizer.position}</p>
+                                                            <p>Status: <span className="font-medium">{authorizer.status}</span></p>
                                                         </TooltipContent>
                                                     </Tooltip>
                                                 ))}
@@ -335,4 +340,5 @@ export default function ApprovalPage() {
             </Card>
         </div>
     );
-}
+
+    
