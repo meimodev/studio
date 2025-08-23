@@ -558,13 +558,6 @@ export default function ApprovalPage() {
                             </AccordionTrigger>
                             <AccordionContent className="p-2">
                                 <Table>
-                                    <TableHeader>
-                                        <TableRow>
-                                            <TableHead>Approval Name</TableHead>
-                                            <TableHead>Authorized Positions</TableHead>
-                                            <TableHead className="text-right">Actions</TableHead>
-                                        </TableRow>
-                                    </TableHeader>
                                     <TableBody>
                                         {routes.map(route => (
                                             <TableRow key={route.id}>
