@@ -1,7 +1,7 @@
 
 "use client"
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import {
   Table,
   TableBody,
@@ -23,6 +23,7 @@ import {
 import {
     Sheet,
     SheetContent,
+    SheetDescription,
     SheetFooter,
     SheetHeader,
     SheetTitle,
@@ -143,7 +144,13 @@ const approvalData = [
   },
 ];
 
-const initialApprovalRoutes = [
+interface ApprovalRoute {
+    id: number;
+    type: string;
+    positions: string[];
+}
+
+const initialApprovalRoutes: ApprovalRoute[] = [
     { id: 1, type: "Income", positions: ["Senior Pastor", "Administrator"] },
     { id: 2, type: "Expense", positions: ["Senior Pastor", "Administrator", "Deacon"] },
     { id: 3, type: "Document", positions: ["Administrator"] },
@@ -151,12 +158,144 @@ const initialApprovalRoutes = [
     { id: 5, type: "Announcement", positions: ["Worship Leader", "Administrator"] },
 ]
 
+const allPositions = ["Senior Pastor", "Administrator", "Deacon", "Worship Leader", "Elder", "Youth Leader"];
+const approvalTypes = ["Income", "Expense", "Document", "Service", "Announcement"];
+
+const EditApprovalRouteSheet = ({
+    open,
+    onOpenChange,
+    editingRoute,
+    approvalRoutes,
+    setApprovalRoutes,
+}: {
+    open: boolean;
+    onOpenChange: (open: boolean) => void;
+    editingRoute: ApprovalRoute | null;
+    approvalRoutes: ApprovalRoute[];
+    setApprovalRoutes: React.Dispatch<React.SetStateAction<ApprovalRoute[]>>;
+}) => {
+    const [positions, setPositions] = useState<string[]>([]);
+    
+    useEffect(() => {
+        if (editingRoute) {
+            setPositions(editingRoute.positions);
+        } else {
+            setPositions([]);
+        }
+    }, [editingRoute]);
+
+    const handleAddPosition = (position: string) => {
+        if (position && !positions.includes(position)) {
+            setPositions([...positions, position]);
+        }
+    };
+    
+    const handleRemovePosition = (positionToRemove: string) => {
+        setPositions(positions.filter(p => p !== positionToRemove));
+    };
+
+    const handleSave = (event: React.FormEvent<HTMLFormElement>) => {
+        event.preventDefault();
+        const formData = new FormData(event.currentTarget);
+        const routeData = {
+            type: formData.get("type") as string,
+            positions: positions,
+        };
+
+        if (editingRoute) {
+            setApprovalRoutes(
+                approvalRoutes.map(r => 
+                    r.id === editingRoute.id ? { ...r, ...routeData } : r
+                )
+            );
+        } else {
+            const newRoute = {
+                id: approvalRoutes.length > 0 ? Math.max(...approvalRoutes.map(r => r.id)) + 1 : 1,
+                ...routeData,
+            };
+            setApprovalRoutes([...approvalRoutes, newRoute]);
+        }
+        
+        onOpenChange(false);
+    };
+
+    return (
+        <Sheet open={open} onOpenChange={onOpenChange}>
+            <SheetContent>
+                <form onSubmit={handleSave}>
+                    <SheetHeader>
+                        <SheetTitle>{editingRoute ? "Edit Approval Route" : "Add New Approval Route"}</SheetTitle>
+                        <SheetDescription>
+                            {editingRoute ? "Update the authorized positions for this approval type." : "Create a new approval routing rule."}
+                        </SheetDescription>
+                    </SheetHeader>
+                    <div className="space-y-4 py-4">
+                        <div className="space-y-2">
+                            <Label htmlFor="type">Approval Type</Label>
+                             <Select name="type" defaultValue={editingRoute?.type} required>
+                                <SelectTrigger id="type">
+                                  <SelectValue placeholder="Select an approval type" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                  {approvalTypes.map(type => (
+                                    <SelectItem key={type} value={type}>{type}</SelectItem>
+                                  ))}
+                                </SelectContent>
+                              </Select>
+                        </div>
+                        <div className="space-y-2">
+                          <Label>Authorized Positions</Label>
+                          <div className="flex flex-wrap gap-2">
+                              {positions.map(pos => (
+                                  <Badge key={pos} variant="secondary" className="flex items-center gap-1">
+                                      {pos}
+                                      <button type="button" onClick={() => handleRemovePosition(pos)} className="rounded-full hover:bg-muted-foreground/20 p-0.5">
+                                        <X className="h-3 w-3" />
+                                      </button>
+                                  </Badge>
+                              ))}
+                          </div>
+                           <Select onValueChange={handleAddPosition}>
+                                <SelectTrigger>
+                                    <SelectValue placeholder="Add a position..." />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    {allPositions.filter(p => !positions.includes(p)).map(pos => (
+                                        <SelectItem key={pos} value={pos}>{pos}</SelectItem>
+                                    ))}
+                                </SelectContent>
+                            </Select>
+                        </div>
+                    </div>
+                    <SheetFooter>
+                        <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>Cancel</Button>
+                        <Button type="submit">{editingRoute ? "Save Changes" : "Create Route"}</Button>
+                    </SheetFooter>
+                </form>
+            </SheetContent>
+        </Sheet>
+    )
+}
+
+
 export default function ApprovalPage() {
     const [approvals, setApprovals] = useState(approvalData);
     const [searchTerm, setSearchTerm] = useState("");
     const [pageSize, setPageSize] = useState(5);
     const [currentPage, setCurrentPage] = useState(1);
-    const [approvalRoutes, setApprovalRoutes] = useState(initialApprovalRoutes);
+    const [approvalRoutes, setApprovalRoutes] = useState<ApprovalRoute[]>(initialApprovalRoutes);
+    const [routeSheetOpen, setRouteSheetOpen] = useState(false);
+    const [editingRoute, setEditingRoute] = useState<ApprovalRoute | null>(null);
+
+    const handleEditRoute = (route: ApprovalRoute) => {
+        setEditingRoute(route);
+        setRouteSheetOpen(true);
+    };
+
+    const handleAddNewRoute = () => {
+        setEditingRoute(null);
+        setRouteSheetOpen(true);
+    };
 
     const filteredApprovals = useMemo(() => {
         return approvals.filter(approval =>
@@ -382,9 +521,15 @@ export default function ApprovalPage() {
             </Card>
 
             <Card>
-                <CardHeader>
-                    <CardTitle>Approval Routing</CardTitle>
-                    <CardDescription>Map approval types to authorizer positions.</CardDescription>
+                <CardHeader className="flex flex-row items-center justify-between">
+                    <div>
+                        <CardTitle>Approval Routing</CardTitle>
+                        <CardDescription>Map approval types to authorizer positions.</CardDescription>
+                    </div>
+                     <Button size="sm" onClick={handleAddNewRoute}>
+                        <PlusCircle className="mr-2 h-4 w-4" />
+                        Add Route
+                    </Button>
                 </CardHeader>
                 <CardContent>
                     <Table>
@@ -416,7 +561,7 @@ export default function ApprovalPage() {
                                             </DropdownMenuTrigger>
                                             <DropdownMenuContent align="end">
                                                 <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                                                <DropdownMenuItem>Edit</DropdownMenuItem>
+                                                <DropdownMenuItem onClick={() => handleEditRoute(route)}>Edit</DropdownMenuItem>
                                             </DropdownMenuContent>
                                         </DropdownMenu>
                                     </TableCell>
@@ -426,5 +571,13 @@ export default function ApprovalPage() {
                     </Table>
                 </CardContent>
             </Card>
+            <EditApprovalRouteSheet
+                open={routeSheetOpen}
+                onOpenChange={setRouteSheetOpen}
+                editingRoute={editingRoute}
+                approvalRoutes={approvalRoutes}
+                setApprovalRoutes={setApprovalRoutes}
+            />
         </div>
     );
+}
