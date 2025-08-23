@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { MoreHorizontal, Search } from "lucide-react";
+import { MoreHorizontal, Search, User, Check, X, Clock } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -29,16 +29,93 @@ import {
 } from "@/components/ui/select";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { Tooltip, TooltipProvider, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+
 
 const approvalData = [
-  { id: 1, item: "New sound system purchase", requester: "John Doe", date: "2024-05-18", status: "Pending" },
-  { id: 2, item: "Youth group event budget", requester: "Jane Smith", date: "2024-05-17", status: "Approved" },
-  { id: 3, item: "Building maintenance contract", requester: "Sam Wilson", date: "2024-05-16", status: "Rejected" },
-  { id: 4, item: "Website redesign proposal", requester: "Alice Johnson", date: "2024-05-15", status: "Pending" },
-  { id: 5, item: "Mission trip funding", requester: "Chris Lee", date: "2024-05-14", status: "Approved" },
-  { id: 6, item: "Community outreach event", requester: "Patricia Green", date: "2024-05-13", status: "Pending" },
-  { id: 7, item: "New staff member hire", requester: "Michael Brown", date: "2024-05-12", status: "Rejected" },
-  { id: 8, item: "Sunday school curriculum", requester: "Sarah Davis", date: "2024-05-11", status: "Approved" },
+  { 
+    id: 1, 
+    description: "New sound system purchase", 
+    requester: "John Doe", 
+    date: "2024-05-18", 
+    status: "Pending",
+    authorizers: [
+        { name: "Pastor John", position: "Senior Pastor", status: "Pending" }
+    ] 
+  },
+  { 
+    id: 2, 
+    description: "Youth group event budget", 
+    requester: "Jane Smith", 
+    date: "2024-05-17", 
+    status: "Approved",
+    authorizers: [
+        { name: "Pastor John", position: "Senior Pastor", status: "Approved" },
+        { name: "Deacon Mary", position: "Deacon", status: "Approved" }
+    ]
+  },
+  { 
+    id: 3, 
+    description: "Building maintenance contract", 
+    requester: "Sam Wilson", 
+    date: "2024-05-16", 
+    status: "Rejected",
+    authorizers: [
+        { name: "Pastor John", position: "Senior Pastor", status: "Approved" },
+        { name: "Admin Bob", position: "Administrator", status: "Rejected" }
+    ]
+  },
+  { 
+    id: 4, 
+    description: "Website redesign proposal", 
+    requester: "Alice Johnson", 
+    date: "2024-05-15", 
+    status: "Pending",
+    authorizers: [
+        { name: "Deacon Mary", position: "Deacon", status: "Pending" }
+    ]
+  },
+  { 
+    id: 5, 
+    description: "Mission trip funding", 
+    requester: "Chris Lee", 
+    date: "2024-05-14", 
+    status: "Approved",
+     authorizers: [
+        { name: "Pastor John", position: "Senior Pastor", status: "Approved" }
+    ]
+  },
+  { 
+    id: 6, 
+    description: "Community outreach event", 
+    requester: "Patricia Green", 
+    date: "2024-05-13", 
+    status: "Pending",
+    authorizers: [
+        { name: "Deacon Mary", position: "Deacon", status: "Pending" },
+        { name: "Admin Bob", position: "Administrator", status: "Pending" }
+    ]
+  },
+  { 
+    id: 7, 
+    description: "New staff member hire", 
+    requester: "Michael Brown", 
+    date: "2024-05-12", 
+    status: "Rejected",
+    authorizers: [
+        { name: "Pastor John", position: "Senior Pastor", status: "Rejected" }
+    ]
+  },
+  { 
+    id: 8, 
+    description: "Sunday school curriculum", 
+    requester: "Sarah Davis", 
+    date: "2024-05-11", 
+    status: "Approved",
+    authorizers: [
+        { name: "Pastor John", position: "Senior Pastor", status: "Approved" }
+    ]
+  },
 ];
 
 export default function ApprovalPage() {
@@ -49,9 +126,14 @@ export default function ApprovalPage() {
 
     const filteredApprovals = useMemo(() => {
         return approvals.filter(approval =>
-            Object.values(approval).some(value =>
-                String(value).toLowerCase().includes(searchTerm.toLowerCase())
-            )
+            Object.values(approval).some(value => {
+                if(typeof value === 'object' && value !== null) {
+                    return Object.values(value).some(innerValue => 
+                        String(innerValue).toLowerCase().includes(searchTerm.toLowerCase())
+                    );
+                }
+                return String(value).toLowerCase().includes(searchTerm.toLowerCase())
+            })
         );
     }, [approvals, searchTerm]);
 
@@ -80,6 +162,19 @@ export default function ApprovalPage() {
         }
     };
     
+    const getStatusIcon = (status: string) => {
+        switch (status) {
+            case "Approved":
+                return <Check className="h-4 w-4 text-green-500" />;
+            case "Pending":
+                return <Clock className="h-4 w-4 text-yellow-500" />;
+            case "Rejected":
+                return <X className="h-4 w-4 text-red-500" />;
+            default:
+                return null;
+        }
+    }
+
     const translateStatus = (status: string) => {
         if (status === "Pending") return "Pending";
         if (status === "Approved") return "Approved";
@@ -120,8 +215,9 @@ export default function ApprovalPage() {
                     <Table>
                         <TableHeader>
                             <TableRow>
-                                <TableHead>Item</TableHead>
+                                <TableHead>Description</TableHead>
                                 <TableHead>Requester</TableHead>
+                                <TableHead>Authorizer</TableHead>
                                 <TableHead>Date</TableHead>
                                 <TableHead>Status</TableHead>
                                 <TableHead>
@@ -132,8 +228,31 @@ export default function ApprovalPage() {
                         <TableBody>
                             {paginatedApprovals.map((item) => (
                                 <TableRow key={item.id}>
-                                    <TableCell className="font-medium">{item.item}</TableCell>
+                                    <TableCell className="font-medium">{item.description}</TableCell>
                                     <TableCell>{item.requester}</TableCell>
+                                    <TableCell>
+                                        <TooltipProvider>
+                                            <div className="flex items-center gap-2">
+                                                {item.authorizers.map((authorizer, index) => (
+                                                     <Tooltip key={index}>
+                                                        <TooltipTrigger asChild>
+                                                            <div className="flex items-center gap-1 cursor-pointer">
+                                                                <Badge variant="outline" className="flex items-center gap-1">
+                                                                    <User className="h-3 w-3" />
+                                                                    {authorizer.name}
+                                                                    {getStatusIcon(authorizer.status)}
+                                                                </Badge>
+                                                            </div>
+                                                        </TooltipTrigger>
+                                                        <TooltipContent>
+                                                            <p>{authorizer.position}</p>
+                                                            <p>Status: {authorizer.status}</p>
+                                                        </TooltipContent>
+                                                    </Tooltip>
+                                                ))}
+                                            </div>
+                                        </TooltipProvider>
+                                    </TableCell>
                                     <TableCell>{item.date}</TableCell>
                                     <TableCell>
                                         <Badge variant={getStatusVariant(item.status) as any}>{translateStatus(item.status)}</Badge>
