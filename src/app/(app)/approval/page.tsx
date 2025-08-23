@@ -561,7 +561,7 @@ export default function ApprovalPage() {
                     </Button>
                 </CardHeader>
                 <CardContent>
-                   <Accordion type="multiple" className="w-full space-y-2">
+                   <Accordion type="single" collapsible className="w-full space-y-2">
                     {Object.entries(groupedRoutes).map(([type, routes]) => (
                         <AccordionItem value={type} key={type}>
                             <AccordionTrigger className="p-4 bg-muted/50 rounded-md">
@@ -574,7 +574,7 @@ export default function ApprovalPage() {
                                             <TableRow key={route.id} onClick={() => handleEditRoute(route)} className="cursor-pointer">
                                                 <TableCell>{route.name}</TableCell>
                                                 <TableCell>
-                                                    <div className="flex flex-wrap gap-1">
+                                                    <div className="flex flex-col flex-wrap gap-1">
                                                         {route.positions.map(pos => <Badge key={pos} variant="secondary">{pos}</Badge>)}
                                                     </div>
                                                 </TableCell>
