@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { MoreHorizontal, Search, User, Check, X, Clock } from "lucide-react";
+import { MoreHorizontal, Search, User, Check, X, Clock, PlusCircle } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -20,6 +20,14 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import {
+    Sheet,
+    SheetContent,
+    SheetFooter,
+    SheetHeader,
+    SheetTitle,
+    SheetTrigger,
+} from "@/components/ui/sheet";
 import {
     Select,
     SelectContent,
@@ -29,6 +37,7 @@ import {
 } from "@/components/ui/select";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { Tooltip, TooltipProvider, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 
 
@@ -134,12 +143,20 @@ const approvalData = [
   },
 ];
 
+const initialApprovalRoutes = [
+    { id: 1, type: "Income", positions: ["Senior Pastor", "Administrator"] },
+    { id: 2, type: "Expense", positions: ["Senior Pastor", "Administrator", "Deacon"] },
+    { id: 3, type: "Document", positions: ["Administrator"] },
+    { id: 4, type: "Service", positions: ["Deacon", "Worship Leader"] },
+    { id: 5, type: "Announcement", positions: ["Worship Leader", "Administrator"] },
+]
 
 export default function ApprovalPage() {
     const [approvals, setApprovals] = useState(approvalData);
     const [searchTerm, setSearchTerm] = useState("");
     const [pageSize, setPageSize] = useState(5);
     const [currentPage, setCurrentPage] = useState(1);
+    const [approvalRoutes, setApprovalRoutes] = useState(initialApprovalRoutes);
 
     const filteredApprovals = useMemo(() => {
         return approvals.filter(approval =>
@@ -363,10 +380,51 @@ export default function ApprovalPage() {
                     </div>
                 </CardContent>
             </Card>
+
+            <Card>
+                <CardHeader>
+                    <CardTitle>Approval Routing</CardTitle>
+                    <CardDescription>Map approval types to authorizer positions.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <Table>
+                        <TableHeader>
+                            <TableRow>
+                                <TableHead>Approval Type</TableHead>
+                                <TableHead>Authorized Positions</TableHead>
+                                <TableHead>
+                                    <span className="sr-only">Actions</span>
+                                </TableHead>
+                            </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                            {approvalRoutes.map(route => (
+                                <TableRow key={route.id}>
+                                    <TableCell className="font-medium">{route.type}</TableCell>
+                                    <TableCell>
+                                        <div className="flex flex-wrap gap-1">
+                                            {route.positions.map(pos => <Badge key={pos} variant="secondary">{pos}</Badge>)}
+                                        </div>
+                                    </TableCell>
+                                    <TableCell className="text-right">
+                                         <DropdownMenu>
+                                            <DropdownMenuTrigger asChild>
+                                                <Button aria-haspopup="true" size="icon" variant="ghost">
+                                                    <MoreHorizontal className="h-4 w-4" />
+                                                    <span className="sr-only">Toggle menu</span>
+                                                </Button>
+                                            </DropdownMenuTrigger>
+                                            <DropdownMenuContent align="end">
+                                                <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                                                <DropdownMenuItem>Edit</DropdownMenuItem>
+                                            </DropdownMenuContent>
+                                        </DropdownMenu>
+                                    </TableCell>
+                                </TableRow>
+                            ))}
+                        </TableBody>
+                    </Table>
+                </CardContent>
+            </Card>
         </div>
     );
-
-    
-
-    
-    
