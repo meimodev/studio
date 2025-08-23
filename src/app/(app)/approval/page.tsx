@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { MoreHorizontal, Search, User, Check, X, Clock, PlusCircle } from "lucide-react";
+import { MoreHorizontal, Search, User, Check, X, Clock, PlusCircle, Edit } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -361,6 +361,17 @@ export default function ApprovalPage() {
         if (status === "Rejected") return "Rejected";
         return status;
     }
+    
+    const groupedRoutes = useMemo(() => {
+        return approvalRoutes.reduce((acc, route) => {
+            if (!acc[route.type]) {
+                acc[route.type] = [];
+            }
+            acc[route.type].push(route);
+            return acc;
+        }, {} as Record<string, ApprovalRoute[]>);
+    }, [approvalRoutes]);
+
 
     return (
         <div className="flex flex-col gap-6">
@@ -532,43 +543,26 @@ export default function ApprovalPage() {
                     </Button>
                 </CardHeader>
                 <CardContent>
-                    <Table>
-                        <TableHeader>
-                            <TableRow>
-                                <TableHead>Approval Type</TableHead>
-                                <TableHead>Authorized Positions</TableHead>
-                                <TableHead>
-                                    <span className="sr-only">Actions</span>
-                                </TableHead>
-                            </TableRow>
-                        </TableHeader>
-                        <TableBody>
-                            {approvalRoutes.map(route => (
-                                <TableRow key={route.id}>
-                                    <TableCell className="font-medium">{route.type}</TableCell>
-                                    <TableCell>
+                    <div className="space-y-6">
+                        {Object.entries(groupedRoutes).map(([type, routes]) => (
+                            <div key={type}>
+                                <h3 className="text-lg font-semibold mb-2">{type}</h3>
+                                <div className="space-y-2">
+                                {routes.map(route => (
+                                    <div key={route.id} className="flex items-center justify-between p-2 rounded-md border">
                                         <div className="flex flex-wrap gap-1">
                                             {route.positions.map(pos => <Badge key={pos} variant="secondary">{pos}</Badge>)}
                                         </div>
-                                    </TableCell>
-                                    <TableCell className="text-right">
-                                         <DropdownMenu>
-                                            <DropdownMenuTrigger asChild>
-                                                <Button aria-haspopup="true" size="icon" variant="ghost">
-                                                    <MoreHorizontal className="h-4 w-4" />
-                                                    <span className="sr-only">Toggle menu</span>
-                                                </Button>
-                                            </DropdownMenuTrigger>
-                                            <DropdownMenuContent align="end">
-                                                <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                                                <DropdownMenuItem onClick={() => handleEditRoute(route)}>Edit</DropdownMenuItem>
-                                            </DropdownMenuContent>
-                                        </DropdownMenu>
-                                    </TableCell>
-                                </TableRow>
-                            ))}
-                        </TableBody>
-                    </Table>
+                                        <Button variant="ghost" size="icon" onClick={() => handleEditRoute(route)}>
+                                            <Edit className="h-4 w-4" />
+                                            <span className="sr-only">Edit Route</span>
+                                        </Button>
+                                    </div>
+                                ))}
+                                </div>
+                            </div>
+                        ))}
+                    </div>
                 </CardContent>
             </Card>
             <EditApprovalRouteSheet
