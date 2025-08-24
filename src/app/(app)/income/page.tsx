@@ -40,14 +40,14 @@ import {
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 const incomeData = [
-  { id: 1, date: "2024-05-01", amount: 1200.00, description: "Tithe", accountId: "INC-001", notes: "Weekly offering" },
-  { id: 2, date: "2024-05-01", amount: 350.50, description: "Donation", accountId: "INC-002", notes: "Building fund" },
-  { id: 3, date: "2024-05-08", amount: 1350.00, description: "Tithe", accountId: "INC-001", notes: "Weekly offering" },
-  { id: 4, date: "2024-05-10", amount: 500.00, description: "Fundraiser", accountId: "INC-003", notes: "Bake sale" },
-  { id: 5, date: "2024-05-15", amount: 1250.00, description: "Tithe", accountId: "INC-001", notes: "Weekly offering" },
-  { id: 6, date: "2024-05-15", amount: 200.00, description: "Donation", accountId: "INC-002", notes: "Mission trip support" },
-  { id: 7, date: "2024-05-22", amount: 1400.00, description: "Tithe", accountId: "INC-001", notes: "Weekly offering" },
-  { id: 8, date: "2024-05-25", amount: 75.00, description: "Other", accountId: "INC-004", notes: "Bookstore sales" },
+  { id: 1, date: "2024-05-01", amount: 1200.00, accountId: "INC-001", notes: "Tithe - Weekly offering" },
+  { id: 2, date: "2024-05-01", amount: 350.50, accountId: "INC-002", notes: "Donation - Building fund" },
+  { id: 3, date: "2024-05-08", amount: 1350.00, accountId: "INC-001", notes: "Tithe - Weekly offering" },
+  { id: 4, date: "2024-05-10", amount: 500.00, accountId: "INC-003", notes: "Fundraiser - Bake sale" },
+  { id: 5, date: "2024-05-15", amount: 1250.00, accountId: "INC-001", notes: "Tithe - Weekly offering" },
+  { id: 6, date: "2024-05-15", amount: 200.00, accountId: "INC-002", notes: "Donation - Mission trip support" },
+  { id: 7, date: "2024-05-22", amount: 1400.00, accountId: "INC-001", notes: "Tithe - Weekly offering" },
+  { id: 8, date: "2024-05-25", amount: 75.00, accountId: "INC-004", notes: "Other - Bookstore sales" },
 ];
 
 export default function IncomePage() {
@@ -84,7 +84,6 @@ export default function IncomePage() {
       id: income.length + 1,
       date: new Date().toISOString().split('T')[0],
       amount: parseFloat(formData.get("amount") as string),
-      description: formData.get("description") as string,
       accountId: formData.get("accountId") as string,
       notes: formData.get("notes") as string,
     };
@@ -115,20 +114,6 @@ export default function IncomePage() {
                 <div className="space-y-2">
                   <Label htmlFor="amount">Amount</Label>
                   <Input id="amount" name="amount" type="number" step="0.01" placeholder="0.00" required />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="description">Description</Label>
-                  <Select name="description" required>
-                    <SelectTrigger id="description">
-                      <SelectValue placeholder="Select a description" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="Tithe">Tithe</SelectItem>
-                      <SelectItem value="Donation">Donation</SelectItem>
-                      <SelectItem value="Fundraiser">Fundraiser</SelectItem>
-                      <SelectItem value="Other">Other</SelectItem>
-                    </SelectContent>
-                  </Select>
                 </div>
                  <div className="space-y-2">
                   <Label htmlFor="accountId">Account ID</Label>
@@ -171,9 +156,8 @@ export default function IncomePage() {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Date</TableHead>
-                <TableHead>Description</TableHead>
                 <TableHead>Account ID</TableHead>
+                <TableHead>Date</TableHead>
                 <TableHead className="hidden md:table-cell">Notes</TableHead>
                 <TableHead className="text-right">Amount</TableHead>
                 <TableHead>
@@ -184,9 +168,8 @@ export default function IncomePage() {
             <TableBody>
               {paginatedIncome.map((item) => (
                 <TableRow key={item.id}>
+                  <TableCell className="font-medium">{item.accountId}</TableCell>
                   <TableCell>{item.date}</TableCell>
-                  <TableCell className="font-medium">{item.description}</TableCell>
-                  <TableCell>{item.accountId}</TableCell>
                   <TableCell className="hidden md:table-cell">{item.notes}</TableCell>
                   <TableCell className="text-right font-semibold">${item.amount.toFixed(2)}</TableCell>
                   <TableCell className="text-right">
