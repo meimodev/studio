@@ -38,16 +38,17 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 
 const incomeData = [
-  { id: 1, date: "2024-05-01", amount: 1200.00, accountId: "INC-001", notes: "Tithe - Weekly offering", publisher: "John Doe" },
-  { id: 2, date: "2024-05-01", amount: 350.50, accountId: "INC-002", notes: "Donation - Building fund", publisher: "Jane Smith" },
-  { id: 3, date: "2024-05-08", amount: 1350.00, accountId: "INC-001", notes: "Tithe - Weekly offering", publisher: "John Doe" },
-  { id: 4, date: "2024-05-10", amount: 500.00, accountId: "INC-003", notes: "Fundraiser - Bake sale", publisher: "Sam Wilson" },
-  { id: 5, date: "2024-05-15", amount: 1250.00, accountId: "INC-001", notes: "Tithe - Weekly offering", publisher: "John Doe" },
-  { id: 6, date: "2024-05-15", amount: 200.00, accountId: "INC-002", notes: "Donation - Mission trip support", publisher: "Jane Smith" },
-  { id: 7, date: "2024-05-22", amount: 1400.00, accountId: "INC-001", notes: "Tithe - Weekly offering", publisher: "John Doe" },
-  { id: 8, date: "2024-05-25", amount: 75.00, accountId: "INC-004", notes: "Other - Bookstore sales", publisher: "Alice Johnson" },
+  { id: 1, date: "2024-05-01", amount: 1200.00, accountId: "INC-001", notes: "Tithe - Weekly offering", issuer: "John Doe", position: "Pastor" },
+  { id: 2, date: "2024-05-01", amount: 350.50, accountId: "INC-002", notes: "Donation - Building fund", issuer: "Jane Smith", position: "Deacon" },
+  { id: 3, date: "2024-05-08", amount: 1350.00, accountId: "INC-001", notes: "Tithe - Weekly offering", issuer: "John Doe", position: "Pastor" },
+  { id: 4, date: "2024-05-10", amount: 500.00, accountId: "INC-003", notes: "Fundraiser - Bake sale", issuer: "Sam Wilson", position: "Elder" },
+  { id: 5, date: "2024-05-15", amount: 1250.00, accountId: "INC-001", notes: "Tithe - Weekly offering", issuer: "John Doe", position: "Pastor" },
+  { id: 6, date: "2024-05-15", amount: 200.00, accountId: "INC-002", notes: "Donation - Mission trip support", issuer: "Jane Smith", position: "Deacon" },
+  { id: 7, date: "2024-05-22", amount: 1400.00, accountId: "INC-001", notes: "Tithe - Weekly offering", issuer: "John Doe", position: "Pastor" },
+  { id: 8, date: "2024-05-25", amount: 75.00, accountId: "INC-004", notes: "Other - Bookstore sales", issuer: "Alice Johnson", position: "Member" },
 ];
 
 export default function IncomePage() {
@@ -86,7 +87,8 @@ export default function IncomePage() {
       amount: parseFloat(formData.get("amount") as string),
       accountId: formData.get("accountId") as string,
       notes: formData.get("notes") as string,
-      publisher: "Admin User", // Or get from logged in user
+      issuer: "Admin User", // Or get from logged in user
+      position: "Admin"
     };
     setIncome([newIncome, ...income]);
     setOpen(false);
@@ -159,7 +161,7 @@ export default function IncomePage() {
               <TableRow>
                 <TableHead>Account ID</TableHead>
                 <TableHead>Date</TableHead>
-                <TableHead>Publisher</TableHead>
+                <TableHead>Issuer</TableHead>
                 <TableHead className="hidden md:table-cell">Notes</TableHead>
                 <TableHead className="text-right">Amount</TableHead>
                 <TableHead>
@@ -172,7 +174,12 @@ export default function IncomePage() {
                 <TableRow key={item.id}>
                   <TableCell className="font-medium">{item.accountId}</TableCell>
                   <TableCell>{item.date}</TableCell>
-                  <TableCell>{item.publisher}</TableCell>
+                  <TableCell>
+                      <div className="flex flex-col">
+                        <Badge variant="secondary" className="w-fit">{item.issuer}</Badge>
+                        <span className="text-xs text-muted-foreground">{item.position}</span>
+                      </div>
+                  </TableCell>
                   <TableCell className="hidden md:table-cell">{item.notes}</TableCell>
                   <TableCell className="text-right font-semibold">${item.amount.toFixed(2)}</TableCell>
                   <TableCell className="text-right">
