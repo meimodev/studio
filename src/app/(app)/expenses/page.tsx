@@ -22,13 +22,6 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { PlusCircle, MoreHorizontal, Search } from "lucide-react";
 import {
   DropdownMenu,
@@ -38,16 +31,20 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+
 
 const expensesData = [
-  { id: 1, date: "2024-05-03", amount: 450.00, category: "Utilities", notes: "Electricity bill" },
-  { id: 2, date: "2024-05-05", amount: 120.75, category: "Supplies", notes: "Office supplies" },
-  { id: 3, date: "2024-05-10", amount: 2500.00, category: "Salary", notes: "Pastor's salary" },
-  { id: 4, date: "2024-05-12", amount: 300.00, category: "Maintenance", notes: "Plumbing repair" },
-  { id: 5, date: "2024-05-15", amount: 500.00, category: "Outreach", notes: "Community event supplies" },
-  { id: 6, date: "2024-05-18", amount: 75.00, category: "Supplies", notes: "Sunday school materials" },
-  { id: 7, date: "2024-05-20", amount: 1200.00, category: "Salary", notes: "Admin staff salary" },
-  { id: 8, date: "2024-05-22", amount: 85.50, category: "Utilities", notes: "Water bill" },
+  { id: 1, date: "2024-05-03", amount: 450.00, accountId: "EXP-001", notes: "Utilities - Electricity bill", issuer: "Admin Bob", positions: ["Administrator"] },
+  { id: 2, date: "2024-05-05", amount: 120.75, accountId: "EXP-002", notes: "Supplies - Office supplies", issuer: "Admin Bob", positions: ["Administrator"] },
+  { id: 3, date: "2024-05-10", amount: 2500.00, accountId: "EXP-003", notes: "Salary - Pastor's salary", issuer: "Pastor John", positions: ["Senior Pastor", "Finance Committee"] },
+  { id: 4, date: "2024-05-12", amount: 300.00, accountId: "EXP-004", notes: "Maintenance - Plumbing repair", issuer: "Deacon Mary", positions: ["Deacon"] },
+  { id: 5, date: "2024-05-15", amount: 500.00, accountId: "EXP-005", notes: "Outreach - Community event supplies", issuer: "Youth Leader", positions: ["Youth Leader"] },
+  { id: 6, date: "2024-05-18", amount: 75.00, accountId: "EXP-002", notes: "Supplies - Sunday school materials", issuer: "Admin Bob", positions: ["Administrator", "Sunday School Teacher"] },
+  { id: 7, date: "2024-05-20", amount: 1200.00, accountId: "EXP-003", notes: "Salary - Admin staff salary", issuer: "Pastor John", positions: ["Senior Pastor"] },
+  { id: 8, date: "2024-05-22", amount: 85.50, accountId: "EXP-001", notes: "Utilities - Water bill", issuer: "Admin Bob", positions: ["Administrator"] },
 ];
 
 export default function ExpensesPage() {
@@ -59,9 +56,12 @@ export default function ExpensesPage() {
 
   const filteredExpenses = useMemo(() => {
     return expenses.filter(expense =>
-        Object.values(expense).some(value =>
-            String(value).toLowerCase().includes(searchTerm.toLowerCase())
-        )
+        Object.values(expense).some(value => {
+            if (Array.isArray(value)) {
+                return value.join(' ').toLowerCase().includes(searchTerm.toLowerCase());
+            }
+            return String(value).toLowerCase().includes(searchTerm.toLowerCase());
+        })
     );
   }, [expenses, searchTerm]);
   
@@ -84,8 +84,10 @@ export default function ExpensesPage() {
       id: expenses.length + 1,
       date: new Date().toISOString().split('T')[0],
       amount: parseFloat(formData.get("amount") as string),
-      category: formData.get("category") as string,
+      accountId: formData.get("accountId") as string,
       notes: formData.get("notes") as string,
+      issuer: "Admin User", // Or get from logged in user
+      positions: ["Admin"]
     };
     setExpenses([newExpense, ...expenses]);
     setOpen(false);
@@ -116,20 +118,8 @@ export default function ExpensesPage() {
                   <Input id="amount" name="amount" type="number" step="0.01" placeholder="0.00" required />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="category">Category</Label>
-                  <Select name="category" required>
-                    <SelectTrigger id="category">
-                      <SelectValue placeholder="Select a category" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="Utilities">Utilities</SelectItem>
-                      <SelectItem value="Salary">Salary</SelectItem>
-                      <SelectItem value="Supplies">Supplies</SelectItem>
-                      <SelectItem value="Maintenance">Maintenance</SelectItem>
-                      <SelectItem value="Outreach">Outreach</SelectItem>
-                      <SelectItem value="Other">Other</SelectItem>
-                    </SelectContent>
-                  </Select>
+                  <Label htmlFor="accountId">Account ID</Label>
+                  <Input id="accountId" name="accountId" placeholder="e.g., EXP-001" required />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="notes">Notes</Label>
@@ -168,8 +158,9 @@ export default function ExpensesPage() {
           <Table>
             <TableHeader>
               <TableRow>
+                <TableHead>Account ID</TableHead>
                 <TableHead>Date</TableHead>
-                <TableHead>Category</TableHead>
+                <TableHead>Issuer</TableHead>
                 <TableHead className="hidden md:table-cell">Notes</TableHead>
                 <TableHead className="text-right">Amount</TableHead>
                 <TableHead>
@@ -180,8 +171,36 @@ export default function ExpensesPage() {
             <TableBody>
               {paginatedExpenses.map((item) => (
                 <TableRow key={item.id}>
+                  <TableCell className="font-medium">{item.accountId}</TableCell>
                   <TableCell>{item.date}</TableCell>
-                  <TableCell className="font-medium">{item.category}</TableCell>
+                   <TableCell>
+                      <TooltipProvider>
+                        <div className="flex items-center gap-1">
+                          {item.positions.length > 0 && (
+                             <Tooltip>
+                                <TooltipTrigger asChild>
+                                    <Badge variant="secondary" className="cursor-pointer">{item.positions[0]}</Badge>
+                                </TooltipTrigger>
+                                <TooltipContent>{item.issuer}</TooltipContent>
+                            </Tooltip>
+                          )}
+                          {item.positions.length > 1 && (
+                             <Tooltip>
+                              <TooltipTrigger asChild>
+                                <Badge variant="outline" className="cursor-pointer">+{item.positions.length - 1}</Badge>
+                              </TooltipTrigger>
+                              <TooltipContent>
+                                <div className="flex flex-col gap-1">
+                                  {item.positions.slice(1).map((pos) => (
+                                    <div key={pos}>{pos}</div>
+                                  ))}
+                                </div>
+                              </TooltipContent>
+                            </Tooltip>
+                          )}
+                        </div>
+                      </TooltipProvider>
+                   </TableCell>
                   <TableCell className="hidden md:table-cell">{item.notes}</TableCell>
                   <TableCell className="text-right font-semibold">${item.amount.toFixed(2)}</TableCell>
                   <TableCell className="text-right">
