@@ -39,6 +39,8 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+
 
 const incomeData = [
   { id: 1, date: "2024-05-01", amount: 1200.00, accountId: "INC-001", notes: "Tithe - Weekly offering", issuer: "John Doe", position: "Pastor" },
@@ -175,10 +177,16 @@ export default function IncomePage() {
                   <TableCell className="font-medium">{item.accountId}</TableCell>
                   <TableCell>{item.date}</TableCell>
                   <TableCell>
-                      <div className="flex flex-col">
-                        <Badge variant="secondary" className="w-fit">{item.issuer}</Badge>
-                        <span className="text-xs text-muted-foreground">{item.position}</span>
-                      </div>
+                    <TooltipProvider>
+                      <Tooltip>
+                        <TooltipTrigger asChild>
+                          <Badge variant="secondary" className="w-fit cursor-pointer">{item.position}</Badge>
+                        </TooltipTrigger>
+                        <TooltipContent>
+                          <p>{item.issuer}</p>
+                        </TooltipContent>
+                      </Tooltip>
+                    </TooltipProvider>
                   </TableCell>
                   <TableCell className="hidden md:table-cell">{item.notes}</TableCell>
                   <TableCell className="text-right font-semibold">${item.amount.toFixed(2)}</TableCell>
