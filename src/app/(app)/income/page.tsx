@@ -43,14 +43,14 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 
 
 const incomeData = [
-  { id: 1, date: "2024-05-01", amount: 1200.00, accountId: "INC-001", notes: "Tithe - Weekly offering", issuer: "John Doe", position: "Pastor" },
-  { id: 2, date: "2024-05-01", amount: 350.50, accountId: "INC-002", notes: "Donation - Building fund", issuer: "Jane Smith", position: "Deacon" },
-  { id: 3, date: "2024-05-08", amount: 1350.00, accountId: "INC-001", notes: "Tithe - Weekly offering", issuer: "John Doe", position: "Pastor" },
-  { id: 4, date: "2024-05-10", amount: 500.00, accountId: "INC-003", notes: "Fundraiser - Bake sale", issuer: "Sam Wilson", position: "Elder" },
-  { id: 5, date: "2024-05-15", amount: 1250.00, accountId: "INC-001", notes: "Tithe - Weekly offering", issuer: "John Doe", position: "Pastor" },
-  { id: 6, date: "2024-05-15", amount: 200.00, accountId: "INC-002", notes: "Donation - Mission trip support", issuer: "Jane Smith", position: "Deacon" },
-  { id: 7, date: "2024-05-22", amount: 1400.00, accountId: "INC-001", notes: "Tithe - Weekly offering", issuer: "John Doe", position: "Pastor" },
-  { id: 8, date: "2024-05-25", amount: 75.00, accountId: "INC-004", notes: "Other - Bookstore sales", issuer: "Alice Johnson", position: "Member" },
+  { id: 1, date: "2024-05-01", amount: 1200.00, accountId: "INC-001", notes: "Tithe - Weekly offering", issuer: "John Doe", positions: ["Pastor"] },
+  { id: 2, date: "2024-05-01", amount: 350.50, accountId: "INC-002", notes: "Donation - Building fund", issuer: "Jane Smith", positions: ["Deacon", "Finance Committee"] },
+  { id: 3, date: "2024-05-08", amount: 1350.00, accountId: "INC-001", notes: "Tithe - Weekly offering", issuer: "John Doe", positions: ["Pastor"] },
+  { id: 4, date: "2024-05-10", amount: 500.00, accountId: "INC-003", notes: "Fundraiser - Bake sale", issuer: "Sam Wilson", positions: ["Elder"] },
+  { id: 5, date: "2024-05-15", amount: 1250.00, accountId: "INC-001", notes: "Tithe - Weekly offering", issuer: "John Doe", positions: ["Pastor"] },
+  { id: 6, date: "2024-05-15", amount: 200.00, accountId: "INC-002", notes: "Donation - Mission trip support", issuer: "Jane Smith", positions: ["Deacon", "Finance Committee"] },
+  { id: 7, date: "2024-05-22", amount: 1400.00, accountId: "INC-001", notes: "Tithe - Weekly offering", issuer: "John Doe", positions: ["Pastor", "Worship Leader"] },
+  { id: 8, date: "2024-05-25", amount: 75.00, accountId: "INC-004", notes: "Other - Bookstore sales", issuer: "Alice Johnson", positions: ["Member", "Volunteer"] },
 ];
 
 export default function IncomePage() {
@@ -62,8 +62,12 @@ export default function IncomePage() {
   
   const filteredIncome = useMemo(() => {
     return income.filter(item =>
-        Object.values(item).some(value =>
-            String(value).toLowerCase().includes(searchTerm.toLowerCase())
+        Object.values(item).some(value => {
+            if (Array.isArray(value)) {
+                return value.join(' ').toLowerCase().includes(searchTerm.toLowerCase());
+            }
+            return String(value).toLowerCase().includes(searchTerm.toLowerCase())
+        }
         )
     );
   }, [income, searchTerm]);
@@ -90,7 +94,7 @@ export default function IncomePage() {
       accountId: formData.get("accountId") as string,
       notes: formData.get("notes") as string,
       issuer: "Admin User", // Or get from logged in user
-      position: "Admin"
+      positions: ["Admin"]
     };
     setIncome([newIncome, ...income]);
     setOpen(false);
@@ -176,18 +180,34 @@ export default function IncomePage() {
                 <TableRow key={item.id}>
                   <TableCell className="font-medium">{item.accountId}</TableCell>
                   <TableCell>{item.date}</TableCell>
-                  <TableCell>
-                    <TooltipProvider>
-                      <Tooltip>
-                        <TooltipTrigger asChild>
-                          <Badge variant="secondary" className="w-fit cursor-pointer">{item.position}</Badge>
-                        </TooltipTrigger>
-                        <TooltipContent>
-                          <p>{item.issuer}</p>
-                        </TooltipContent>
-                      </Tooltip>
-                    </TooltipProvider>
-                  </TableCell>
+                   <TableCell>
+                      <TooltipProvider>
+                        <div className="flex items-center gap-1">
+                          {item.positions.length > 0 && (
+                             <Tooltip>
+                                <TooltipTrigger asChild>
+                                    <Badge variant="secondary" className="cursor-pointer">{item.positions[0]}</Badge>
+                                </TooltipTrigger>
+                                <TooltipContent>{item.issuer}</TooltipContent>
+                            </Tooltip>
+                          )}
+                          {item.positions.length > 1 && (
+                             <Tooltip>
+                              <TooltipTrigger asChild>
+                                <Badge variant="outline" className="cursor-pointer">+{item.positions.length - 1}</Badge>
+                              </TooltipTrigger>
+                              <TooltipContent>
+                                <div className="flex flex-col gap-1">
+                                  {item.positions.slice(1).map((pos) => (
+                                    <div key={pos}>{pos}</div>
+                                  ))}
+                                </div>
+                              </TooltipContent>
+                            </Tooltip>
+                          )}
+                        </div>
+                      </TooltipProvider>
+                   </TableCell>
                   <TableCell className="hidden md:table-cell">{item.notes}</TableCell>
                   <TableCell className="text-right font-semibold">${item.amount.toFixed(2)}</TableCell>
                   <TableCell className="text-right">
