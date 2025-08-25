@@ -40,14 +40,14 @@ import {
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 const incomeData = [
-  { id: 1, date: "2024-05-01", amount: 1200.00, accountId: "INC-001", notes: "Tithe - Weekly offering" },
-  { id: 2, date: "2024-05-01", amount: 350.50, accountId: "INC-002", notes: "Donation - Building fund" },
-  { id: 3, date: "2024-05-08", amount: 1350.00, accountId: "INC-001", notes: "Tithe - Weekly offering" },
-  { id: 4, date: "2024-05-10", amount: 500.00, accountId: "INC-003", notes: "Fundraiser - Bake sale" },
-  { id: 5, date: "2024-05-15", amount: 1250.00, accountId: "INC-001", notes: "Tithe - Weekly offering" },
-  { id: 6, date: "2024-05-15", amount: 200.00, accountId: "INC-002", notes: "Donation - Mission trip support" },
-  { id: 7, date: "2024-05-22", amount: 1400.00, accountId: "INC-001", notes: "Tithe - Weekly offering" },
-  { id: 8, date: "2024-05-25", amount: 75.00, accountId: "INC-004", notes: "Other - Bookstore sales" },
+  { id: 1, date: "2024-05-01", amount: 1200.00, accountId: "INC-001", notes: "Tithe - Weekly offering", publisher: "John Doe" },
+  { id: 2, date: "2024-05-01", amount: 350.50, accountId: "INC-002", notes: "Donation - Building fund", publisher: "Jane Smith" },
+  { id: 3, date: "2024-05-08", amount: 1350.00, accountId: "INC-001", notes: "Tithe - Weekly offering", publisher: "John Doe" },
+  { id: 4, date: "2024-05-10", amount: 500.00, accountId: "INC-003", notes: "Fundraiser - Bake sale", publisher: "Sam Wilson" },
+  { id: 5, date: "2024-05-15", amount: 1250.00, accountId: "INC-001", notes: "Tithe - Weekly offering", publisher: "John Doe" },
+  { id: 6, date: "2024-05-15", amount: 200.00, accountId: "INC-002", notes: "Donation - Mission trip support", publisher: "Jane Smith" },
+  { id: 7, date: "2024-05-22", amount: 1400.00, accountId: "INC-001", notes: "Tithe - Weekly offering", publisher: "John Doe" },
+  { id: 8, date: "2024-05-25", amount: 75.00, accountId: "INC-004", notes: "Other - Bookstore sales", publisher: "Alice Johnson" },
 ];
 
 export default function IncomePage() {
@@ -86,6 +86,7 @@ export default function IncomePage() {
       amount: parseFloat(formData.get("amount") as string),
       accountId: formData.get("accountId") as string,
       notes: formData.get("notes") as string,
+      publisher: "Admin User", // Or get from logged in user
     };
     setIncome([newIncome, ...income]);
     setOpen(false);
@@ -158,6 +159,7 @@ export default function IncomePage() {
               <TableRow>
                 <TableHead>Account ID</TableHead>
                 <TableHead>Date</TableHead>
+                <TableHead>Publisher</TableHead>
                 <TableHead className="hidden md:table-cell">Notes</TableHead>
                 <TableHead className="text-right">Amount</TableHead>
                 <TableHead>
@@ -170,6 +172,7 @@ export default function IncomePage() {
                 <TableRow key={item.id}>
                   <TableCell className="font-medium">{item.accountId}</TableCell>
                   <TableCell>{item.date}</TableCell>
+                  <TableCell>{item.publisher}</TableCell>
                   <TableCell className="hidden md:table-cell">{item.notes}</TableCell>
                   <TableCell className="text-right font-semibold">${item.amount.toFixed(2)}</TableCell>
                   <TableCell className="text-right">
