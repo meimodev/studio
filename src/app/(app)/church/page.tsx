@@ -92,19 +92,10 @@ export default function ChurchProfilePage() {
   const [columns, setColumns] = useState<Column[]>(initialColumns);
   const [open, setOpen] = useState(false);
   const [editingColumn, setEditingColumn] = useState<Column | null>(null);
-  const [searchTerm, setSearchTerm] = useState("");
   
   const [positions, setPositions] = useState<Position[]>(initialPositions);
   const [positionOpen, setPositionOpen] = useState(false);
   const [editingPosition, setEditingPosition] = useState<Position | null>(null);
-  const [positionSearchTerm, setPositionSearchTerm] = useState("");
-
-  const filteredColumns = useMemo(() => {
-      return columns.filter(column =>
-          column.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-          String(column.number).includes(searchTerm)
-      );
-  }, [columns, searchTerm]);
   
   const handleAddOrUpdateColumn = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -143,12 +134,6 @@ export default function ChurchProfilePage() {
     setOpen(true);
   }
 
-  const filteredPositions = useMemo(() => {
-      return positions.filter(position =>
-          position.name.toLowerCase().includes(positionSearchTerm.toLowerCase())
-      );
-  }, [positions, positionSearchTerm]);
-  
   const handleAddOrUpdatePosition = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
@@ -280,20 +265,6 @@ export default function ChurchProfilePage() {
                 </CardHeader>
                 <AccordionContent>
                   <CardContent>
-                      <div className="mb-4">
-                          <div className="relative">
-                              <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-                              <Input
-                                  type="search"
-                                  placeholder="Search columns..."
-                                  className="pl-8 w-full"
-                                  value={searchTerm}
-                                  onChange={(e) => {
-                                      setSearchTerm(e.target.value);
-                                  }}
-                              />
-                          </div>
-                      </div>
                     <Table>
                       <TableHeader>
                         <TableRow>
@@ -305,7 +276,7 @@ export default function ChurchProfilePage() {
                         </TableRow>
                       </TableHeader>
                       <TableBody>
-                        {filteredColumns.map((column) => (
+                        {columns.map((column) => (
                           <TableRow key={column.id}>
                             <TableCell className="font-medium py-2">{column.number}</TableCell>
                             <TableCell className="py-2">{column.name}</TableCell>
@@ -370,20 +341,6 @@ export default function ChurchProfilePage() {
                 </CardHeader>
                 <AccordionContent>
                   <CardContent>
-                      <div className="mb-4">
-                          <div className="relative">
-                              <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-                              <Input
-                                  type="search"
-                                  placeholder="Search positions..."
-                                  className="pl-8 w-full"
-                                  value={positionSearchTerm}
-                                  onChange={(e) => {
-                                      setPositionSearchTerm(e.target.value);
-                                  }}
-                              />
-                          </div>
-                      </div>
                     <Table>
                       <TableHeader>
                         <TableRow>
@@ -394,7 +351,7 @@ export default function ChurchProfilePage() {
                         </TableRow>
                       </TableHeader>
                       <TableBody>
-                        {filteredPositions.map((position) => (
+                        {positions.map((position) => (
                           <TableRow key={position.id}>
                             <TableCell className="font-medium py-2">{position.name}</TableCell>
                             <TableCell className="text-right py-2">
