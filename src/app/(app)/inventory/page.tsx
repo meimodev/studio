@@ -39,14 +39,14 @@ import {
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 const inventoryData = [
-  { id: 1, name: "Chairs", quantity: 150, condition: "Good", location: "Main Hall" },
-  { id: 2, name: "Hymn Books", quantity: 25, condition: "Used", location: "Sanctuary" },
-  { id: 3, name: "Communion Wafers", quantity: 500, condition: "New", location: "Storage Room A" },
-  { id: 4, name: "Projector Bulbs", quantity: 0, condition: "N/A", location: "AV Booth" },
-  { id: 5, name: "Offering Envelopes", quantity: 1000, condition: "New", location: "Office" },
-  { id: 6, name: "Bibles", quantity: 45, condition: "Used", location: "Library" },
-  { id: 7, name: "Candles", quantity: 15, condition: "New", location: "Chapel" },
-  { id: 8, name: "Microphones", quantity: 8, condition: "Good", location: "AV Booth" },
+  { id: 1, name: "Chairs", quantity: 150, condition: "Good", location: "Main Hall", lastUpdate: "2024-05-28" },
+  { id: 2, name: "Hymn Books", quantity: 25, condition: "Used", location: "Sanctuary", lastUpdate: "2024-05-28" },
+  { id: 3, name: "Communion Wafers", quantity: 500, condition: "New", location: "Storage Room A", lastUpdate: "2024-05-28" },
+  { id: 4, name: "Projector Bulbs", quantity: 0, condition: "N/A", location: "AV Booth", lastUpdate: "2024-05-28" },
+  { id: 5, name: "Offering Envelopes", quantity: 1000, condition: "New", location: "Office", lastUpdate: "2024-05-28" },
+  { id: 6, name: "Bibles", quantity: 45, condition: "Used", location: "Library", lastUpdate: "2024-05-28" },
+  { id: 7, name: "Candles", quantity: 15, condition: "New", location: "Chapel", lastUpdate: "2024-05-28" },
+  { id: 8, name: "Microphones", quantity: 8, condition: "Good", location: "AV Booth", lastUpdate: "2024-05-28" },
 ];
 
 export default function InventoryPage() {
@@ -100,6 +100,7 @@ export default function InventoryPage() {
       quantity,
       condition: formData.get("condition") as string,
       location: formData.get("location") as string,
+      lastUpdate: new Date().toISOString().split('T')[0],
     };
     setInventory([newItem, ...inventory]);
     setOpen(false);
@@ -178,6 +179,7 @@ export default function InventoryPage() {
                                 <TableHead>Location</TableHead>
                                 <TableHead>Condition</TableHead>
                                 <TableHead className="text-center">Quantity</TableHead>
+                                <TableHead>Last Update</TableHead>
                                 <TableHead>
                                     <span className="sr-only">Actions</span>
                                 </TableHead>
@@ -192,6 +194,7 @@ export default function InventoryPage() {
                                         <Badge variant={getConditionVariant(item.condition) as any}>{item.condition}</Badge>
                                     </TableCell>
                                     <TableCell className="text-center">{item.quantity}</TableCell>
+                                    <TableCell>{item.lastUpdate}</TableCell>
                                     <TableCell className="text-right">
                                         <DropdownMenu>
                                             <DropdownMenuTrigger asChild>
