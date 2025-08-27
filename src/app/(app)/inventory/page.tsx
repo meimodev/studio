@@ -88,6 +88,19 @@ export default function InventoryPage() {
                 return "outline";
         }
     };
+    
+    const getConditionVariant = (condition: string) => {
+        switch (condition) {
+            case "New":
+                return "default";
+            case "Good":
+                return "secondary";
+            case "Used":
+                return "outline";
+            default:
+                return "outline";
+        }
+    };
 
   const handleAddItem = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -194,7 +207,9 @@ export default function InventoryPage() {
                             {paginatedInventory.map((item) => (
                                 <TableRow key={item.id}>
                                     <TableCell className="font-medium">{item.name}</TableCell>
-                                    <TableCell>{item.condition}</TableCell>
+                                    <TableCell>
+                                        <Badge variant={getConditionVariant(item.condition) as any}>{item.condition}</Badge>
+                                    </TableCell>
                                     <TableCell className="text-center">{item.quantity}</TableCell>
                                     <TableCell>
                                         <Badge variant={getStatusVariant(item.status) as any}>{translateStatus(item.status)}</Badge>
