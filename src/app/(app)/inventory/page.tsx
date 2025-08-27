@@ -132,26 +132,18 @@ export default function InventoryPage() {
                                         <div className="flex flex-col items-start gap-1.5">
                                             <span className="text-xs text-muted-foreground">{formatDistanceToNow(new Date(item.lastUpdate), { addSuffix: true })}</span>
                                             <TooltipProvider>
-                                                <div className="flex items-center gap-1">
-                                                  {item.positions.length > 0 && (
-                                                    <Badge variant="secondary">{item.positions[0]}</Badge>
-                                                  )}
-                                                  {item.positions.length > 1 && (
-                                                     <Tooltip>
-                                                      <TooltipTrigger asChild>
-                                                        <Badge variant="outline" className="cursor-pointer">+{item.positions.length - 1}</Badge>
-                                                      </TooltipTrigger>
-                                                      <TooltipContent>
-                                                         <p className="font-semibold mb-2">Updated by: {item.updatedBy}</p>
+                                                <Tooltip>
+                                                    <TooltipTrigger asChild>
+                                                        <span className="font-semibold cursor-pointer">{item.updatedBy}</span>
+                                                    </TooltipTrigger>
+                                                    <TooltipContent>
                                                         <div className="flex flex-col gap-1">
-                                                          {item.positions.slice(1).map((pos) => (
-                                                            <div key={pos}>{pos}</div>
-                                                          ))}
+                                                            {item.positions.map((pos) => (
+                                                                <div key={pos}>{pos}</div>
+                                                            ))}
                                                         </div>
-                                                      </TooltipContent>
-                                                    </Tooltip>
-                                                  )}
-                                                </div>
+                                                    </TooltipContent>
+                                                </Tooltip>
                                             </TooltipProvider>
                                         </div>
                                     </TableCell>
