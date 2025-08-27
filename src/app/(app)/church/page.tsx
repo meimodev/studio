@@ -177,7 +177,7 @@ export default function ChurchProfilePage() {
             <h1 className="text-3xl font-bold font-headline">Church Profile</h1>
             <p className="text-muted-foreground">Manage your church's public information and columns.</p>
         </div>
-        <Accordion type="multiple" defaultValue={["item-1", "item-2", "item-3"]} className="space-y-6">
+        <Accordion type="multiple" className="space-y-6">
           <AccordionItem value="item-1" className="border-none">
              <Card>
                 <AccordionTrigger className="p-0 hover:no-underline [&>svg]:mr-6">
