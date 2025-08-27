@@ -39,14 +39,14 @@ import {
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 const inventoryData = [
-  { id: 1, name: "Chairs", quantity: 150, status: "In Stock" },
-  { id: 2, name: "Hymn Books", quantity: 25, status: "Low Stock" },
-  { id: 3, name: "Communion Wafers", quantity: 500, status: "In Stock" },
-  { id: 4, name: "Projector Bulbs", quantity: 0, status: "Out of Stock" },
-  { id: 5, name: "Offering Envelopes", quantity: 1000, status: "In Stock" },
-  { id: 6, name: "Bibles", quantity: 45, status: "In Stock" },
-  { id: 7, name: "Candles", quantity: 15, status: "Low Stock" },
-  { id: 8, name: "Microphones", quantity: 8, status: "In Stock" },
+  { id: 1, name: "Chairs", quantity: 150, status: "In Stock", condition: "Good" },
+  { id: 2, name: "Hymn Books", quantity: 25, status: "Low Stock", condition: "Used" },
+  { id: 3, name: "Communion Wafers", quantity: 500, status: "In Stock", condition: "New" },
+  { id: 4, name: "Projector Bulbs", quantity: 0, status: "Out of Stock", condition: "N/A" },
+  { id: 5, name: "Offering Envelopes", quantity: 1000, status: "In Stock", condition: "New" },
+  { id: 6, name: "Bibles", quantity: 45, status: "In Stock", condition: "Used" },
+  { id: 7, name: "Candles", quantity: 15, status: "Low Stock", condition: "New" },
+  { id: 8, name: "Microphones", quantity: 8, status: "In Stock", condition: "Good" },
 ];
 
 export default function InventoryPage() {
@@ -102,6 +102,7 @@ export default function InventoryPage() {
       name: formData.get("name") as string,
       quantity,
       status,
+      condition: formData.get("condition") as string,
     };
     setInventory([newItem, ...inventory]);
     setOpen(false);
@@ -143,6 +144,10 @@ export default function InventoryPage() {
                                     <Label htmlFor="quantity">Quantity</Label>
                                     <Input id="quantity" name="quantity" type="number" placeholder="0" required />
                                 </div>
+                                <div className="space-y-2">
+                                    <Label htmlFor="condition">Condition</Label>
+                                    <Input id="condition" name="condition" placeholder="e.g., New, Used, Good" required />
+                                </div>
                             </div>
                             <SheetFooter>
                                 <Button type="submit">Save Item</Button>
@@ -177,6 +182,7 @@ export default function InventoryPage() {
                         <TableHeader>
                             <TableRow>
                                 <TableHead>Item Name</TableHead>
+                                <TableHead>Condition</TableHead>
                                 <TableHead className="text-center">Quantity</TableHead>
                                 <TableHead>Status</TableHead>
                                 <TableHead>
@@ -188,6 +194,7 @@ export default function InventoryPage() {
                             {paginatedInventory.map((item) => (
                                 <TableRow key={item.id}>
                                     <TableCell className="font-medium">{item.name}</TableCell>
+                                    <TableCell>{item.condition}</TableCell>
                                     <TableCell className="text-center">{item.quantity}</TableCell>
                                     <TableCell>
                                         <Badge variant={getStatusVariant(item.status) as any}>{translateStatus(item.status)}</Badge>
