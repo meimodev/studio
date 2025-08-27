@@ -89,6 +89,15 @@ export default function ReportsPage() {
               <Button className="w-full">Generate Activity Report</Button>
             </CardContent>
           </Card>
+          <Card>
+            <CardHeader>
+              <CardTitle>Inventory Report</CardTitle>
+              <CardDescription>Generate a report of all inventory.</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Button className="w-full">Generate Inventory Report</Button>
+            </CardContent>
+          </Card>
       </div>
 
     </div>
