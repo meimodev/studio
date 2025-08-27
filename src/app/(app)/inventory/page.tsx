@@ -39,14 +39,14 @@ import {
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 const inventoryData = [
-  { id: 1, name: "Chairs", quantity: 150, status: "In Stock", condition: "Good" },
-  { id: 2, name: "Hymn Books", quantity: 25, status: "Low Stock", condition: "Used" },
-  { id: 3, name: "Communion Wafers", quantity: 500, status: "In Stock", condition: "New" },
-  { id: 4, name: "Projector Bulbs", quantity: 0, status: "Out of Stock", condition: "N/A" },
-  { id: 5, name: "Offering Envelopes", quantity: 1000, status: "In Stock", condition: "New" },
-  { id: 6, name: "Bibles", quantity: 45, status: "In Stock", condition: "Used" },
-  { id: 7, name: "Candles", quantity: 15, status: "Low Stock", condition: "New" },
-  { id: 8, name: "Microphones", quantity: 8, status: "In Stock", condition: "Good" },
+  { id: 1, name: "Chairs", quantity: 150, condition: "Good" },
+  { id: 2, name: "Hymn Books", quantity: 25, condition: "Used" },
+  { id: 3, name: "Communion Wafers", quantity: 500, condition: "New" },
+  { id: 4, name: "Projector Bulbs", quantity: 0, condition: "N/A" },
+  { id: 5, name: "Offering Envelopes", quantity: 1000, condition: "New" },
+  { id: 6, name: "Bibles", quantity: 45, condition: "Used" },
+  { id: 7, name: "Candles", quantity: 15, condition: "New" },
+  { id: 8, name: "Microphones", quantity: 8, condition: "Good" },
 ];
 
 export default function InventoryPage() {
@@ -76,19 +76,6 @@ export default function InventoryPage() {
         setCurrentPage(1);
     };
 
-    const getStatusVariant = (status: string) => {
-        switch (status) {
-            case "In Stock":
-                return "default";
-            case "Low Stock":
-                return "secondary";
-            case "Out of Stock":
-                return "destructive";
-            default:
-                return "outline";
-        }
-    };
-    
     const getConditionVariant = (condition: string) => {
         switch (condition) {
             case "New":
@@ -106,29 +93,17 @@ export default function InventoryPage() {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
     const quantity = parseInt(formData.get("quantity") as string);
-    let status = "In Stock";
-    if (quantity === 0) status = "Out of Stock";
-    else if (quantity < 30) status = "Low Stock";
 
     const newItem = {
       id: inventory.length + 1,
       name: formData.get("name") as string,
       quantity,
-      status,
       condition: formData.get("condition") as string,
     };
     setInventory([newItem, ...inventory]);
     setOpen(false);
     event.currentTarget.reset();
   };
-
-    const translateStatus = (status: string) => {
-        if (status === "In Stock") return "In Stock";
-        if (status === "Low Stock") return "Low Stock";
-        if (status === "Out of Stock") return "Out of Stock";
-        return status;
-    }
-
 
     return (
         <div className="flex flex-col gap-6">
@@ -197,7 +172,6 @@ export default function InventoryPage() {
                                 <TableHead>Item Name</TableHead>
                                 <TableHead>Condition</TableHead>
                                 <TableHead className="text-center">Quantity</TableHead>
-                                <TableHead>Status</TableHead>
                                 <TableHead>
                                     <span className="sr-only">Actions</span>
                                 </TableHead>
@@ -211,9 +185,6 @@ export default function InventoryPage() {
                                         <Badge variant={getConditionVariant(item.condition) as any}>{item.condition}</Badge>
                                     </TableCell>
                                     <TableCell className="text-center">{item.quantity}</TableCell>
-                                    <TableCell>
-                                        <Badge variant={getStatusVariant(item.status) as any}>{translateStatus(item.status)}</Badge>
-                                    </TableCell>
                                     <TableCell className="text-right">
                                         <DropdownMenu>
                                             <DropdownMenuTrigger asChild>
