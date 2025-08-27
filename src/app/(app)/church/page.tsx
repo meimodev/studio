@@ -93,15 +93,11 @@ export default function ChurchProfilePage() {
   const [open, setOpen] = useState(false);
   const [editingColumn, setEditingColumn] = useState<Column | null>(null);
   const [searchTerm, setSearchTerm] = useState("");
-  const [pageSize, setPageSize] = useState(5);
-  const [currentPage, setCurrentPage] = useState(1);
-
+  
   const [positions, setPositions] = useState<Position[]>(initialPositions);
   const [positionOpen, setPositionOpen] = useState(false);
   const [editingPosition, setEditingPosition] = useState<Position | null>(null);
   const [positionSearchTerm, setPositionSearchTerm] = useState("");
-  const [positionPageSize, setPositionPageSize] = useState(5);
-  const [positionCurrentPage, setPositionCurrentPage] = useState(1);
 
   const filteredColumns = useMemo(() => {
       return columns.filter(column =>
@@ -110,18 +106,6 @@ export default function ChurchProfilePage() {
       );
   }, [columns, searchTerm]);
   
-  const totalPages = Math.ceil(filteredColumns.length / pageSize);
-
-  const paginatedColumns = useMemo(() => {
-      const startIndex = (currentPage - 1) * pageSize;
-      return filteredColumns.slice(startIndex, startIndex + pageSize);
-  }, [filteredColumns, currentPage, pageSize]);
-
-  const handlePageSizeChange = (value: string) => {
-    setPageSize(Number(value));
-    setCurrentPage(1);
-  };
-
   const handleAddOrUpdateColumn = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
@@ -164,18 +148,6 @@ export default function ChurchProfilePage() {
           position.name.toLowerCase().includes(positionSearchTerm.toLowerCase())
       );
   }, [positions, positionSearchTerm]);
-
-  const totalPositionPages = Math.ceil(filteredPositions.length / positionPageSize);
-
-  const paginatedPositions = useMemo(() => {
-      const startIndex = (positionCurrentPage - 1) * positionPageSize;
-      return filteredPositions.slice(startIndex, startIndex + positionPageSize);
-  }, [filteredPositions, positionCurrentPage, positionPageSize]);
-  
-  const handlePositionPageSizeChange = (value: string) => {
-    setPositionPageSize(Number(value));
-    setPositionCurrentPage(1);
-  };
   
   const handleAddOrUpdatePosition = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -276,6 +248,35 @@ export default function ChurchProfilePage() {
                           <CardDescription>Manage your church columns. Total columns: {columns.length}</CardDescription>
                       </div>
                     </AccordionTrigger>
+                     <div className="pr-6">
+                        <Sheet open={open} onOpenChange={setOpen}>
+                        <SheetTrigger asChild>
+                            <Button onClick={(e) => { e.stopPropagation(); openSheet(); }}>
+                            <PlusCircle className="mr-2 h-4 w-4" /> Add Column
+                            </Button>
+                        </SheetTrigger>
+                        <SheetContent>
+                            <form onSubmit={handleAddOrUpdateColumn}>
+                            <SheetHeader>
+                                <SheetTitle>{editingColumn ? 'Edit Column' : 'Add New Column'}</SheetTitle>
+                            </SheetHeader>
+                            <div className="space-y-4 py-4">
+                                <div className="space-y-2">
+                                <Label htmlFor="number">Column Number</Label>
+                                <Input id="number" name="number" type="number" placeholder="e.g., 101" defaultValue={editingColumn?.number} required />
+                                </div>
+                                <div className="space-y-2">
+                                <Label htmlFor="name">Column Name</Label>
+                                <Input id="name" name="name" placeholder="e.g., Alpha" defaultValue={editingColumn?.name} required />
+                                </div>
+                            </div>
+                            <SheetFooter>
+                                <Button type="submit">{editingColumn ? 'Save Changes' : 'Save Column'}</Button>
+                            </SheetFooter>
+                            </form>
+                        </SheetContent>
+                        </Sheet>
+                     </div>
                 </CardHeader>
                 <AccordionContent>
                   <CardContent>
@@ -289,7 +290,6 @@ export default function ChurchProfilePage() {
                                   value={searchTerm}
                                   onChange={(e) => {
                                       setSearchTerm(e.target.value);
-                                      setCurrentPage(1);
                                   }}
                               />
                           </div>
@@ -297,19 +297,19 @@ export default function ChurchProfilePage() {
                     <Table>
                       <TableHeader>
                         <TableRow>
-                          <TableHead>Number</TableHead>
-                          <TableHead>Name</TableHead>
-                          <TableHead>
+                          <TableHead className="py-2">Number</TableHead>
+                          <TableHead className="py-2">Name</TableHead>
+                          <TableHead className="py-2">
                             <span className="sr-only">Actions</span>
                           </TableHead>
                         </TableRow>
                       </TableHeader>
                       <TableBody>
-                        {paginatedColumns.map((column) => (
+                        {filteredColumns.map((column) => (
                           <TableRow key={column.id}>
-                            <TableCell className="font-medium">{column.number}</TableCell>
-                            <TableCell>{column.name}</TableCell>
-                            <TableCell className="text-right">
+                            <TableCell className="font-medium py-2">{column.number}</TableCell>
+                            <TableCell className="py-2">{column.name}</TableCell>
+                            <TableCell className="text-right py-2">
                               <DropdownMenu>
                                 <DropdownMenuTrigger asChild>
                                   <Button aria-haspopup="true" size="icon" variant="ghost">
@@ -328,89 +328,6 @@ export default function ChurchProfilePage() {
                         ))}
                       </TableBody>
                     </Table>
-                    <div className="flex justify-between items-center mt-4">
-                        <div className="flex items-center gap-4">
-                             <Sheet open={open} onOpenChange={setOpen}>
-                              <SheetTrigger asChild>
-                                <Button onClick={(e) => { e.stopPropagation(); openSheet(); }}>
-                                  <PlusCircle className="mr-2 h-4 w-4" /> Add Column
-                                </Button>
-                              </SheetTrigger>
-                              <SheetContent>
-                                <form onSubmit={handleAddOrUpdateColumn}>
-                                  <SheetHeader>
-                                    <SheetTitle>{editingColumn ? 'Edit Column' : 'Add New Column'}</SheetTitle>
-                                  </SheetHeader>
-                                  <div className="space-y-4 py-4">
-                                    <div className="space-y-2">
-                                      <Label htmlFor="number">Column Number</Label>
-                                      <Input id="number" name="number" type="number" placeholder="e.g., 101" defaultValue={editingColumn?.number} required />
-                                    </div>
-                                    <div className="space-y-2">
-                                      <Label htmlFor="name">Column Name</Label>
-                                      <Input id="name" name="name" placeholder="e.g., Alpha" defaultValue={editingColumn?.name} required />
-                                    </div>
-                                  </div>
-                                  <SheetFooter>
-                                    <Button type="submit">{editingColumn ? 'Save Changes' : 'Save Column'}</Button>
-                                  </SheetFooter>
-                                </form>
-                              </SheetContent>
-                            </Sheet>
-                            <span className="text-sm text-muted-foreground">
-                                Showing {paginatedColumns.length} of {filteredColumns.length} columns
-                            </span>
-                        </div>
-                        <div className="flex items-center gap-4">
-                              <div className="flex items-center gap-2">
-                                  <span className="text-sm">Rows per page</span>
-                                  <Select value={String(pageSize)} onValueChange={handlePageSizeChange}>
-                                      <SelectTrigger className="w-20 h-8">
-                                          <SelectValue placeholder={pageSize} />
-                                      </SelectTrigger>
-                                      <SelectContent>
-                                          {[5, 10, 20, 50].map(size => (
-                                              <SelectItem key={size} value={String(size)}>{size}</SelectItem>
-                                          ))}
-                                      </SelectContent>
-                                  </Select>
-                              </div>
-                              <div className="flex items-center gap-2">
-                                  {totalPages > 1 &&
-                                      <div className="flex items-center gap-2">
-                                      <span className="text-sm">Page</span>
-                                      <Select value={String(currentPage)} onValueChange={(value) => setCurrentPage(Number(value))}>
-                                      <SelectTrigger className="w-16 h-8">
-                                          <SelectValue placeholder="Page" />
-                                      </SelectTrigger>
-                                      <SelectContent>
-                                          {Array.from({ length: totalPages }, (_, i) => i + 1).map(pageNumber => (
-                                              <SelectItem key={pageNumber} value={String(pageNumber)}>{pageNumber}</SelectItem>
-                                          ))}
-                                      </SelectContent>
-                                      </Select>
-                                       <span className="text-sm text-muted-foreground">of {totalPages}</span>
-                                      </div>
-                                  }
-                                  <Button
-                                      variant="outline"
-                                      size="sm"
-                                      onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
-                                      disabled={currentPage === 1}
-                                  >
-                                      Previous
-                                  </Button>
-                                  <Button
-                                      variant="outline"
-                                      size="sm"
-                                      onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
-                                      disabled={currentPage === totalPages}
-                                  >
-                                      Next
-                                  </Button>
-                              </div>
-                          </div>
-                      </div>
                   </CardContent>
                 </AccordionContent>
               </Card>
@@ -425,6 +342,31 @@ export default function ChurchProfilePage() {
                           <CardDescription>Manage member positions. Total positions: {positions.length}</CardDescription>
                       </div>
                     </AccordionTrigger>
+                    <div className="pr-6">
+                        <Sheet open={positionOpen} onOpenChange={setPositionOpen}>
+                        <SheetTrigger asChild>
+                            <Button onClick={(e) => { e.stopPropagation(); openPositionSheet(); }}>
+                            <PlusCircle className="mr-2 h-4 w-4" /> Add Position
+                            </Button>
+                        </SheetTrigger>
+                        <SheetContent>
+                            <form onSubmit={handleAddOrUpdatePosition}>
+                            <SheetHeader>
+                                <SheetTitle>{editingPosition ? 'Edit Position' : 'Add New Position'}</SheetTitle>
+                            </SheetHeader>
+                            <div className="space-y-4 py-4">
+                                <div className="space-y-2">
+                                <Label htmlFor="name">Position Name</Label>
+                                <Input id="name" name="name" placeholder="e.g., Pastor" defaultValue={editingPosition?.name} required />
+                                </div>
+                            </div>
+                            <SheetFooter>
+                                <Button type="submit">{editingPosition ? 'Save Changes' : 'Save Position'}</Button>
+                            </SheetFooter>
+                            </form>
+                        </SheetContent>
+                        </Sheet>
+                    </div>
                 </CardHeader>
                 <AccordionContent>
                   <CardContent>
@@ -438,7 +380,6 @@ export default function ChurchProfilePage() {
                                   value={positionSearchTerm}
                                   onChange={(e) => {
                                       setPositionSearchTerm(e.target.value);
-                                      setPositionCurrentPage(1);
                                   }}
                               />
                           </div>
@@ -446,17 +387,17 @@ export default function ChurchProfilePage() {
                     <Table>
                       <TableHeader>
                         <TableRow>
-                          <TableHead>Name</TableHead>
-                          <TableHead>
+                          <TableHead className="py-2">Name</TableHead>
+                          <TableHead className="py-2">
                             <span className="sr-only">Actions</span>
                           </TableHead>
                         </TableRow>
                       </TableHeader>
                       <TableBody>
-                        {paginatedPositions.map((position) => (
+                        {filteredPositions.map((position) => (
                           <TableRow key={position.id}>
-                            <TableCell className="font-medium">{position.name}</TableCell>
-                            <TableCell className="text-right">
+                            <TableCell className="font-medium py-2">{position.name}</TableCell>
+                            <TableCell className="text-right py-2">
                               <DropdownMenu>
                                 <DropdownMenuTrigger asChild>
                                   <Button aria-haspopup="true" size="icon" variant="ghost">
@@ -475,85 +416,6 @@ export default function ChurchProfilePage() {
                         ))}
                       </TableBody>
                     </Table>
-                    <div className="flex justify-between items-center mt-4">
-                        <div className="flex items-center gap-4">
-                           <Sheet open={positionOpen} onOpenChange={setPositionOpen}>
-                            <SheetTrigger asChild>
-                                <Button onClick={(e) => { e.stopPropagation(); openPositionSheet(); }}>
-                                <PlusCircle className="mr-2 h-4 w-4" /> Add Position
-                                </Button>
-                            </SheetTrigger>
-                            <SheetContent>
-                                <form onSubmit={handleAddOrUpdatePosition}>
-                                <SheetHeader>
-                                    <SheetTitle>{editingPosition ? 'Edit Position' : 'Add New Position'}</SheetTitle>
-                                </SheetHeader>
-                                <div className="space-y-4 py-4">
-                                    <div className="space-y-2">
-                                    <Label htmlFor="name">Position Name</Label>
-                                    <Input id="name" name="name" placeholder="e.g., Pastor" defaultValue={editingPosition?.name} required />
-                                    </div>
-                                </div>
-                                <SheetFooter>
-                                    <Button type="submit">{editingPosition ? 'Save Changes' : 'Save Position'}</Button>
-                                </SheetFooter>
-                                </form>
-                            </SheetContent>
-                            </Sheet>
-                            <span className="text-sm text-muted-foreground">
-                                Showing {paginatedPositions.length} of {filteredPositions.length} positions
-                            </span>
-                        </div>
-                        <div className="flex items-center gap-4">
-                              <div className="flex items-center gap-2">
-                                  <span className="text-sm">Rows per page</span>
-                                  <Select value={String(positionPageSize)} onValueChange={handlePositionPageSizeChange}>
-                                      <SelectTrigger className="w-20 h-8">
-                                          <SelectValue placeholder={positionPageSize} />
-                                      </SelectTrigger>
-                                      <SelectContent>
-                                          {[5, 10, 20, 50].map(size => (
-                                              <SelectItem key={size} value={String(size)}>{size}</SelectItem>
-                                          ))}
-                                      </SelectContent>
-                                  </Select>
-                              </div>
-                              <div className="flex items-center gap-2">
-                                  {totalPositionPages > 1 &&
-                                      <div className="flex items-center gap-2">
-                                      <span className="text-sm">Page</span>
-                                      <Select value={String(positionCurrentPage)} onValueChange={(value) => setPositionCurrentPage(Number(value))}>
-                                      <SelectTrigger className="w-16 h-8">
-                                          <SelectValue placeholder="Page" />
-                                      </SelectTrigger>
-                                      <SelectContent>
-                                          {Array.from({ length: totalPositionPages }, (_, i) => i + 1).map(pageNumber => (
-                                              <SelectItem key={pageNumber} value={String(pageNumber)}>{pageNumber}</SelectItem>
-                                          ))}
-                                      </SelectContent>
-                                      </Select>
-                                       <span className="text-sm text-muted-foreground">of {totalPositionPages}</span>
-                                      </div>
-                                  }
-                                  <Button
-                                      variant="outline"
-                                      size="sm"
-                                      onClick={() => setPositionCurrentPage(prev => Math.max(prev - 1, 1))}
-                                      disabled={positionCurrentPage === 1}
-                                  >
-                                      Previous
-                                  </Button>
-                                  <Button
-                                      variant="outline"
-                                      size="sm"
-                                      onClick={() => setPositionCurrentPage(prev => Math.min(prev + 1, totalPositionPages))}
-                                      disabled={positionCurrentPage === totalPositionPages}
-                                  >
-                                      Next
-                                  </Button>
-                              </div>
-                          </div>
-                      </div>
                   </CardContent>
                 </AccordionContent>
               </Card>
@@ -562,3 +424,5 @@ export default function ChurchProfilePage() {
     </div>
   );
 }
+
+    
