@@ -23,16 +23,18 @@ import {
 import { Input } from "@/components/ui/input";
 import { Search } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+
 
 const inventoryData = [
-  { id: 1, name: "Chairs", quantity: 150, condition: "Good", location: "Main Hall", lastUpdate: new Date(new Date().setDate(new Date().getDate() - 2)).toISOString(), updatedBy: "Admin Bob", position: "Administrator" },
-  { id: 2, name: "Hymn Books", quantity: 25, condition: "Used", location: "Sanctuary", lastUpdate: new Date(new Date().setDate(new Date().getDate() - 10)).toISOString(), updatedBy: "Deacon Mary", position: "Deacon" },
-  { id: 3, name: "Communion Wafers", quantity: 500, condition: "New", location: "Storage Room A", lastUpdate: new Date(new Date().setHours(new Date().getHours() - 5)).toISOString(), updatedBy: "Pastor John", position: "Pastor" },
-  { id: 4, name: "Projector Bulbs", quantity: 0, condition: "N/A", location: "AV Booth", lastUpdate: new Date(new Date().setMonth(new Date().getMonth() - 1)).toISOString(), updatedBy: "Admin Bob", position: "Administrator" },
-  { id: 5, name: "Offering Envelopes", quantity: 1000, condition: "New", location: "Office", lastUpdate: new Date(new Date().setDate(new Date().getDate() - 1)).toISOString(), updatedBy: "Admin Bob", position: "Administrator" },
-  { id: 6, name: "Bibles", quantity: 45, condition: "Used", location: "Library", lastUpdate: new Date(new Date().setMinutes(new Date().getMinutes() - 30)).toISOString(), updatedBy: "Deacon Mary", position: "Deacon" },
-  { id: 7, name: "Candles", quantity: 15, condition: "New", location: "Chapel", lastUpdate: new Date(new Date().setHours(new Date().getHours() - 1)).toISOString(), updatedBy: "Pastor John", position: "Pastor" },
-  { id: 8, name: "Microphones", quantity: 8, condition: "Good", location: "AV Booth", lastUpdate: new Date(new Date().setDate(new Date().getDate() - 7)).toISOString(), updatedBy: "Admin Bob", position: "Administrator" },
+  { id: 1, name: "Chairs", quantity: 150, condition: "Good", location: "Main Hall", lastUpdate: new Date(new Date().setDate(new Date().getDate() - 2)).toISOString(), updatedBy: "Admin Bob", positions: ["Administrator"] },
+  { id: 2, name: "Hymn Books", quantity: 25, condition: "Used", location: "Sanctuary", lastUpdate: new Date(new Date().setDate(new Date().getDate() - 10)).toISOString(), updatedBy: "Deacon Mary", positions: ["Deacon"] },
+  { id: 3, name: "Communion Wafers", quantity: 500, condition: "New", location: "Storage Room A", lastUpdate: new Date(new Date().setHours(new Date().getHours() - 5)).toISOString(), updatedBy: "Pastor John", positions: ["Pastor", "Worship Leader"] },
+  { id: 4, name: "Projector Bulbs", quantity: 0, condition: "N/A", location: "AV Booth", lastUpdate: new Date(new Date().setMonth(new Date().getMonth() - 1)).toISOString(), updatedBy: "Admin Bob", positions: ["Administrator"] },
+  { id: 5, name: "Offering Envelopes", quantity: 1000, condition: "New", location: "Office", lastUpdate: new Date(new Date().setDate(new Date().getDate() - 1)).toISOString(), updatedBy: "Admin Bob", positions: ["Administrator"] },
+  { id: 6, name: "Bibles", quantity: 45, condition: "Used", location: "Library", lastUpdate: new Date(new Date().setMinutes(new Date().getMinutes() - 30)).toISOString(), updatedBy: "Deacon Mary", positions: ["Deacon", "Librarian"] },
+  { id: 7, name: "Candles", quantity: 15, condition: "New", location: "Chapel", lastUpdate: new Date(new Date().setHours(new Date().getHours() - 1)).toISOString(), updatedBy: "Pastor John", positions: ["Pastor"] },
+  { id: 8, name: "Microphones", quantity: 8, condition: "Good", location: "AV Booth", lastUpdate: new Date(new Date().setDate(new Date().getDate() - 7)).toISOString(), updatedBy: "Admin Bob", positions: ["Administrator", "AV Team"] },
 ];
 
 export default function InventoryPage() {
@@ -43,9 +45,12 @@ export default function InventoryPage() {
 
     const filteredInventory = useMemo(() => {
         return inventory.filter(item =>
-            Object.values(item).some(value =>
-                String(value).toLowerCase().includes(searchTerm.toLowerCase())
-            )
+            Object.values(item).some(value => {
+                if (Array.isArray(value)) {
+                    return value.join(' ').toLowerCase().includes(searchTerm.toLowerCase());
+                }
+                return String(value).toLowerCase().includes(searchTerm.toLowerCase());
+            })
         );
     }, [inventory, searchTerm]);
     
@@ -124,9 +129,31 @@ export default function InventoryPage() {
                                     </TableCell>
                                     <TableCell className="text-center">{item.quantity}</TableCell>
                                     <TableCell>
-                                        <div className="flex flex-col">
+                                        <div className="flex flex-col gap-1">
                                             <span>{formatDistanceToNow(new Date(item.lastUpdate), { addSuffix: true })}</span>
-                                            <span className="text-xs text-muted-foreground">by {item.position}</span>
+                                            <TooltipProvider>
+                                                <div className="flex items-center gap-1 text-xs text-muted-foreground">
+                                                  by
+                                                  {item.positions.length > 0 && (
+                                                    <Badge variant="secondary">{item.positions[0]}</Badge>
+                                                  )}
+                                                  {item.positions.length > 1 && (
+                                                     <Tooltip>
+                                                      <TooltipTrigger asChild>
+                                                        <Badge variant="outline">+{item.positions.length - 1}</Badge>
+                                                      </TooltipTrigger>
+                                                      <TooltipContent>
+                                                         <p className="font-semibold mb-2">Updated by: {item.updatedBy}</p>
+                                                        <div className="flex flex-col gap-1">
+                                                          {item.positions.slice(1).map((pos) => (
+                                                            <div key={pos}>{pos}</div>
+                                                          ))}
+                                                        </div>
+                                                      </TooltipContent>
+                                                    </Tooltip>
+                                                  )}
+                                                </div>
+                                            </TooltipProvider>
                                         </div>
                                     </TableCell>
                                 </TableRow>
