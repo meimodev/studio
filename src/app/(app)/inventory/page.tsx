@@ -114,41 +114,6 @@ export default function InventoryPage() {
                     <h1 className="text-3xl font-bold font-headline">Inventory</h1>
                     <p className="text-muted-foreground">Track church assets and supplies.</p>
                 </div>
-                <Sheet open={open} onOpenChange={setOpen}>
-                    <SheetTrigger asChild>
-                        <Button>
-                            <PlusCircle className="mr-2 h-4 w-4" /> Add Item
-                        </Button>
-                    </SheetTrigger>
-                    <SheetContent>
-                        <form onSubmit={handleAddItem}>
-                            <SheetHeader>
-                                <SheetTitle>Add New Inventory Item</SheetTitle>
-                            </SheetHeader>
-                            <div className="space-y-4 py-4">
-                                <div className="space-y-2">
-                                    <Label htmlFor="name">Item Name</Label>
-                                    <Input id="name" name="name" placeholder="e.g., Chairs" required />
-                                </div>
-                                <div className="space-y-2">
-                                    <Label htmlFor="quantity">Quantity</Label>
-                                    <Input id="quantity" name="quantity" type="number" placeholder="0" required />
-                                </div>
-                                <div className="space-y-2">
-                                    <Label htmlFor="condition">Condition</Label>
-                                    <Input id="condition" name="condition" placeholder="e.g., New, Used, Good" required />
-                                </div>
-                                <div className="space-y-2">
-                                    <Label htmlFor="location">Location</Label>
-                                    <Input id="location" name="location" placeholder="e.g., Main Hall" required />
-                                </div>
-                            </div>
-                            <SheetFooter>
-                                <Button type="submit">Save Item</Button>
-                            </SheetFooter>
-                        </form>
-                    </SheetContent>
-                </Sheet>
             </div>
 
             <Card>
@@ -180,9 +145,6 @@ export default function InventoryPage() {
                                 <TableHead>Condition</TableHead>
                                 <TableHead className="text-center">Quantity</TableHead>
                                 <TableHead>Last Update</TableHead>
-                                <TableHead>
-                                    <span className="sr-only">Actions</span>
-                                </TableHead>
                             </TableRow>
                         </TableHeader>
                         <TableBody>
@@ -195,20 +157,6 @@ export default function InventoryPage() {
                                     </TableCell>
                                     <TableCell className="text-center">{item.quantity}</TableCell>
                                     <TableCell>{item.lastUpdate}</TableCell>
-                                    <TableCell className="text-right">
-                                        <DropdownMenu>
-                                            <DropdownMenuTrigger asChild>
-                                                <Button aria-haspopup="true" size="icon" variant="ghost">
-                                                    <MoreHorizontal className="h-4 w-4" />
-                                                    <span className="sr-only">Toggle menu</span>
-                                                </Button>
-                                            </DropdownMenuTrigger>
-                                            <DropdownMenuContent align="end">
-                                                <DropdownMenuItem>Update Quantity</DropdownMenuItem>
-                                                <DropdownMenuItem className="text-destructive">Delete Item</DropdownMenuItem>
-                                            </DropdownMenuContent>
-                                        </DropdownMenu>
-                                    </TableCell>
                                 </TableRow>
                             ))}
                         </TableBody>
