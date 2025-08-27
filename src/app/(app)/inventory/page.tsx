@@ -39,14 +39,14 @@ import {
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 const inventoryData = [
-  { id: 1, name: "Chairs", quantity: 150, condition: "Good" },
-  { id: 2, name: "Hymn Books", quantity: 25, condition: "Used" },
-  { id: 3, name: "Communion Wafers", quantity: 500, condition: "New" },
-  { id: 4, name: "Projector Bulbs", quantity: 0, condition: "N/A" },
-  { id: 5, name: "Offering Envelopes", quantity: 1000, condition: "New" },
-  { id: 6, name: "Bibles", quantity: 45, condition: "Used" },
-  { id: 7, name: "Candles", quantity: 15, condition: "New" },
-  { id: 8, name: "Microphones", quantity: 8, condition: "Good" },
+  { id: 1, name: "Chairs", quantity: 150, condition: "Good", location: "Main Hall" },
+  { id: 2, name: "Hymn Books", quantity: 25, condition: "Used", location: "Sanctuary" },
+  { id: 3, name: "Communion Wafers", quantity: 500, condition: "New", location: "Storage Room A" },
+  { id: 4, name: "Projector Bulbs", quantity: 0, condition: "N/A", location: "AV Booth" },
+  { id: 5, name: "Offering Envelopes", quantity: 1000, condition: "New", location: "Office" },
+  { id: 6, name: "Bibles", quantity: 45, condition: "Used", location: "Library" },
+  { id: 7, name: "Candles", quantity: 15, condition: "New", location: "Chapel" },
+  { id: 8, name: "Microphones", quantity: 8, condition: "Good", location: "AV Booth" },
 ];
 
 export default function InventoryPage() {
@@ -99,6 +99,7 @@ export default function InventoryPage() {
       name: formData.get("name") as string,
       quantity,
       condition: formData.get("condition") as string,
+      location: formData.get("location") as string,
     };
     setInventory([newItem, ...inventory]);
     setOpen(false);
@@ -136,6 +137,10 @@ export default function InventoryPage() {
                                     <Label htmlFor="condition">Condition</Label>
                                     <Input id="condition" name="condition" placeholder="e.g., New, Used, Good" required />
                                 </div>
+                                <div className="space-y-2">
+                                    <Label htmlFor="location">Location</Label>
+                                    <Input id="location" name="location" placeholder="e.g., Main Hall" required />
+                                </div>
                             </div>
                             <SheetFooter>
                                 <Button type="submit">Save Item</Button>
@@ -170,6 +175,7 @@ export default function InventoryPage() {
                         <TableHeader>
                             <TableRow>
                                 <TableHead>Item Name</TableHead>
+                                <TableHead>Location</TableHead>
                                 <TableHead>Condition</TableHead>
                                 <TableHead className="text-center">Quantity</TableHead>
                                 <TableHead>
@@ -181,6 +187,7 @@ export default function InventoryPage() {
                             {paginatedInventory.map((item) => (
                                 <TableRow key={item.id}>
                                     <TableCell className="font-medium">{item.name}</TableCell>
+                                    <TableCell>{item.location}</TableCell>
                                     <TableCell>
                                         <Badge variant={getConditionVariant(item.condition) as any}>{item.condition}</Badge>
                                     </TableCell>
