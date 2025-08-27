@@ -43,14 +43,14 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 
 
 const incomeData = [
-  { id: 1, date: "2024-05-01", amount: 1200.00, accountId: "INC-001", notes: "Tithe - Weekly offering", issuer: "John Doe", positions: ["Pastor"] },
-  { id: 2, date: "2024-05-01", amount: 350.50, accountId: "INC-002", notes: "Donation - Building fund", issuer: "Jane Smith", positions: ["Deacon", "Finance Committee"] },
-  { id: 3, date: "2024-05-08", amount: 1350.00, accountId: "INC-001", notes: "Tithe - Weekly offering", issuer: "John Doe", positions: ["Pastor"] },
-  { id: 4, date: "2024-05-10", amount: 500.00, accountId: "INC-003", notes: "Fundraiser - Bake sale", issuer: "Sam Wilson", positions: ["Elder"] },
-  { id: 5, date: "2024-05-15", amount: 1250.00, accountId: "INC-001", notes: "Tithe - Weekly offering", issuer: "John Doe", positions: ["Pastor"] },
-  { id: 6, date: "2024-05-15", amount: 200.00, accountId: "INC-002", notes: "Donation - Mission trip support", issuer: "Jane Smith", positions: ["Deacon", "Finance Committee"] },
-  { id: 7, date: "2024-05-22", amount: 1400.00, accountId: "INC-001", notes: "Tithe - Weekly offering", issuer: "John Doe", positions: ["Pastor", "Worship Leader"] },
-  { id: 8, date: "2024-05-25", amount: 75.00, accountId: "INC-004", notes: "Other - Bookstore sales", issuer: "Alice Johnson", positions: ["Member", "Volunteer"] },
+  { id: 1, date: "2024-05-01", amount: 1200.00, accountId: "INC-001", notes: "Tithe - Weekly offering", supervisor: "John Doe", positions: ["Pastor"] },
+  { id: 2, date: "2024-05-01", amount: 350.50, accountId: "INC-002", notes: "Donation - Building fund", supervisor: "Jane Smith", positions: ["Deacon", "Finance Committee"] },
+  { id: 3, date: "2024-05-08", amount: 1350.00, accountId: "INC-001", notes: "Tithe - Weekly offering", supervisor: "John Doe", positions: ["Pastor"] },
+  { id: 4, date: "2024-05-10", amount: 500.00, accountId: "INC-003", notes: "Fundraiser - Bake sale", supervisor: "Sam Wilson", positions: ["Elder"] },
+  { id: 5, date: "2024-05-15", amount: 1250.00, accountId: "INC-001", notes: "Tithe - Weekly offering", supervisor: "John Doe", positions: ["Pastor"] },
+  { id: 6, date: "2024-05-15", amount: 200.00, accountId: "INC-002", notes: "Donation - Mission trip support", supervisor: "Jane Smith", positions: ["Deacon", "Finance Committee"] },
+  { id: 7, date: "2024-05-22", amount: 1400.00, accountId: "INC-001", notes: "Tithe - Weekly offering", supervisor: "John Doe", positions: ["Pastor", "Worship Leader"] },
+  { id: 8, date: "2024-05-25", amount: 75.00, accountId: "INC-004", notes: "Other - Bookstore sales", supervisor: "Alice Johnson", positions: ["Member", "Volunteer"] },
 ];
 
 export default function IncomePage() {
@@ -93,7 +93,7 @@ export default function IncomePage() {
       amount: parseFloat(formData.get("amount") as string),
       accountId: formData.get("accountId") as string,
       notes: formData.get("notes") as string,
-      issuer: "Admin User", // Or get from logged in user
+      supervisor: "Admin User", // Or get from logged in user
       positions: ["Admin"]
     };
     setIncome([newIncome, ...income]);
@@ -167,7 +167,7 @@ export default function IncomePage() {
               <TableRow>
                 <TableHead>Account ID</TableHead>
                 <TableHead>Date</TableHead>
-                <TableHead>Issuer</TableHead>
+                <TableHead>Supervisor</TableHead>
                 <TableHead className="hidden md:table-cell">Notes</TableHead>
                 <TableHead className="text-right">Amount</TableHead>
                 <TableHead>
@@ -188,7 +188,7 @@ export default function IncomePage() {
                                 <TooltipTrigger asChild>
                                     <Badge variant="secondary" className="cursor-pointer">{item.positions[0]}</Badge>
                                 </TooltipTrigger>
-                                <TooltipContent>{item.issuer}</TooltipContent>
+                                <TooltipContent>{item.supervisor}</TooltipContent>
                             </Tooltip>
                           )}
                           {item.positions.length > 1 && (

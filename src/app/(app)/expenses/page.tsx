@@ -37,14 +37,14 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 
 
 const expensesData = [
-  { id: 1, date: "2024-05-03", amount: 450.00, accountId: "EXP-001", notes: "Utilities - Electricity bill", issuer: "Admin Bob", positions: ["Administrator"] },
-  { id: 2, date: "2024-05-05", amount: 120.75, accountId: "EXP-002", notes: "Supplies - Office supplies", issuer: "Admin Bob", positions: ["Administrator"] },
-  { id: 3, date: "2024-05-10", amount: 2500.00, accountId: "EXP-003", notes: "Salary - Pastor's salary", issuer: "Pastor John", positions: ["Senior Pastor", "Finance Committee"] },
-  { id: 4, date: "2024-05-12", amount: 300.00, accountId: "EXP-004", notes: "Maintenance - Plumbing repair", issuer: "Deacon Mary", positions: ["Deacon"] },
-  { id: 5, date: "2024-05-15", amount: 500.00, accountId: "EXP-005", notes: "Outreach - Community event supplies", issuer: "Youth Leader", positions: ["Youth Leader"] },
-  { id: 6, date: "2024-05-18", amount: 75.00, accountId: "EXP-002", notes: "Supplies - Sunday school materials", issuer: "Admin Bob", positions: ["Administrator", "Sunday School Teacher"] },
-  { id: 7, date: "2024-05-20", amount: 1200.00, accountId: "EXP-003", notes: "Salary - Admin staff salary", issuer: "Pastor John", positions: ["Senior Pastor"] },
-  { id: 8, date: "2024-05-22", amount: 85.50, accountId: "EXP-001", notes: "Utilities - Water bill", issuer: "Admin Bob", positions: ["Administrator"] },
+  { id: 1, date: "2024-05-03", amount: 450.00, accountId: "EXP-001", notes: "Utilities - Electricity bill", supervisor: "Admin Bob", positions: ["Administrator"] },
+  { id: 2, date: "2024-05-05", amount: 120.75, accountId: "EXP-002", notes: "Supplies - Office supplies", supervisor: "Admin Bob", positions: ["Administrator"] },
+  { id: 3, date: "2024-05-10", amount: 2500.00, accountId: "EXP-003", notes: "Salary - Pastor's salary", supervisor: "Pastor John", positions: ["Senior Pastor", "Finance Committee"] },
+  { id: 4, date: "2024-05-12", amount: 300.00, accountId: "EXP-004", notes: "Maintenance - Plumbing repair", supervisor: "Deacon Mary", positions: ["Deacon"] },
+  { id: 5, date: "2024-05-15", amount: 500.00, accountId: "EXP-005", notes: "Outreach - Community event supplies", supervisor: "Youth Leader", positions: ["Youth Leader"] },
+  { id: 6, date: "2024-05-18", amount: 75.00, accountId: "EXP-002", notes: "Supplies - Sunday school materials", supervisor: "Admin Bob", positions: ["Administrator", "Sunday School Teacher"] },
+  { id: 7, date: "2024-05-20", amount: 1200.00, accountId: "EXP-003", notes: "Salary - Admin staff salary", supervisor: "Pastor John", positions: ["Senior Pastor"] },
+  { id: 8, date: "2024-05-22", amount: 85.50, accountId: "EXP-001", notes: "Utilities - Water bill", supervisor: "Admin Bob", positions: ["Administrator"] },
 ];
 
 export default function ExpensesPage() {
@@ -86,7 +86,7 @@ export default function ExpensesPage() {
       amount: parseFloat(formData.get("amount") as string),
       accountId: formData.get("accountId") as string,
       notes: formData.get("notes") as string,
-      issuer: "Admin User", // Or get from logged in user
+      supervisor: "Admin User", // Or get from logged in user
       positions: ["Admin"]
     };
     setExpenses([newExpense, ...expenses]);
@@ -160,7 +160,7 @@ export default function ExpensesPage() {
               <TableRow>
                 <TableHead>Account ID</TableHead>
                 <TableHead>Date</TableHead>
-                <TableHead>Issuer</TableHead>
+                <TableHead>Supervisor</TableHead>
                 <TableHead className="hidden md:table-cell">Notes</TableHead>
                 <TableHead className="text-right">Amount</TableHead>
                 <TableHead>
@@ -181,7 +181,7 @@ export default function ExpensesPage() {
                                 <TooltipTrigger asChild>
                                     <Badge variant="secondary" className="cursor-pointer">{item.positions[0]}</Badge>
                                 </TooltipTrigger>
-                                <TooltipContent>{item.issuer}</TooltipContent>
+                                <TooltipContent>{item.supervisor}</TooltipContent>
                             </Tooltip>
                           )}
                           {item.positions.length > 1 && (
