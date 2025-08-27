@@ -11,17 +11,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
-import {
-  Sheet,
-  SheetContent,
-  SheetFooter,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
 import {
   Select,
   SelectContent,
@@ -29,14 +19,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { PlusCircle, MoreHorizontal, Search } from "lucide-react";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+import { Search } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
@@ -54,8 +37,7 @@ const incomeData = [
 ];
 
 export default function IncomePage() {
-  const [income, setIncome] = useState(incomeData);
-  const [open, setOpen] = useState(false);
+  const [income] = useState(incomeData);
   const [searchTerm, setSearchTerm] = useState("");
   const [pageSize, setPageSize] = useState(5);
   const [currentPage, setCurrentPage] = useState(1);
@@ -84,23 +66,6 @@ export default function IncomePage() {
     setCurrentPage(1);
   };
   
-  const handleAddIncome = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const formData = new FormData(event.currentTarget);
-    const newIncome = {
-      id: income.length + 1,
-      date: new Date().toISOString().split('T')[0],
-      amount: parseFloat(formData.get("amount") as string),
-      accountId: formData.get("accountId") as string,
-      notes: formData.get("notes") as string,
-      supervisor: "Admin User", // Or get from logged in user
-      positions: ["Admin"]
-    };
-    setIncome([newIncome, ...income]);
-    setOpen(false);
-    event.currentTarget.reset();
-  };
-
   return (
     <div className="flex flex-col gap-6">
       <div className="flex justify-between items-center">
@@ -108,37 +73,6 @@ export default function IncomePage() {
             <h1 className="text-3xl font-bold font-headline">Income</h1>
             <p className="text-muted-foreground">Track and manage all income sources.</p>
         </div>
-        <Sheet open={open} onOpenChange={setOpen}>
-          <SheetTrigger asChild>
-            <Button>
-              <PlusCircle className="mr-2 h-4 w-4" /> Add Income
-            </Button>
-          </SheetTrigger>
-          <SheetContent>
-            <form onSubmit={handleAddIncome}>
-              <SheetHeader>
-                <SheetTitle>Record New Income</SheetTitle>
-              </SheetHeader>
-              <div className="space-y-4 py-4">
-                <div className="space-y-2">
-                  <Label htmlFor="amount">Amount</Label>
-                  <Input id="amount" name="amount" type="number" step="0.01" placeholder="0.00" required />
-                </div>
-                 <div className="space-y-2">
-                  <Label htmlFor="accountId">Account ID</Label>
-                  <Input id="accountId" name="accountId" placeholder="e.g., INC-001" required />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="notes">Notes</Label>
-                  <Textarea id="notes" name="notes" placeholder="e.g., Weekly offering, building fund donation" />
-                </div>
-              </div>
-              <SheetFooter>
-                <Button type="submit">Save Income</Button>
-              </SheetFooter>
-            </form>
-          </SheetContent>
-        </Sheet>
       </div>
 
       <Card>
@@ -170,9 +104,6 @@ export default function IncomePage() {
                 <TableHead>Supervisor</TableHead>
                 <TableHead className="hidden md:table-cell">Notes</TableHead>
                 <TableHead className="text-right">Amount</TableHead>
-                <TableHead>
-                  <span className="sr-only">Actions</span>
-                </TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -210,21 +141,6 @@ export default function IncomePage() {
                    </TableCell>
                   <TableCell className="hidden md:table-cell">{item.notes}</TableCell>
                   <TableCell className="text-right font-semibold">${item.amount.toFixed(2)}</TableCell>
-                  <TableCell className="text-right">
-                    <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button aria-haspopup="true" size="icon" variant="ghost">
-                          <MoreHorizontal className="h-4 w-4" />
-                          <span className="sr-only">Toggle menu</span>
-                        </Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent align="end">
-                        <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                        <DropdownMenuItem>Edit</DropdownMenuItem>
-                        <DropdownMenuItem className="text-destructive">Delete</DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
-                  </TableCell>
                 </TableRow>
               ))}
             </TableBody>
