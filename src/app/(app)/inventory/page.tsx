@@ -25,14 +25,14 @@ import { Search } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 const inventoryData = [
-  { id: 1, name: "Chairs", quantity: 150, condition: "Good", location: "Main Hall", lastUpdate: new Date(new Date().setDate(new Date().getDate() - 2)).toISOString(), updatedBy: "Admin Bob" },
-  { id: 2, name: "Hymn Books", quantity: 25, condition: "Used", location: "Sanctuary", lastUpdate: new Date(new Date().setDate(new Date().getDate() - 10)).toISOString(), updatedBy: "Deacon Mary" },
-  { id: 3, name: "Communion Wafers", quantity: 500, condition: "New", location: "Storage Room A", lastUpdate: new Date(new Date().setHours(new Date().getHours() - 5)).toISOString(), updatedBy: "Pastor John" },
-  { id: 4, name: "Projector Bulbs", quantity: 0, condition: "N/A", location: "AV Booth", lastUpdate: new Date(new Date().setMonth(new Date().getMonth() - 1)).toISOString(), updatedBy: "Admin Bob" },
-  { id: 5, name: "Offering Envelopes", quantity: 1000, condition: "New", location: "Office", lastUpdate: new Date(new Date().setDate(new Date().getDate() - 1)).toISOString(), updatedBy: "Admin Bob" },
-  { id: 6, name: "Bibles", quantity: 45, condition: "Used", location: "Library", lastUpdate: new Date(new Date().setMinutes(new Date().getMinutes() - 30)).toISOString(), updatedBy: "Deacon Mary" },
-  { id: 7, name: "Candles", quantity: 15, condition: "New", location: "Chapel", lastUpdate: new Date(new Date().setHours(new Date().getHours() - 1)).toISOString(), updatedBy: "Pastor John" },
-  { id: 8, name: "Microphones", quantity: 8, condition: "Good", location: "AV Booth", lastUpdate: new Date(new Date().setDate(new Date().getDate() - 7)).toISOString(), updatedBy: "Admin Bob" },
+  { id: 1, name: "Chairs", quantity: 150, condition: "Good", location: "Main Hall", lastUpdate: new Date(new Date().setDate(new Date().getDate() - 2)).toISOString(), updatedBy: "Admin Bob", position: "Administrator" },
+  { id: 2, name: "Hymn Books", quantity: 25, condition: "Used", location: "Sanctuary", lastUpdate: new Date(new Date().setDate(new Date().getDate() - 10)).toISOString(), updatedBy: "Deacon Mary", position: "Deacon" },
+  { id: 3, name: "Communion Wafers", quantity: 500, condition: "New", location: "Storage Room A", lastUpdate: new Date(new Date().setHours(new Date().getHours() - 5)).toISOString(), updatedBy: "Pastor John", position: "Pastor" },
+  { id: 4, name: "Projector Bulbs", quantity: 0, condition: "N/A", location: "AV Booth", lastUpdate: new Date(new Date().setMonth(new Date().getMonth() - 1)).toISOString(), updatedBy: "Admin Bob", position: "Administrator" },
+  { id: 5, name: "Offering Envelopes", quantity: 1000, condition: "New", location: "Office", lastUpdate: new Date(new Date().setDate(new Date().getDate() - 1)).toISOString(), updatedBy: "Admin Bob", position: "Administrator" },
+  { id: 6, name: "Bibles", quantity: 45, condition: "Used", location: "Library", lastUpdate: new Date(new Date().setMinutes(new Date().getMinutes() - 30)).toISOString(), updatedBy: "Deacon Mary", position: "Deacon" },
+  { id: 7, name: "Candles", quantity: 15, condition: "New", location: "Chapel", lastUpdate: new Date(new Date().setHours(new Date().getHours() - 1)).toISOString(), updatedBy: "Pastor John", position: "Pastor" },
+  { id: 8, name: "Microphones", quantity: 8, condition: "Good", location: "AV Booth", lastUpdate: new Date(new Date().setDate(new Date().getDate() - 7)).toISOString(), updatedBy: "Admin Bob", position: "Administrator" },
 ];
 
 export default function InventoryPage() {
@@ -126,7 +126,7 @@ export default function InventoryPage() {
                                     <TableCell>
                                         <div className="flex flex-col">
                                             <span>{formatDistanceToNow(new Date(item.lastUpdate), { addSuffix: true })}</span>
-                                            <span className="text-xs text-muted-foreground">by {item.updatedBy}</span>
+                                            <span className="text-xs text-muted-foreground">by {item.position}</span>
                                         </div>
                                     </TableCell>
                                 </TableRow>
